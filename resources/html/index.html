@@ -1,0 +1,739 @@
+  <!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <title>Home | Puerto Princesa of Wonder</title>
+
+      <link rel="stylesheet" href="home.css" />
+
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      />
+    </head>
+
+    <body>
+      <!-- HEADER -->
+
+      <header class="navbar ppow-header" aria-label="Website header">
+    <div class="brand-container">
+      <div class="company-logo"><img src="logo_travel_and_tour.jpg" alt="Company logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>PW</span></div>
+      <div class="brand">Puerto Princesa of Wonder <span>Services Cooperative Travel and Tours</span></div>
+    </div>
+    <nav class="nav-links" id="mainNavigation" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="tripplanner.html">Trip Planner</a>
+      <a href="local-destinations.html">Local Destinations</a>
+      <a href="beyond-philippines.html">Beyond the Philippines</a>
+      <a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search-wrapper">
+        <button class="header-icon" id="headerSearchToggle" type="button" aria-label="Search destinations" aria-expanded="false" aria-controls="headerSearchForm"><i class="bi bi-search"></i></button>
+        <form class="home-search" id="headerSearchForm" role="search" hidden>
+          <input id="home-location-search" type="search" placeholder="Search destinations..." aria-label="Search destinations" autocomplete="off">
+          <button type="submit">Search</button><div class="search-results" id="home-search-results" aria-live="polite"></div>
+        </form>
+      </div>
+      <a href="customer-account.html" class="customer-avatar-btn" id="customerAccountButton" aria-label="Customer account"><img src="customer-user.jpg" alt="Customer account" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="customer-avatar-fallback" style="display:none"><i class="bi bi-person-fill"></i></span></a>
+      <button class="header-icon mobile-menu" id="mobileMenuToggle" type="button" aria-label="Navigation menu" aria-controls="mainNavigation" aria-expanded="false"><i class="bi bi-list"></i></button>
+    </div>
+  </header>
+
+      <main id="home-page">
+        <!-- HERO SECTION -->
+
+        <section class="landing-hero">
+          <div class="landing-hero-content">
+            <span class="home-eyebrow"> YOUR JOURNEY BEGINS HERE </span>
+
+            <h1>
+              Discover<br />
+              <span>Philippines.</span>
+            </h1>
+
+            <p>
+              Explore breathtaking destinations, unforgettable adventures, and
+              personalized travel experiences in the Philippines and beyond.
+            </p>
+
+            <div class="home-actions">
+              <a href="local-destinations.html" class="home-btn">
+                Discover Philippines
+              </a>
+
+              <a href="contact.html" class="home-btn outline">
+                Contact Us for Exclusive Trip
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- LIMITED OFFER SECTION -->
+        <section
+          class="limited-offer-section"
+          aria-labelledby="limitedOfferHeading"
+        >
+          <div class="limited-offer-container">
+            <div class="limited-offer-header">
+              <div>
+                <span class="limited-offer-badge"
+                  >LIMITED TIME OFFER · SAVE UP TO 25%</span
+                >
+                <h2 id="limitedOfferHeading">
+                  Exclusive Palawan &amp; Island Getaway Deals
+                </h2>
+                <p>
+                  Book early with Puerto Princesa of Wonder Services Cooperative
+                  Travel and Tours and enjoy discounted rates for a limited time.
+                </p>
+              </div>
+              <div class="limited-offer-timer" aria-label="Offer status">
+                <span class="timer-dot"></span>
+                <span>Slots Filling Fast · Book Before Promo Ends</span>
+              </div>
+            </div>
+
+            <div class="limited-offer-grid">
+              <article class="offer-card">
+                <div class="offer-card-media">
+                  <img
+                    src="puerto-princesa-underground-river.jpg"
+                    alt="Puerto Princesa Underground River"
+                  />
+                  <span class="offer-discount-tag">20% OFF</span>
+                </div>
+                <div class="offer-card-body">
+                  <span class="offer-location">PUERTO PRINCESA</span>
+                  <h3>Underground River + City Tour Bundle</h3>
+                  <p>
+                    Includes licensed guide, boat transfer, buffet lunch, and
+                    hotel pick-up.
+                  </p>
+                  <div class="offer-price-row">
+                    <div>
+                      <span class="offer-old-price">₱3,500</span>
+                      <strong class="offer-new-price"
+                        >₱2,800 <small>/ pax</small></strong
+                      >
+                    </div>
+                    <a href="guestinformation.html" class="offer-book-btn"
+                      >Claim Offer</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="offer-card offer-card-featured">
+                <div class="offer-card-media">
+                  <img
+                    src="elnido.jpg"
+                    alt="El Nido Island Hopping"
+                    onerror="this.src = 'puerto-princesa-honda-bay.jpg'"
+                  />
+                  <span class="offer-discount-tag">25% OFF · BESTSELLER</span>
+                </div>
+                <div class="offer-card-body">
+                  <span class="offer-location">EL NIDO, PALAWAN</span>
+                  <h3>El Nido Lagoon &amp; Island Hopping Promo</h3>
+                  <p>
+                    Big Lagoon, Secret Lagoon, and Shimizu Island with picnic
+                    lunch and kayak pass.
+                  </p>
+                  <div class="offer-price-row">
+                    <div>
+                      <span class="offer-old-price">₱2,200</span>
+                      <strong class="offer-new-price"
+                        >₱1,650 <small>/ pax</small></strong
+                      >
+                    </div>
+                    <a href="guestinformation.html" class="offer-book-btn"
+                      >Claim Offer</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="offer-card">
+                <div class="offer-card-media">
+                  <img
+                    src="portbarton.jpg"
+                    alt="Port Barton Customized Package"
+                  />
+                  <span class="offer-discount-tag">15% OFF</span>
+                </div>
+                <div class="offer-card-body">
+                  <span class="offer-location">CUSTOMIZED TOUR</span>
+                  <h3>3D2N Custom Palawan Barkada Deal</h3>
+                  <p>
+                    Flexible itinerary for 4+ guests with private van transfers
+                    and island stops.
+                  </p>
+                  <div class="offer-price-row">
+                    <div>
+                      <span class="offer-old-price">₱6,200</span>
+                      <strong class="offer-new-price"
+                        >₱5,270 <small>/ pax</small></strong
+                      >
+                    </div>
+                    <a href="customized-trip-planner.html" class="offer-book-btn"
+                      >Customize Now</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        
+        <!-- FACEBOOK TRAVEL VIDEO GALLERY -->
+        <section class="landing-section" id="facebook-videos">
+          <div class="landing-heading">
+            <span>FOLLOW OUR ADVENTURES</span>
+            <h2>Travel Video Gallery</h2>
+            <p>Watch travel highlights from our official Facebook page.</p>
+          </div>
+          <div class="fb-gallery-container">
+            <div class="facebook-video-grid" id="facebook-video-grid"></div>
+          </div>
+          <div class="home-actions center">
+            <a class="home-btn" href="https://www.facebook.com/puertoprincesaislandsofwonderTours/videos/" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i> View More Videos on Facebook</a>
+          </div>
+        </section>
+
+        <!-- EXCLUSIVE TRIP PLANNING -->
+        <section class="exclusive-trip-section" id="exclusive-trip" aria-labelledby="exclusiveTripHeading">
+          <div class="exclusive-trip-inner">
+            <div class="exclusive-trip-photo">
+              <img src="exclusive-trip.png" alt="Island hopping and private travel in the Philippines" loading="lazy">
+            </div>
+            <div class="exclusive-trip-copy">
+              <h2 id="exclusiveTripHeading">Plan Your Exclusive Trip,<br>Your Way</h2>
+              <p>Experience the Philippines at your own pace with a personalized trip designed for your family, friends, or private group. Explore Palawan’s beautiful islands, hidden beaches, and breathtaking lagoons while choosing the destinations and activities that suit your interests.</p>
+              <p>Request private tours and transportation. Our travel team can help arrange the details based on your preferred schedule, budget, and service availability. Please contact us for more information and bookings of Exclusive Trip.</p>
+              <a class="exclusive-trip-button" href="contact.html">BOOK EXCLUSIVE TRIP</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOUR PACKAGE GENERATOR -->
+
+        <section class="landing-section" id="tour-generator">
+          <div class="landing-heading">
+            <span>PERSONALIZED TRAVEL RECOMMENDATIONS</span>
+
+            <h2>Find Your Perfect Tour Package</h2>
+
+            <p>Discover recommended packages based on your travel preferences.</p>
+          </div>
+
+          <div class="landing-glass generator-panel">
+            <form id="generatorForm" class="landing-form">
+              <label>
+                Preferred Region
+
+                <select id="predict-region">
+                  <option value="any">Any Region</option>
+                  <option value="Palawan">Palawan</option>
+                  <option value="Luzon">Luzon</option>
+                  <option value="Visayas">Visayas</option>
+                  <option value="Mindanao">Mindanao</option>
+                  <option value="International">International</option>
+                </select>
+              </label>
+
+              <label>
+                Travel Preference
+
+                <select id="predict-style">
+                  <option value="nature">Nature & Adventure</option>
+                  <option value="beach">Beach & Island Hopping</option>
+                  <option value="culture">Culture & City Tours</option>
+                  <option value="relax">Relaxation</option>
+                </select>
+              </label>
+
+              <label>
+                Number of Days
+
+                <input
+                  type="number"
+                  id="predict-days"
+                  min="1"
+                  max="30"
+                  value="3"
+                  required
+                />
+              </label>
+
+              <label>
+                Number of Travelers
+
+                <input
+                  type="number"
+                  id="predict-pax"
+                  min="1"
+                  max="100"
+                  value="2"
+                  required
+                />
+              </label>
+
+              <div class="full-width">
+                <button type="submit" class="home-btn">
+                  <i class="bi bi-stars"></i>
+
+                  Find Tour Packages
+                </button>
+              </div>
+            </form>
+
+            <div id="prediction-results" aria-live="polite">
+              <p class="landing-note">
+                Your recommended packages will appear here.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- WEBSITE FEATURES -->
+
+        <section class="landing-section" id="features">
+          <div class="landing-heading">
+            <span>TRAVEL YOUR WAY</span>
+
+            <h2>Explore Our Travel Services</h2>
+          </div>
+
+          <article class="landing-glass feature-card">
+            <img
+              src="customize-pic.jpg"
+              alt="Customized travel experience"
+              loading="lazy"
+            />
+
+            <div class="feature-copy">
+              <span>YOUR TRIP, YOUR WAY</span>
+
+              <h2>Customize Your Dream Trip</h2>
+
+              <p>
+                Create your own itinerary, choose destinations, select activities,
+                and personalize your travel experience using our Trip Planner.
+              </p>
+
+              <a href="customized-trip-planner.html" class="home-btn">
+                Customize Your Trip
+              </a>
+            </div>
+          </article>
+
+          <article class="landing-glass feature-card reverse">
+            <img
+              src="discover.jpg"
+              alt="Philippine destinations"
+              loading="lazy"
+            />
+
+            <div class="feature-copy">
+              <span>EXPLORE THE PHILIPPINES</span>
+
+              <h2>Discover Philippines</h2>
+
+              <p>
+                Explore pristine beaches, beautiful islands, cultural attractions,
+                and natural wonders.
+              </p>
+
+              <a href="local-destinations.html" class="home-btn">
+                Explore Destinations
+              </a>
+            </div>
+          </article>
+
+          <article class="landing-glass feature-card">
+            <img src="local-tours.jpg" alt="Local tour packages" loading="lazy" />
+
+            <div class="feature-copy">
+              <span>READY-MADE TOUR PACKAGES</span>
+
+              <h2>Your Next Adventure Awaits</h2>
+
+              <p>
+                Choose from organized local tour packages and select either joiner
+                or exclusive tours.
+              </p>
+
+              <a href="tripplanner.html" class="home-btn">
+                Plan Your Trip
+              </a>
+            </div>
+          </article>
+
+          <article class="landing-glass feature-card reverse">
+            <img src="danang.png" alt="International travel" loading="lazy" />
+
+            <div class="feature-copy">
+              <span>GO BEYOND BORDERS</span>
+
+              <h2>Beyond the Philippines</h2>
+
+              <p>
+                Experience the culture of Vietnam and the breathtaking
+                destinations of Japan.
+              </p>
+
+              <a href="beyond-philippines.html" class="home-btn">
+                Explore International Tours
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- CUSTOMER REVIEWS -->
+
+        <section class="landing-section" id="customer-reviews">
+          <div class="landing-heading">
+            <span>REAL TRAVELERS, REAL EXPERIENCES</span>
+
+            <h2>What Our Travelers Say</h2>
+
+            <p>
+              Discover travel experiences, ratings, photos, and videos shared by
+              our customers.
+            </p>
+          </div>
+
+          <div class="landing-glass rating-summary">
+            <h2 id="average-rating">0.0</h2>
+
+            <div class="review-stars" id="average-stars">☆☆☆☆☆</div>
+
+            <p id="total-reviews">0 Customer Reviews</p>
+          </div>
+
+          <div class="landing-grid" id="customer-review-grid">
+            <!-- Reviews generated by home.js -->
+          </div>
+
+          <div class="home-actions center">
+            <a href="customer-account.html#my-reviews" class="home-btn">
+              <i class="bi bi-pencil-square"></i>
+
+              Write a Review
+            </a>
+
+            <button
+              type="button"
+              class="home-btn outline"
+              id="view-all-reviews"
+              hidden
+            >
+              View All Reviews
+            </button>
+          </div>
+
+          <p class="landing-note">
+            Customers can submit reviews, photos, and videos through their
+            customer accounts after completing their booked tours.
+          </p>
+        </section>
+
+
+      </main>
+
+      <!-- FOOTER -->
+
+      
+<!-- ==========================================
+     ACCREDITATIONS AND REGISTRATIONS
+========================================== -->
+
+<footer class="ppow-footer">
+  <div class="footer-container">
+    <div class="footer-column footer-company">
+      <div class="footer-brand-info"><img src="logo_travel_and_tour.jpg" alt="Company logo" class="footer-logo"><div><h3>Puerto Princesa of Wonder</h3><span>Services Cooperative Travel and Tours</span></div></div>
+      <p>Discover beautiful destinations and unforgettable travel experiences with us.</p>
+      <div class="footer-socials"><a href="https://www.facebook.com/puertoprincesaislandsofwonderTours" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="mailto:jeannyveve.cusi@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a></div>
+    </div>
+    <div class="footer-column"><h4>Quick Links</h4><ul class="footer-links">
+      <li><a href="index.html">Home</a></li><li><a href="tripplanner.html">Trip Planner</a></li><li><a href="local-destinations.html">Local Destinations</a></li><li><a href="beyond-philippines.html">Beyond the Philippines</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li>
+    </ul></div>
+    <div class="footer-column"><h4>Contact Us</h4><ul class="footer-contact">
+      <li><i class="bi bi-geo-alt-fill"></i><span>Puerto Princesa City, Palawan, Philippines</span></li>
+      <li><i class="bi bi-envelope-fill"></i><a href="mailto:jeannyveve.cusi@gmail.com">jeannyveve.cusi@gmail.com</a></li>
+      <li><i class="bi bi-telephone-fill"></i><a href="tel:+639064560426">0906-456-0426 (Globe)</a></li>
+      <li><i class="bi bi-telephone-fill"></i><a href="tel:+639192726174">0919-272-6174 (Smart)</a></li>
+      <li><i class="bi bi-facebook"></i><a href="https://www.facebook.com/puertoprincesaislandsofwonderTours" target="_blank" rel="noopener noreferrer">Puerto Princesa Islands of Wonder Travel and Tours</a></li>
+    </ul></div>
+    <div class="footer-column"><h4>Office Hours</h4><p><i class="bi bi-clock-fill"></i> 8:00 AM – 5:00 PM</p><p>Plan your next adventure with us.</p><a class="footer-inquire-btn" href="contact.html">Inquire Now </a></div>
+  </div>
+  <section class="footer-accreditations">
+
+    <div class="accreditation-heading">
+
+        <h3>
+            Tourism and Regulatory Organizations
+        </h3>
+
+        <p>
+            Agency and tourism references
+        </p>
+
+    </div>
+
+    <div class="accreditation-grid">
+
+        <!-- DEPARTMENT OF TOURISM -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="dot-logo.jpg"
+                     alt="Department of Tourism">
+            </div>
+
+            <span>Department of Tourism</span>
+
+        </div>
+
+
+        <!-- PUERTO PRINCESA CITY -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="puerto-princesa-seal.jpg"
+                     alt="City of Puerto Princesa">
+            </div>
+
+            <span>City of Puerto Princesa</span>
+
+        </div>
+
+
+        <!-- COOPERATIVE DEVELOPMENT AUTHORITY -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="cda-logo.jpg"
+                     alt="Cooperative Development Authority">
+            </div>
+
+            <span>Cooperative Development Authority</span>
+
+        </div>
+
+
+        <!-- PHILGEPS -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="philgeps-logo.jpg"
+                     alt="PS-PhilGEPS">
+            </div>
+
+            <span>PS-PhilGEPS</span>
+
+        </div>
+
+
+        <!-- TRANSPARENCY SEAL -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="transparency-seal.jpg"
+                     alt="Philippine Transparency Seal">
+            </div>
+
+            <span>Philippine Transparency Seal</span>
+
+        </div>
+
+
+        <!-- PUERTO PRINCESA TOURISM -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="puerto-princesa-tourism.jpg"
+                     alt="Puerto Princesa Tourism">
+            </div>
+
+            <span>Puerto Princesa Tourism</span>
+
+        </div>
+
+    </div>
+
+</section>
+  <!-- DATA PRIVACY POLICY AND TERMS AND CONDITIONS -->
+  <div class="footer-policy-links">
+    <a href="about.html#privacy-policy"><i class="bi bi-shield-check"></i> Data Privacy Policy</a>
+    <span aria-hidden="true">|</span>
+    <a href="about.html#terms-and-conditions"><i class="bi bi-file-earmark-text"></i> Terms and Conditions</a>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Puerto Princesa of Wonder Services Cooperative Travel and Tours. All Rights Reserved.</p></div>
+</footer>
+
+
+      <!-- FLOATING INQUIRY BOX - LEFT -->
+
+      <div class="landing-support inquiry-support">
+        <section class="support-window" id="inquiryWindow" hidden>
+          <div class="support-heading">
+            <div>
+              <h3>Travel Inquiry</h3>
+              <small>Let us help plan your trip</small>
+            </div>
+
+            <button type="button" id="inquiryClose" aria-label="Close inquiry">
+              &times;
+            </button>
+          </div>
+
+          <form id="quickInquiry" class="quick-inquiry">
+            <label>
+              Full Name
+              <input type="text" name="name" required />
+            </label>
+
+            <label>
+              Email Address
+              <input type="email" name="email" required />
+            </label>
+
+            <label>
+              Contact Number
+              <input type="tel" name="contact" required />
+            </label>
+
+            <label>
+              Preferred Destination
+
+              <select name="destination" required>
+                <option value="">Select Destination</option>
+                <option>Puerto Princesa</option>
+                <option>El Nido</option>
+                <option>Coron</option>
+                <option>Port Barton</option>
+                <option>Japan</option>
+                <option>Vietnam</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Travel Date
+              <input type="date" name="date" required />
+            </label>
+
+            <label>
+              Number of Travelers
+
+              <input
+                type="number"
+                name="pax"
+                min="1"
+                max="100"
+                value="2"
+                required
+              />
+            </label>
+
+            <label>
+              Your Message
+
+              <textarea
+                name="message"
+                rows="3"
+                placeholder="Tell us about your trip..."
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" class="home-btn">Send Email Inquiry</button>
+
+            <small> Opens your email application to send your inquiry. </small>
+          </form>
+        </section>
+
+        <button
+          class="support-toggle"
+          id="inquiryToggle"
+          type="button"
+          aria-expanded="false"
+        >
+          Inquire Now
+        </button>
+      </div>
+
+      <!-- FLOATING CHATBOT - RIGHT -->
+
+      <div class="landing-support chatbot-support">
+        <section class="support-window" id="chatbotWindow" hidden>
+          <div class="support-heading">
+            <div>
+              <h3>Travel Assistant</h3>
+
+              <small>● Automated Travel Assistant</small>
+            </div>
+
+            <button type="button" id="chatbotClose" aria-label="Close chatbot">
+              &times;
+            </button>
+          </div>
+
+          <div
+            class="landing-chat-messages"
+            id="chatbotMessages"
+            aria-live="polite"
+          >
+            <div class="landing-message bot">
+              Hello! 👋 Welcome to Puerto Princesa of Wonder. How can I assist you
+              today?
+            </div>
+          </div>
+
+          <div class="chat-options">
+            <button type="button" data-chat="Tour packages">Tour Packages</button>
+
+            <button type="button" data-chat="How to book?">How to Book</button>
+
+            <button type="button" data-chat="Contact information">
+              Contact Us
+            </button>
+          </div>
+
+          <form id="chatbotForm" class="landing-chat-input">
+            <input
+              type="text"
+              id="chatbotInput"
+              placeholder="Type your message..."
+              aria-label="Chat message"
+              maxlength="500"
+              autocomplete="off"
+              required
+            />
+
+            <button type="submit" aria-label="Send message">
+              <i class="bi bi-send-fill"></i>
+            </button>
+          </form>
+        </section>
+
+        <button
+          class="support-toggle"
+          id="chatbotToggle"
+          type="button"
+          aria-expanded="false"
+        >
+          <i class="bi bi-chat-dots-fill"></i>
+
+          Chat with us
+        </button>
+      </div>
+
+      <script src="home.js" defer></script>
+    </body>
+  </html>
