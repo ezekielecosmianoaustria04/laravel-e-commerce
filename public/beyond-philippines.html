@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="booking-gate.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beyond the Philippines | Puerto Princesa of Wonder</title>
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS FILES -->
+
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="beyond-philippines.css">
+    <link rel="stylesheet" href="beyond-packages.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script defer src="beyond-philippines.js"></script>
+    <script defer src="beyond-packages.js" data-category="Beyond the Philippines"></script>
+
+</head>
+
+<body class="international-page">
+
+    <!-- ======================================
+         WEBSITE HEADER
+    ======================================= -->
+
+    <header class="navbar ppow-header" aria-label="Website header">
+
+        <div class="brand-container">
+
+            <div class="company-logo">
+
+                <img src="logo_travel_and_tour.jpg"
+                     alt="Company Logo"
+                     onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+
+                <span class="logo-fallback" hidden>PW</span>
+
+            </div>
+
+            <div class="brand">
+
+                Puerto Princesa of Wonder
+
+                <span>
+                    Services Cooperative Travel and Tours
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN NAVIGATION -->
+
+        <nav class="nav-links"
+             id="mainNavigation"
+             aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="tripplanner.html">Trip Planner</a>
+
+            <a href="local-destinations.html">Local Destinations</a>
+
+            <a href="beyond-philippines.html"
+               class="active"
+               aria-current="page">
+
+                Beyond the Philippines
+
+            </a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <!-- SEARCH BUTTON -->
+
+            <div class="header-search-wrapper">
+
+                <button class="header-icon"
+                        id="headerSearchToggle"
+                        type="button"
+                        aria-label="Search destinations"
+                        aria-expanded="false"
+                        aria-controls="headerSearchForm">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+                <form class="home-search"
+                      id="headerSearchForm"
+                      role="search"
+                      hidden>
+
+                    <input type="search"
+                           id="home-location-search"
+                           placeholder="Search destinations..."
+                           aria-label="Search destinations"
+                           autocomplete="off">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                    <div class="search-results"
+                         id="home-search-results"
+                         aria-live="polite">
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- CUSTOMER ACCOUNT -->
+
+            <a href="customer-account.html"
+               class="customer-avatar-btn"
+               id="customerAccountButton"
+               aria-label="Customer account">
+
+                <img src="customer-user.jpg"
+                     alt="Customer Account"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <span class="customer-avatar-fallback"
+                      style="display:none">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+            </a>
+
+            <!-- MOBILE MENU -->
+
+            <button class="header-icon mobile-menu"
+                    id="mobileMenuToggle"
+                    type="button"
+                    aria-label="Navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNavigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
+    <main id="international">
+
+
+        <!-- ==================================
+             SUB HERO BACKGROUND PICTURE
+        =================================== -->
+
+        <section class="intro">
+
+            <!-- CHANGE SUB HERO PICTURE HERE -->
+
+            <img class="intro-background"
+                 src="halongbay1.jpg"
+                 alt=""
+                 fetchpriority="high"
+                 aria-hidden="true">
+
+            <div class="intro-overlay"></div>
+
+            <div class="intro-content">
+
+                <span class="eyebrow">
+                    EXPLORE THE WORLD
+                </span>
+
+                <h1>
+                    Beyond the Philippines
+                </h1>
+
+                <p>
+                    Discover unforgettable experiences,
+                    breathtaking destinations, and exciting
+                    international tour packages in Vietnam
+                    and Japan.
+                </p>
+
+                <a href="#internationalPackages"
+                   class="hero-button">
+
+                    Explore Tour Packages
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             PACKAGE FILTERS
+        =================================== -->
+
+        <section class="package-navigation"
+                 id="internationalPackages">
+
+            <span class="section-eyebrow">
+
+                YOUR NEXT INTERNATIONAL ADVENTURE
+
+            </span>
+
+            <h2>
+                Explore Our Pre-Packaged Tours
+            </h2>
+
+            <p>
+                Choose your preferred destination and discover
+                our carefully selected international travel packages.
+            </p>
+
+            <div class="country-filters">
+
+                <button class="country-filter active"
+                        data-country="all"
+                        aria-pressed="true"
+                        type="button">
+
+                    <i class="bi bi-globe-americas"></i>
+
+                    All Destinations
+
+                </button>
+
+                <button class="country-filter"
+                        data-country="Vietnam"
+                        aria-pressed="false"
+                        type="button">
+
+                    🇻🇳 Vietnam
+
+                </button>
+
+                <button class="country-filter"
+                        data-country="Japan"
+                        aria-pressed="false"
+                        type="button">
+
+                    🇯🇵 Japan
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <div id="dbPackageAnchor"></div>
+
+        <!-- ==================================
+             VIETNAM PRE-PACKAGED TOURS
+        =================================== -->
+
+        <section class="country-section"
+                 data-country-section="Vietnam"
+                 id="vietnam-packages">
+
+
+            <!-- VIETNAM BANNER -->
+
+            <div class="country-banner vietnam-banner">
+
+                <!-- CHANGE VIETNAM BANNER PICTURE -->
+
+                <img class="banner-background"
+                     src="vietnam.jpg"
+                     alt="Vietnam landscape"
+                     loading="lazy">
+
+                <div class="banner-overlay"></div>
+
+                <div class="country-banner-content">
+
+                    <span>
+                        DISCOVER SOUTHEAST ASIA
+                    </span>
+
+                    <h2>Vietnam</h2>
+
+                    <p>
+                        Experience breathtaking landscapes,
+                        rich cultural heritage, delicious cuisine,
+                        and unforgettable adventures.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIETNAM HEADING -->
+
+            <div class="section-heading">
+
+                <span class="section-eyebrow">
+                    INTERNATIONAL TOUR PACKAGES
+                </span>
+
+                <h2>Vietnam Pre-Packaged Tours</h2>
+
+            </div>
+
+
+            <div class="package-grid">
+
+
+                <!-- ==========================
+                     VIETNAM TOUR PACKAGE 1
+                =========================== -->
+
+                <article class="package-card">
+
+                    <div class="package-image">
+
+                        <!-- CHANGE TOUR CARD PICTURE -->
+
+                        <img src="halongbay.png"
+                             alt="Hanoi and Ha Long Bay"
+                             loading="lazy">
+
+                        <span class="package-country">
+                            🇻🇳 Vietnam
+                        </span>
+
+                    </div>
+
+                    <div class="package-content">
+
+                        <span class="package-duration">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            4 Days / 3 Nights
+
+                        </span>
+
+                        <h3>
+                            Hanoi &amp; Ha Long Bay Tour
+                        </h3>
+
+                        <h4>Package Inclusions</h4>
+
+                        <ul>
+
+                            <li>Hotel accommodation</li>
+                            <li>Daily breakfast</li>
+                            <li>Ha Long Bay cruise</li>
+                            <li>Guided city tour</li>
+                            <li>Airport transfers</li>
+
+                        </ul>
+
+                        <div class="package-price">
+
+                            <small>Starting from</small>
+
+                            <strong>₱18,999</strong>
+
+                            <small>per person</small>
+
+                        </div>
+
+                        <a class="package-book"
+                           href="contact.html?package=Hanoi%20and%20Ha%20Long%20Bay">
+
+                            Book Now
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================
+                     VIETNAM TOUR PACKAGE 2
+                =========================== -->
+
+                <article class="package-card">
+
+                    <div class="package-image">
+
+                        <!-- CHANGE TOUR CARD PICTURE -->
+
+                        <img src="danang1.jpg"
+                             alt="Da Nang and Hoi An"
+                             loading="lazy">
+
+                        <span class="package-country">
+                            🇻🇳 Vietnam
+                        </span>
+
+                    </div>
+
+                    <div class="package-content">
+
+                        <span class="package-duration">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            5 Days / 4 Nights
+
+                        </span>
+
+                        <h3>
+                            Da Nang &amp; Hoi An Tour
+                        </h3>
+
+                        <h4>Package Inclusions</h4>
+
+                        <ul>
+
+                            <li>Hotel accommodation</li>
+                            <li>Daily breakfast</li>
+                            <li>Golden Bridge</li>
+                            <li>Ba Na Hills and Hoi An tour</li>
+                            <li>Airport transfers</li>
+
+                        </ul>
+
+                        <div class="package-price">
+
+                            <small>Starting from</small>
+
+                            <strong>₱24,999</strong>
+
+                            <small>per person</small>
+
+                        </div>
+
+                        <a class="package-book"
+                           href="contact.html?package=Da%20Nang%20and%20Hoi%20An">
+
+                            Book Now
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             JAPAN PRE-PACKAGED TOURS
+        =================================== -->
+
+        <section class="country-section"
+                 data-country-section="Japan"
+                 id="japan-packages">
+
+
+            <!-- JAPAN BANNER -->
+
+            <div class="country-banner japan-banner">
+
+                <!-- CHANGE JAPAN BANNER PICTURE -->
+
+                <img class="banner-background"
+                     src="japan.jpg.png"
+                     alt="Japan landscape"
+                     loading="lazy">
+
+                <div class="banner-overlay"></div>
+
+                <div class="country-banner-content">
+
+                    <span>
+                        DISCOVER THE LAND OF THE RISING SUN
+                    </span>
+
+                    <h2>Japan</h2>
+
+                    <p>
+                        Explore iconic landmarks, traditional
+                        culture, modern cities, beautiful cherry
+                        blossoms, and spectacular natural scenery.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- JAPAN HEADING -->
+
+            <div class="section-heading">
+
+                <span class="section-eyebrow">
+                    INTERNATIONAL TOUR PACKAGES
+                </span>
+
+                <h2>Japan Pre-Packaged Tours</h2>
+
+            </div>
+
+
+            <div class="package-grid">
+
+
+                <!-- ==========================
+                     JAPAN TOUR PACKAGE 1
+                =========================== -->
+
+                <article class="package-card">
+
+                    <div class="package-image">
+
+                        <!-- CHANGE TOUR CARD PICTURE -->
+
+                        <img src="mountfuji.jpg"
+                             alt="Tokyo and Mount Fuji"
+                             loading="lazy">
+
+                        <span class="package-country">
+                            🇯🇵 Japan
+                        </span>
+
+                    </div>
+
+                    <div class="package-content">
+
+                        <span class="package-duration">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            5 Days / 4 Nights
+
+                        </span>
+
+                        <h3>
+                            Tokyo &amp; Mount Fuji Tour
+                        </h3>
+
+                        <h4>Package Inclusions</h4>
+
+                        <ul>
+
+                            <li>Hotel accommodation</li>
+                            <li>Daily breakfast</li>
+                            <li>Tokyo city tour</li>
+                            <li>Mount Fuji sightseeing</li>
+                            <li>Airport transfers</li>
+
+                        </ul>
+
+                        <div class="package-price">
+
+                            <small>Starting from</small>
+
+                            <strong>₱39,999</strong>
+
+                            <small>per person</small>
+
+                        </div>
+
+                        <a class="package-book"
+                           href="contact.html?package=Tokyo%20and%20Mount%20Fuji">
+
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ==========================
+                     JAPAN TOUR PACKAGE 2
+                =========================== -->
+
+                <article class="package-card">
+
+                    <div class="package-image">
+
+                        <!-- CHANGE TOUR CARD PICTURE -->
+
+                        <img src="kyoto.png"
+                             alt="Osaka and Kyoto"
+                             loading="lazy">
+
+                        <span class="package-country">
+                            🇯🇵 Japan
+                        </span>
+
+                    </div>
+
+                    <div class="package-content">
+
+                        <span class="package-duration">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            5 Days / 4 Nights
+
+                        </span>
+
+                        <h3>
+                            Osaka &amp; Kyoto Tour
+                        </h3>
+
+                        <h4>Package Inclusions</h4>
+
+                        <ul>
+
+                            <li>Hotel accommodation</li>
+                            <li>Daily breakfast</li>
+                            <li>Osaka Castle tour</li>
+                            <li>Kyoto temple tour</li>
+                            <li>Guided sightseeing</li>
+
+                        </ul>
+
+                        <div class="package-price">
+
+                            <small>Starting from</small>
+
+                            <strong>₱42,999</strong>
+
+                            <small>per person</small>
+
+                        </div>
+
+                        <a class="package-book"
+                           href="contact.html?package=Osaka%20and%20Kyoto">
+
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             NO SEARCH RESULTS
+        =================================== -->
+
+        <div id="noPackageResults"
+             class="no-results"
+             role="status"
+             hidden>
+
+            <i class="bi bi-search"></i>
+
+            <h3>No matching tour packages</h3>
+
+            <p>
+                Try searching for Vietnam, Japan,
+                or a specific tour package.
+            </p>
+
+            <button type="button" id="resetPackages">
+
+                Show All Packages
+
+            </button>
+
+        </div>
+
+
+        <!-- ==================================
+             PACKAGE INFORMATION
+        =================================== -->
+
+        <div class="package-notice">
+
+            <i class="bi bi-info-circle"></i>
+
+            <p>
+                Package rates and inclusions are indicative
+                and subject to availability. Please contact
+                us to confirm final pricing and travel arrangements.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ======================================
+         WEBSITE FOOTER
+    ======================================= -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            Puerto Princesa of Wonder Travel and Tours
+
+        </div>
+
+        <p>
+
+            Services Cooperative Travel and Tours
+
+        </p>
+
+        <p class="copyright">
+
+            © 2026 Puerto Princesa of Wonder.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

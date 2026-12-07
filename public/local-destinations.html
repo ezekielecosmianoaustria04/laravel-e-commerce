@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <script src="booking-gate.js"></script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Explore Philippine Regions | Puerto Princesa of Wonder</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="local-destinations.css">
+<link rel="stylesheet" href="beyond-packages.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="local-destinations.js"></script><script defer src="beyond-packages.js" data-category="Local Destination"></script></head><body class="local-page">
+<header class="navbar ppow-header" aria-label="Website header">
+  <div class="brand-container">
+    <div class="company-logo"><img src="logo_travel_and_tour.jpg" alt="Company logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden>PW</span></div>
+    <div class="brand">Puerto Princesa of Wonder <span>Services Cooperative Travel and Tours</span></div>
+  </div>
+  <nav class="nav-links" id="mainNavigation" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="tripplanner.html">Trip Planner</a>
+    <a href="local-destinations.html" aria-current="page">Local Destinations</a>
+    <a href="beyond-philippines.html">Beyond the Philippines</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <div class="header-search-wrapper">
+      <button class="header-icon" id="headerSearchToggle" type="button" aria-label="Search destinations" aria-expanded="false" aria-controls="headerSearchForm"><i class="bi bi-search"></i></button>
+      <form class="home-search" id="headerSearchForm" role="search" hidden>
+        <input id="home-location-search" type="search" placeholder="Search destinations..." aria-label="Search destinations" autocomplete="off">
+        <button type="submit">Search</button><div class="search-results" id="home-search-results" aria-live="polite"></div>
+      </form>
+    </div>
+    <a href="customer-account.html" class="customer-avatar-btn" id="customerAccountButton" aria-label="Customer account"><img src="customer-user.jpg" alt="Customer account" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="customer-avatar-fallback" style="display:none"><i class="bi bi-person-fill"></i></span></a>
+    <button class="header-icon mobile-menu" id="mobileMenuToggle" type="button" aria-label="Navigation menu" aria-controls="mainNavigation" aria-expanded="false"><i class="bi bi-list"></i></button>
+  </div>
+</header>
+<main><section class="hero"><span class="eyebrow">CUSTOMIZE YOUR TRIP · PHILIPPINES</span><h1>Explore the Philippines</h1><p>Select Luzon, Visayas or Mindanao. Choose a region to reveal its provinces and cities, then explore them on the interactive map.</p></section><section class="local-feature" id="recommended-places"><div class="local-heading"><span class="eyebrow">EXPLORE PALAWAN</span><h2>Recommended Places</h2><p>Discover featured destinations for your next adventure.</p></div><div class="local-card-grid"><article class="local-card"><img src="puerto-princesa.jpg" alt="Puerto Princesa" loading="lazy"><div class="local-card-copy"><h3>Puerto Princesa</h3><p>Underground River and island adventures.</p><a class="local-btn" href="tripplanner.html?view=tour-only&amp;destination=Puerto%20Princesa">Explore Tours</a></div></article><article class="local-card"><img src="elnido.jpg" alt="El Nido" loading="lazy"><div class="local-card-copy"><h3>El Nido</h3><p>Lagoons, limestone cliffs and beaches.</p><a class="local-btn" href="tripplanner.html?view=tour-only&amp;destination=El%20Nido">Explore Tours</a></div></article><article class="local-card"><img src="coron.jpg" alt="Coron" loading="lazy"><div class="local-card-copy"><h3>Coron</h3><p>Lakes, reefs and island hopping.</p><a class="local-btn" href="tripplanner.html?view=tour-only&amp;destination=Coron">Explore Tours</a></div></article></div></section>
+<section class="workspace"><div class="intro"><span class="eyebrow">STEP 1 · CHOOSE AN ISLAND GROUP</span><h2>Where would you like to go?</h2></div><div class="island-options" role="group" aria-label="Island group"><button class="island-choice" data-island="Luzon" type="button"><span>⛰️</span><strong>Luzon</strong><small>North Philippines</small></button><button class="island-choice" data-island="Visayas" type="button"><span>🏝️</span><strong>Visayas</strong><small>Central Philippines</small></button><button class="island-choice" data-island="Mindanao" type="button"><span>🌴</span><strong>Mindanao</strong><small>South Philippines</small></button></div><div class="content-layout"><div class="explorer-panel"><div class="panel-heading"><span class="eyebrow">STEP 2 · SELECT A REGION</span><h2 id="selectedIslandTitle">Choose an island group</h2><p id="selectionHint">Click Luzon, Visayas or Mindanao to view the regions.</p></div><div id="regionOptions" class="region-options">
+<section class="region-group" data-island="Luzon" data-region="Region I (Ilocos Region)" id="luzon-0" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-luzon-0"><span>Region I (Ilocos Region)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-luzon-0" hidden>
+<button type="button" class="place-card" data-place="Ilocos Norte" data-lat="18.18" data-lng="120.59"><strong>Ilocos Norte</strong><small>Laoag and Batac</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Ilocos Sur" data-lat="17.57" data-lng="120.39"><strong>Ilocos Sur</strong><small>Vigan and Candon</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="La Union" data-lat="16.62" data-lng="120.32"><strong>La Union</strong><small>San Fernando (regional and provincial capital)</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Pangasinan" data-lat="15.89" data-lng="120.32"><strong>Pangasinan</strong><small>Dagupan, Alaminos, San Carlos and Urdaneta</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Luzon" data-region="Region II (Cagayan Valley)" id="luzon-1" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-luzon-1"><span>Region II (Cagayan Valley)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-luzon-1" hidden>
+<button type="button" class="place-card" data-place="Batanes" data-lat="20.45" data-lng="121.97"><strong>Batanes</strong><small>Basco; six municipalities</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Cagayan" data-lat="17.61" data-lng="121.72"><strong>Cagayan</strong><small>Tuguegarao and surrounding municipalities</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Isabela" data-lat="16.93" data-lng="121.77"><strong>Isabela</strong><small>Ilagan, Cauayan and Santiago</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Nueva Vizcaya" data-lat="16.33" data-lng="121.17"><strong>Nueva Vizcaya</strong><small>15 municipalities</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Quirino" data-lat="16.27" data-lng="121.58"><strong>Quirino</strong><small>Province of Quirino</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Luzon" data-region="Region III (Central Luzon)" id="luzon-2" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-luzon-2"><span>Region III (Central Luzon)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-luzon-2" hidden>
+<button type="button" class="place-card" data-place="Aurora" data-lat="15.76" data-lng="121.56"><strong>Aurora</strong><small>Baler; Sabang Beach, waterfalls and coastal views</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Bataan" data-lat="14.68" data-lng="120.48"><strong>Bataan</strong><small>Balanga; Mount Samat National Shrine and WWII sites</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Bulacan" data-lat="14.85" data-lng="120.82"><strong>Bulacan</strong><small>Malolos; Barasoain Church and San Jose del Monte</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Nueva Ecija" data-lat="15.58" data-lng="121.0"><strong>Nueva Ecija</strong><small>Palayan City and Cabanatuan; rice-growing plains</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Pampanga" data-lat="15.08" data-lng="120.62"><strong>Pampanga</strong><small>City of San Fernando; culinary destinations, Clark and Mount Pinatubo</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Tarlac" data-lat="15.48" data-lng="120.59"><strong>Tarlac</strong><small>Tarlac City; Monasterio de Tarlac and mountain trails</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Zambales" data-lat="15.35" data-lng="119.97"><strong>Zambales</strong><small>Iba; coves, beaches, Capones Island and mangoes</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Luzon" data-region="Region IV-A (CALABARZON)" id="luzon-3" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-luzon-3"><span>Region IV-A (CALABARZON)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-luzon-3" hidden>
+<button type="button" class="place-card" data-place="Cavite" data-lat="14.29" data-lng="120.87"><strong>Cavite</strong><small>Trece Martires</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Laguna" data-lat="14.23" data-lng="121.33"><strong>Laguna</strong><small>Santa Cruz</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Batangas" data-lat="13.75" data-lng="121.06"><strong>Batangas</strong><small>Batangas City</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Rizal" data-lat="14.6" data-lng="121.2"><strong>Rizal</strong><small>Antipolo</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Quezon" data-lat="13.96" data-lng="122.14"><strong>Quezon</strong><small>Lucena</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Luzon" data-region="MIMAROPA (Region IV-B)" id="luzon-4" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-luzon-4"><span>MIMAROPA (Region IV-B)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-luzon-4" hidden>
+<button type="button" class="place-card" data-place="Palawan" data-lat="9.74" data-lng="118.73"><strong>Palawan</strong><small>Puerto Princesa, El Nido, Coron and other destinations</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Luzon" data-region="National Capital Region (NCR)" id="luzon-5" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-luzon-5"><span>National Capital Region (NCR)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-luzon-5" hidden>
+<button type="button" class="place-card" data-place="Parañaque" data-lat="14.48" data-lng="121.02"><strong>Parañaque</strong><small>Metro Manila</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Pasay" data-lat="14.54" data-lng="121.0"><strong>Pasay</strong><small>Metro Manila</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Pasig" data-lat="14.58" data-lng="121.09"><strong>Pasig</strong><small>Metro Manila</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Makati" data-lat="14.55" data-lng="121.03"><strong>Makati</strong><small>Metro Manila</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Taguig" data-lat="14.52" data-lng="121.05"><strong>Taguig</strong><small>Metro Manila</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Manila" data-lat="14.6" data-lng="120.98"><strong>Manila</strong><small>Metro Manila</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Visayas" data-region="Western Visayas (Region VI)" id="visayas-0" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-visayas-0"><span>Western Visayas (Region VI)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-visayas-0" hidden>
+<button type="button" class="place-card" data-place="Aklan" data-lat="11.69" data-lng="122.37"><strong>Aklan</strong><small>Province of Aklan</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Antique" data-lat="11.23" data-lng="122.08"><strong>Antique</strong><small>Province of Antique</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Capiz" data-lat="11.58" data-lng="122.75"><strong>Capiz</strong><small>Province of Capiz</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Visayas" data-region="Central Visayas (Region VII)" id="visayas-1" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-visayas-1"><span>Central Visayas (Region VII)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-visayas-1" hidden>
+<button type="button" class="place-card" data-place="Cebu" data-lat="10.32" data-lng="123.9"><strong>Cebu</strong><small>Province of Cebu</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Bohol" data-lat="9.85" data-lng="124.14"><strong>Bohol</strong><small>Province of Bohol</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+<section class="region-group" data-island="Mindanao" data-region="SOCCSKSARGEN (Region XII)" id="mindanao-0" hidden><button type="button" class="region-toggle" aria-expanded="false" aria-controls="places-mindanao-0"><span>SOCCSKSARGEN (Region XII)</span><span class="chevron">⌄</span></button><div class="place-grid" id="places-mindanao-0" hidden>
+<button type="button" class="place-card" data-place="South Cotabato" data-lat="6.3" data-lng="124.85"><strong>South Cotabato</strong><small>Province of South Cotabato</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Cotabato" data-lat="7.22" data-lng="124.25"><strong>Cotabato</strong><small>Province of Cotabato</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Sultan Kudarat" data-lat="6.51" data-lng="124.42"><strong>Sultan Kudarat</strong><small>Province of Sultan Kudarat</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="Sarangani" data-lat="5.93" data-lng="125.14"><strong>Sarangani</strong><small>Province of Sarangani</small><span class="view-map">View on map ↗</span></button>
+<button type="button" class="place-card" data-place="General Santos" data-lat="6.11" data-lng="125.17"><strong>General Santos</strong><small>Highly urbanized city</small><span class="view-map">View on map ↗</span></button>
+</div></section>
+</div><p class="source-note">The region and province choices follow the list you provided; this is not a complete national directory. Locations on the map are approximate. </p></div><aside class="map-panel"><div class="map-top"><span class="eyebrow">INTERACTIVE MAP</span><h2>Philippines Map</h2><p id="mapSelection" aria-live="polite">Select an island group or destination to focus the map.</p></div><div id="philippinesMap" role="region" aria-label="Interactive map of the Philippines"></div><div class="map-foot">Map requires an internet connection. Markers are approximate reference points.</div></aside></div></section><div id="dbPackageAnchor"></div><section class="local-feature" id="palawan-packages"><div class="local-heading"><span class="eyebrow">EXPLORE PALAWAN</span><h2>Palawan Pre-Packaged Tours</h2><p>Ready-made tours. Confirm rates and availability with the agency.</p></div><div class="local-card-grid"><article class="local-card"><img src="puerto-princesa-underground-river.jpg" alt="Underground River Tour" loading="lazy"><div class="local-card-copy"><h3>Underground River Tour</h3><p>Puerto Princesa · Sample rate ₱2,800 / person</p><a class="local-btn" href="tripplanner.html?view=tour-only&amp;destination=Puerto%20Princesa">View Packages</a></div></article><article class="local-card"><img src="elnido.jpg" alt="El Nido Tour A" loading="lazy"><div class="local-card-copy"><h3>El Nido Tour A</h3><p>El Nido · Sample rate ₱1,600 / person</p><a class="local-btn" href="tripplanner.html?view=tour-only&amp;destination=El%20Nido">View Packages</a></div></article><article class="local-card"><img src="coron.jpg" alt="Coron Tour A" loading="lazy"><div class="local-card-copy"><h3>Coron Tour A</h3><p>Coron · Sample rate ₱1,300 / person</p><a class="local-btn" href="tripplanner.html?view=tour-only&amp;destination=Coron">View Packages</a></div></article></div></section></main><footer>
+      <div class="footer-brand">Puerto Princesa of Wonder Travel and Tours</div>
+
+      <p>Services Cooperative Travel and Tours</p>
+
+      <p class="copyright">
+        © 2026 Puerto Princesa of Wonder. All Rights Reserved.
+      </p>
+    </footer></body></html>

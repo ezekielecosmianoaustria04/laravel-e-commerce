@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Puerto Princesa of Wonder</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="ppow-admin-body">
+    <!-- AUTH GATE -->
+    <section id="adminAuthGate" class="auth-gate-overlay" hidden>
+      <div class="auth-gate-card">
+        <div class="auth-gate-brand">
+          <img
+            src="logo_travel_and_tour.jpg"
+            alt="Logo"
+            onerror="this.style.display = 'none'"
+          />
+          <div>
+            <span class="auth-kicker">COOPERATIVE ADMIN PORTAL</span>
+            <h1>Ms. Jeannyveve Cusi</h1>
+          </div>
+        </div>
+        <p>
+          Sign in to manage tour packages, guest records, reservations, and
+          cooperative reports.
+        </p>
+        <form id="adminGateForm" class="auth-gate-form">
+          <label>
+            <span>Email Address</span>
+            <input
+              id="gateEmail"
+              type="email"
+              value="jeannyveve.cusi@yahoo.com"
+              required
+            />
+          </label>
+          <label>
+            <span>Password</span>
+            <input
+              id="gatePassword"
+              type="password"
+              value="admin123"
+              required
+            />
+          </label>
+          <div class="auth-gate-actions">
+            <button type="submit" class="btn-primary-solid">Sign In</button>
+            <button type="button" id="gateQuickBtn" class="btn-neutral-outline">
+              Quick Unlock
+            </button>
+          </div>
+          <p id="gateError" class="gate-error" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN SHELL -->
+    <div id="adminShell" class="admin-shell" hidden>
+      <!-- SIDEBAR -->
+      <aside
+        class="admin-sidebar"
+        id="adminSidebar"
+        aria-label="Admin navigation"
+      >
+        <div class="sidebar-top-brand">
+          <img
+            class="sidebar-seal"
+            src="logo_seal.png"
+            alt="Puerto Princesa Islands of Wonder Services Coop Travel and Tours"
+          />
+          <div class="sidebar-brand-text">
+            <strong>Puerto Princesa of Wonder</strong>
+            <span>Services Cooperative Travel and Tours</span>
+          </div>
+          <button
+            type="button"
+            id="mobileSidebarClose"
+            class="mobile-close-btn"
+            aria-label="Close sidebar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">&#9638;</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="admins">
+            <span class="nav-icon">&#128100;</span>
+            <span>Admins</span>
+          </button>
+
+          <!-- TOURS GROUP -->
+          <div class="nav-group open">
+            <button type="button" class="nav-item nav-group-toggle">
+              <span class="nav-icon">&#9992;</span>
+              <span>Tours</span>
+              <span class="nav-caret">&#9662;</span>
+            </button>
+            <div class="nav-submenu">
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="tours"
+                data-category="Tour Only"
+              >
+                Tour Only
+              </button>
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="tours"
+                data-category="Customized Trip"
+              >
+                Customized Trip
+              </button>
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="tours"
+                data-category="Local Destination"
+              >
+                Local Destination
+              </button>
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="tours"
+                data-category="Beyond the Philippines"
+              >
+                Beyond the Philippines
+              </button>
+            </div>
+          </div>
+
+          <!-- MERGED CUSTOMER & BOOKINGS GROUP -->
+          <div class="nav-group open">
+            <button type="button" class="nav-item nav-group-toggle">
+              <span class="nav-icon">&#128203;</span>
+              <span>Customer &amp; Bookings</span>
+              <span class="nav-caret">&#9662;</span>
+            </button>
+            <div class="nav-submenu">
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="bookings"
+                data-booking-tab="guests"
+              >
+                Guest Information
+              </button>
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="bookings"
+                data-booking-tab="payments"
+              >
+                Payments
+              </button>
+            </div>
+          </div>
+
+          <!-- DESTINATIONS GROUP -->
+          <div class="nav-group open">
+            <button type="button" class="nav-item nav-group-toggle">
+              <span class="nav-icon">&#127758;</span>
+              <span>Destinations</span>
+              <span class="nav-caret">&#9662;</span>
+            </button>
+            <div class="nav-submenu">
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="destinations"
+                data-dest-tab="Local Destination"
+              >
+                Local Destination
+              </button>
+              <button
+                type="button"
+                class="nav-subitem"
+                data-view="destinations"
+                data-dest-tab="Beyond the Philippines"
+              >
+                Beyond the Philippines
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="nav-item" data-view="reports">
+            <span class="nav-icon">&#128200;</span>
+            <span>Reports</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="inquiries">
+            <span class="nav-icon">&#9993;</span>
+            <span>Inquiry</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="accommodations">
+            <span class="nav-icon">&#127976;</span>
+            <span>Hotel Accommodation</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="settings">
+            <span class="nav-icon">&#9881;</span>
+            <span>Settings</span>
+          </button>
+
+          <button
+            type="button"
+            id="sidebarLogoutBtn"
+            class="nav-item nav-logout"
+          >
+            <span class="nav-icon">&#8617;</span>
+            <span>Logout</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- RIGHT WORKSPACE -->
+      <div class="admin-content-wrapper">
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobileSidebarOpen"
+              class="mobile-menu-btn"
+              aria-label="Open menu"
+            >
+              &#9776;
+            </button>
+            <div>
+              <span class="topbar-sub"
+                >Puerto Princesa of Wonder Services Cooperative</span
+              >
+              <h1 class="welcome-heading">
+                Welcome, <span class="welcome-name">Ms. Jeannyveve Cusi!</span>
+              </h1>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button
+              type="button"
+              id="notifToggleBtn"
+              class="notif-bell-btn"
+              aria-label="Pending notifications"
+            >
+              <span>&#128276;</span>
+              <span id="notifBadgeCount" class="notif-badge">0</span>
+            </button>
+
+            <div class="admin-profile-chip">
+              <img
+                src="customer-user.jpg"
+                alt="Ms. Jeannyveve Cusi"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+              <span class="profile-chip-fallback" style="display: none"
+                >JC</span
+              >
+              <div class="profile-chip-text">
+                <strong>Ms. Jeannyveve Cusi</strong>
+                <small>General Manager</small>
+              </div>
+            </div>
+
+            <div id="notifPopover" class="notif-popover" hidden>
+              <div class="notif-popover-head">
+                <strong>Pending Guest Records</strong>
+                <button type="button" id="clearNotifViewBtn">
+                  Open Guest Info
+                </button>
+              </div>
+              <ul id="notifList" class="notif-list"></ul>
+            </div>
+          </div>
+        </header>
+
+        <!-- =========================================================
+           VIEW 1: DASHBOARD OVERVIEW
+      ========================================================== -->
+        <main id="view-dashboard" class="dashboard-main active-view">
+          <!-- PRIMARY 4 KPI CARDS -->
+          <section class="kpi-grid" aria-label="Primary metrics">
+            <article class="kpi-card kpi-blue" data-jump-view="bookings">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Total Customers</span>
+                <span class="kpi-arrow">&rarr;</span>
+              </div>
+              <div class="kpi-value" id="kpiTotalCustomers">1,245</div>
+              <div class="kpi-foot">Active &amp; repeat travelers</div>
+            </article>
+
+            <article class="kpi-card kpi-emerald" data-jump-view="bookings">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Total Bookings</span>
+                <span class="kpi-arrow">&rarr;</span>
+              </div>
+              <div class="kpi-value" id="kpiTotalBookings">378</div>
+              <div class="kpi-foot">Confirmed &amp; active reservations</div>
+            </article>
+
+            <article class="kpi-card kpi-amber" data-jump-view="reports">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Total Earnings</span>
+                <span class="kpi-arrow">&rarr;</span>
+              </div>
+              <div class="kpi-value" id="kpiTotalEarnings">&#8369;785,950</div>
+              <div class="kpi-foot">Gross cooperative tour revenue</div>
+            </article>
+
+            <article class="kpi-card kpi-slate" data-jump-view="tours">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Total Tours</span>
+                <span class="kpi-arrow">&rarr;</span>
+              </div>
+              <div class="kpi-value" id="kpiTotalTours">42</div>
+              <div class="kpi-foot">Published &amp; active packages</div>
+            </article>
+          </section>
+
+          <!-- SECONDARY 4 BREAKDOWN CARDS -->
+          <section class="kpi-subgrid" aria-label="Tour category breakdown">
+            <article
+              class="sub-kpi-card"
+              data-jump-tourcat="Beyond the Philippines"
+            >
+              <div class="sub-kpi-meta">
+                <span class="sub-kpi-tag tag-indigo">International</span>
+                <strong class="sub-kpi-count" id="kpiCountBeyond">0</strong>
+              </div>
+              <div class="sub-kpi-title">Beyond Philippines</div>
+              <p class="sub-kpi-desc">Overseas packages &amp; group bookings</p>
+            </article>
+
+            <article class="sub-kpi-card" data-jump-tourcat="Local Destination">
+              <div class="sub-kpi-meta">
+                <span class="sub-kpi-tag tag-teal">Domestic</span>
+                <strong class="sub-kpi-count" id="kpiCountLocal">0</strong>
+              </div>
+              <div class="sub-kpi-title">Local</div>
+              <p class="sub-kpi-desc">Palawan &amp; Philippine island tours</p>
+            </article>
+
+            <article class="sub-kpi-card" data-jump-tourcat="Customized Trip">
+              <div class="sub-kpi-meta">
+                <span class="sub-kpi-tag tag-amber">Tailor-Made</span>
+                <strong class="sub-kpi-count" id="kpiCountCustomized">0</strong>
+              </div>
+              <div class="sub-kpi-title">Customized</div>
+              <p class="sub-kpi-desc">
+                Custom itinerary &amp; private arrangements
+              </p>
+            </article>
+
+            <article class="sub-kpi-card" data-jump-tourcat="Tour Only">
+              <div class="sub-kpi-meta">
+                <span class="sub-kpi-tag tag-blue">Standard</span>
+                <strong class="sub-kpi-count" id="kpiCountTourOnly">0</strong>
+              </div>
+              <div class="sub-kpi-title">Tour Only</div>
+              <p class="sub-kpi-desc">
+                Day tours &amp; scheduled joiner packages
+              </p>
+            </article>
+          </section>
+
+          <!-- ROW 2: BOOKING OVERVIEW + TOP DESTINATIONS -->
+          <section class="bento-row-2">
+            <div class="panel-card chart-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Booking Overview</h2>
+                  <p class="panel-caption">
+                    Monthly reservation volume vs. earnings trend
+                  </p>
+                </div>
+                <div class="overview-controls">
+                  <div class="month-highlight-pill">
+                    <span>Bookings This Month:</span>
+                    <strong id="bookingsThisMonthValue">0</strong>
+                  </div>
+                  <select
+                    id="overviewRangeSelect"
+                    class="panel-select"
+                    aria-label="Overview timeframe"
+                  >
+                    <option value="6m" selected>Last 6 Months</option>
+                    <option value="3m">Last 3 Months</option>
+                    <option value="ytd">Year to Date</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="line-legend">
+                <span><i class="dot-blue"></i> Bookings</span>
+                <span><i class="dot-green"></i> Earnings</span>
+              </div>
+
+              <div id="bookingLineChartWrap" class="line-chart-wrap"></div>
+            </div>
+
+            <div class="panel-card top-dest-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Top Destinations</h2>
+                  <p class="panel-caption">Most booked routes this season</p>
+                </div>
+                <button
+                  type="button"
+                  class="link-action-btn"
+                  data-jump-view="destinations"
+                >
+                  View All &rarr;
+                </button>
+              </div>
+
+              <div id="topDestinationsList" class="top-dest-list"></div>
+            </div>
+          </section>
+
+          <!-- ROW 3: RECENT BOOKINGS + PAYMENT OVERVIEW -->
+          <section class="bento-row-3">
+            <div class="panel-card recent-bookings-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent Guest Bookings</h2>
+                  <p class="panel-caption">
+                    Latest guest records and verification status
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="link-action-btn"
+                  data-jump-view="bookings"
+                >
+                  Manage All &rarr;
+                </button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="clean-data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Fullname</th>
+                      <th>Tour Type</th>
+                      <th>Destination</th>
+                      <th>Booking ID</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentBookingsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card payment-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Payment Overview</h2>
+                  <p class="panel-caption">Collections by payment channel</p>
+                </div>
+                <select
+                  id="paymentPeriodSelect"
+                  class="panel-select"
+                  aria-label="Payment period"
+                >
+                  <option value="month" selected>This Month</option>
+                  <option value="quarter">This Quarter</option>
+                </select>
+              </div>
+
+              <div class="donut-layout">
+                <div id="paymentDonutWrap" class="donut-chart-wrap"></div>
+                <ul id="paymentBreakdownList" class="payment-legend-list"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ROW 4: QUICK ACTIONS + RECENT INQUIRIES -->
+          <section class="bento-row-4">
+            <div class="panel-card quick-actions-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Quick Actions</h2>
+                  <p class="panel-caption">
+                    Direct shortcuts for daily operations
+                  </p>
+                </div>
+              </div>
+
+              <div class="quick-actions-grid three-cols">
+                <button
+                  type="button"
+                  class="qa-btn qa-emerald"
+                  id="qaCreateBookingBtn"
+                >
+                  <span class="qa-icon">&#128197;</span>
+                  <span>Add Guest Booking</span>
+                </button>
+                <button type="button" class="qa-btn qa-amber" id="qaAddTourBtn">
+                  <span class="qa-icon">&#9992;</span>
+                  <span>Add Tour Package</span>
+                </button>
+                <button
+                  type="button"
+                  class="qa-btn qa-blue"
+                  id="qaOpenReportsBtn"
+                >
+                  <span class="qa-icon">&#128200;</span>
+                  <span>Generate Report</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-card recent-inquiries-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent Inquiries</h2>
+                  <p class="panel-caption">
+                    Click the arrow down icon to view full message
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="link-action-btn"
+                  data-jump-view="inquiries"
+                >
+                  View All &rarr;
+                </button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="clean-data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Name</th>
+                      <th>Message</th>
+                      <th></th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentInquiriesTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- =========================================================
+           VIEW 2: TOURS & PACKAGES (ATTACH 5PICS ACROSS ALL CATEGORIES)
+      ========================================================== -->
+        <section id="view-tours" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow"
+                >TOUR INVENTORY &amp; AVAILABILITY</span
+              >
+              <h2>Tour Packages Management</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-neutral-outline"
+              data-jump-view="dashboard"
+            >
+              &larr; Back to Dashboard
+            </button>
+          </div>
+
+          <div class="filter-pills-row" id="tourCategoryTabs">
+            <button
+              type="button"
+              class="pill-tab active"
+              data-tour-cat="Tour Only"
+            >
+              Tour Only
+            </button>
+            <button
+              type="button"
+              class="pill-tab"
+              data-tour-cat="Customized Trip"
+            >
+              Customized Trip
+            </button>
+            <button
+              type="button"
+              class="pill-tab"
+              data-tour-cat="Local Destination"
+            >
+              Local Destination
+            </button>
+            <button
+              type="button"
+              class="pill-tab"
+              data-tour-cat="Beyond the Philippines"
+            >
+              Beyond the Philippines
+            </button>
+          </div>
+
+          <div class="crud-split-grid">
+            <form id="tourCrudForm" class="panel-card crud-form">
+              <div class="panel-header">
+                <div>
+                  <h3 id="tourFormHeading">Add New Tour Package</h3>
+                  <p class="panel-caption">
+                    Category:
+                    <strong id="activeTourCategoryLabel">Tour Only</strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="cancelTourEditBtn"
+                  class="btn-mini-ghost"
+                  hidden
+                >
+                  Cancel
+                </button>
+              </div>
+              <input type="hidden" id="editingTourId" />
+
+              <div class="field-group" id="countryField" hidden>
+                <span>Country</span>
+                <select id="tourCountrySelect">
+                  <option value="">-- Choose country --</option>
+                </select>
+              </div>
+
+              <label class="field-group" id="destField">
+                <span>Destination</span>
+                <input id="tourDestInput" type="text" placeholder="e.g. Puerto Princesa" />
+              </label>
+
+              <label class="field-group">
+                <span>Package Name</span>
+                <input id="tourNameInput" type="text" placeholder="e.g. Underground River Tour" />
+              </label>
+
+              <!-- ITINERARY: number of days, then one accordion per day -->
+              <div class="field-group">
+                <div class="attach-row-header">
+                  <span>Number of Days</span>
+                  <span class="attach-badge-pill" id="itineraryNightsLabel">0 Days / 0 Nights</span>
+                </div>
+                <select id="itineraryDaysSelect"></select>
+                <div id="itineraryList" class="draft-list"></div>
+              </div>
+
+              <label class="field-group">
+                <span>Price (&#8369;)</span>
+                <input id="tourPriceInput" type="number" min="0" step="50" placeholder="e.g. 2800" />
+              </label>
+
+              <label class="field-group">
+                <span>Description</span>
+                <textarea id="tourDescInput" rows="3" placeholder="Short summary of the package..."></textarea>
+              </label>
+
+              <label class="field-group">
+                <span>Package Inclusions</span>
+                <textarea id="tourInclusionsInput" rows="3" placeholder="One item per line, e.g. Entrance fees"></textarea>
+              </label>
+
+              <label class="field-group">
+                <span>Package Exclusions</span>
+                <textarea id="tourExclusionsInput" rows="3" placeholder="One item per line, e.g. Personal expenses"></textarea>
+              </label>
+
+              <!-- PICTURES (UP TO 10) -->
+              <div class="field-group">
+                <div class="attach-row-header">
+                  <span>Attach Pictures</span>
+                  <span class="attach-badge-pill" id="tourFivePicsCount">0 / 10 pics</span>
+                </div>
+                <label
+                  class="attach-circle-trigger"
+                  for="tourFivePicsInput"
+                  title="Attach up to 10 pictures"
+                >
+                  <span class="attach-circle-icon">&#128247;</span>
+                  <span>Attach Picture (Up to 10 pics)</span>
+                </label>
+                <input
+                  id="tourFivePicsInput"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  hidden
+                />
+                <div id="tourFivePicsPreview" class="multi-pic-strip"></div>
+              </div>
+
+              <button
+                type="submit"
+                id="saveTourBtn"
+                class="btn-primary-solid full-w"
+              >
+                Save Tour Package
+              </button>
+            </form>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Tour Packages List</h3>
+                <input
+                  id="tourSearchInput"
+                  type="search"
+                  class="table-search-input"
+                  placeholder="Search package or destination..."
+                />
+              </div>
+              <div class="table-scroll">
+                <table class="clean-data-table">
+                  <thead>
+                    <tr>
+                      <th>Package</th>
+                      <th>Photos (up to 10)</th>
+                      <th>Destination</th>
+                      <th>Price</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="toursCrudTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           VIEW 3: GUEST INFORMATION & PAYMENTS
+      ========================================================== -->
+        <section id="view-bookings" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow"
+                >TBLGUESTINFORMATION &amp; RESERVATION RECORDS</span
+              >
+              <h2>Guest Information Management</h2>
+            </div>
+            <div class="banner-actions">
+              <button
+                type="button"
+                id="openNewBookingModalBtn"
+                class="btn-primary-solid"
+              >
+                + Add Guest Record
+              </button>
+              <button
+                type="button"
+                class="btn-neutral-outline"
+                data-jump-view="dashboard"
+              >
+                &larr; Back to Dashboard
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-pills-row" id="bookingSubTabs">
+            <button type="button" class="pill-tab active" data-bsub="guests">
+              Guest Information
+            </button>
+            <button type="button" class="pill-tab" data-bsub="payments">
+              Payments
+            </button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3 id="bookingSubHeading">Guest Information Management</h3>
+              <div class="toolbar-inline">
+                <select id="bookingStatusFilterSelect" class="panel-select">
+                  <option value="All">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Processing">Processing</option>
+                  <option value="Confirmed">Confirmed</option>
+                </select>
+                <input
+                  id="bookingTableSearch"
+                  type="search"
+                  class="table-search-input"
+                  placeholder="Search fullname, email, passport, flight..."
+                />
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="clean-data-table">
+                <thead id="bookingsDynamicThead"></thead>
+                <tbody id="bookingsDynamicTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           VIEW 4: REPORTS MODULE
+      ========================================================== -->
+        <section id="view-reports" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow"
+                >OPERATIONAL &amp; FINANCIAL ANALYTICS</span
+              >
+              <h2>Cooperative Tour &amp; Earnings Reports</h2>
+            </div>
+            <div class="banner-actions">
+              <button
+                type="button"
+                id="exportReportCsvBtn"
+                class="btn-primary-solid"
+              >
+                Export CSV Report
+              </button>
+              <button
+                type="button"
+                id="printReportBtn"
+                class="btn-neutral-outline"
+              >
+                Print Report
+              </button>
+              <button
+                type="button"
+                class="btn-neutral-outline"
+                data-jump-view="dashboard"
+              >
+                &larr; Dashboard
+              </button>
+            </div>
+          </div>
+
+          <div class="report-summary-grid">
+            <div class="panel-card report-stat-box">
+              <span>Gross Earnings (Confirmed)</span>
+              <strong id="repConfirmedEarnings">&#8369;0</strong>
+              <small>Settled &amp; confirmed guest bookings</small>
+            </div>
+            <div class="panel-card report-stat-box">
+              <span>Pending / Pipeline Value</span>
+              <strong id="repPendingEarnings">&#8369;0</strong>
+              <small>Awaiting payment verification</small>
+            </div>
+            <div class="panel-card report-stat-box">
+              <span>Average Booking Value</span>
+              <strong id="repAvgBooking">&#8369;0</strong>
+              <small>Per guest booking</small>
+            </div>
+            <div class="panel-card report-stat-box">
+              <span>Total Guest Records</span>
+              <strong id="repTotalPax">0</strong>
+              <small>Registered in tblGuestinformation</small>
+            </div>
+          </div>
+
+          <div class="bento-row-2">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Earnings &amp; Bookings by Tour Category</h3>
+                  <p class="panel-caption">
+                    Breakdown across Tour Only, Customized Trip, Local
+                    Destination, and Beyond the Philippines
+                  </p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="clean-data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Guests</th>
+                      <th>Earnings</th>
+                      <th>Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportCategoryTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Collections by Payment Method</h3>
+                  <p class="panel-caption">Verified payment distribution</p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="clean-data-table">
+                  <thead>
+                    <tr>
+                      <th>Payment Method</th>
+                      <th>Transactions</th>
+                      <th>Total Collected</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportPaymentTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Guest Booking &amp; Earnings Ledger</h3>
+                <p class="panel-caption">
+                  Complete itemized log linked to Bookinginformation_id
+                </p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="clean-data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Booking ID</th>
+                    <th>Fullname</th>
+                    <th>Category</th>
+                    <th>Destination</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Earnings</th>
+                  </tr>
+                </thead>
+                <tbody id="reportLedgerTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           VIEW 5: DESTINATIONS & HOTEL ACCOMMODATION (WITH COMPANY & BED PICS)
+      ========================================================== -->
+        <section id="view-destinations" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow"
+                >LOCAL &amp; INTERNATIONAL DESTINATIONS</span
+              >
+              <h2>Destinations Overview</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-neutral-outline"
+              data-jump-view="dashboard"
+            >
+              &larr; Back to Dashboard
+            </button>
+          </div>
+
+          <div class="filter-pills-row" id="destFilterTabs">
+            <button
+              type="button"
+              class="pill-tab active"
+              data-dest-filter="All"
+            >
+              All Destinations
+            </button>
+            <button
+              type="button"
+              class="pill-tab"
+              data-dest-filter="Local Destination"
+            >
+              Local Destination
+            </button>
+            <button
+              type="button"
+              class="pill-tab"
+              data-dest-filter="Beyond the Philippines"
+            >
+              Beyond the Philippines
+            </button>
+          </div>
+
+          <div id="destinationsCardsGrid" class="dest-cards-grid"></div>
+        </section>
+
+        <section id="view-accommodations" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow">PARTNER STAYS</span>
+              <h2>Hotel Accommodation</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-neutral-outline"
+              data-jump-view="dashboard"
+            >
+              &larr; Back to Dashboard
+            </button>
+          </div>
+
+          <div class="crud-split-grid">
+            <form id="hotelCrudForm" class="panel-card crud-form">
+              <div class="panel-header">
+                <h3 id="hotelFormHeading">Add / Edit Hotel Accommodation</h3>
+                <button
+                  type="button"
+                  id="cancelHotelEditBtn"
+                  class="btn-mini-ghost"
+                  hidden
+                >
+                  Cancel
+                </button>
+              </div>
+              <input type="hidden" id="editingHotelId" />
+
+              <label class="field-group">
+                <span>Hotel / Resort</span>
+                <input
+                  id="hotelNameInput"
+                  type="text"
+                  placeholder="e.g. Puerto Princesa Bayfront Hotel"
+                  required
+                />
+              </label>
+
+              <label class="field-group">
+                <span>Location</span>
+                <input
+                  id="hotelLocInput"
+                  type="text"
+                  placeholder="e.g. Puerto Princesa"
+                  required
+                />
+              </label>
+
+              <label class="field-group">
+                <span>Room / Bed Option</span>
+                <input
+                  id="hotelRoomInput"
+                  type="text"
+                  placeholder="e.g. Deluxe Twin / Family Room"
+                  required
+                />
+              </label>
+
+              <label class="field-group">
+                <span>Rate / Night (&#8369;)</span>
+                <input
+                  id="hotelRateInput"
+                  type="number"
+                  min="0"
+                  step="100"
+                  placeholder="e.g. 3200"
+                  required
+                />
+              </label>
+
+              <label class="field-group">
+                <span>1. Attached Picture of Company</span>
+                <input
+                  id="hotelCompanyPicInput"
+                  type="file"
+                  accept="image/*"
+                  class="file-input-styled"
+                />
+                <div
+                  id="hotelCompanyPicPreview"
+                  class="single-pic-preview"
+                ></div>
+              </label>
+
+              <label class="field-group">
+                <span>2. Attached Picture of Bed</span>
+                <input
+                  id="hotelBedPicInput"
+                  type="file"
+                  accept="image/*"
+                  class="file-input-styled"
+                />
+                <div id="hotelBedPicPreview" class="single-pic-preview"></div>
+              </label>
+
+              <button
+                type="submit"
+                id="saveHotelBtn"
+                class="btn-primary-solid full-w"
+              >
+                Save Hotel Accommodation
+              </button>
+            </form>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Partner Hotels List</h3>
+                <input
+                  id="hotelSearchInput"
+                  type="search"
+                  class="table-search-input"
+                  placeholder="Search hotel, location, room..."
+                />
+              </div>
+              <div class="table-scroll">
+                <table class="clean-data-table">
+                  <thead>
+                    <tr>
+                      <th>Hotel / Resort</th>
+                      <th>Company &amp; Bed Pic</th>
+                      <th>Location</th>
+                      <th>Room / Bed Option</th>
+                      <th>Rate / Night</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accommodationsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           VIEW 6: INQUIRIES, ADMINS & SETTINGS
+      ========================================================== -->
+        <section id="view-inquiries" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow"
+                >CUSTOMER MESSAGES &amp; SUPPORT</span
+              >
+              <h2>Customer Inquiries</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-neutral-outline"
+              data-jump-view="dashboard"
+            >
+              &larr; Back to Dashboard
+            </button>
+          </div>
+
+          <div class="panel-card">
+            <div class="table-scroll">
+              <table class="clean-data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Expand</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="allInquiriesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-admins" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow">COOPERATIVE STAFF ACCESS</span>
+              <h2>Administrator Accounts</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-neutral-outline"
+              data-jump-view="dashboard"
+            >
+              &larr; Back to Dashboard
+            </button>
+          </div>
+
+          <div class="panel-card">
+            <div class="table-scroll">
+              <table class="clean-data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ms. Jeannyveve Cusi</strong></td>
+                    <td>jeannyveve.cusi@yahoo.com</td>
+                    <td>General Manager / Primary Admin</td>
+                    <td>
+                      <span class="badge-pill badge-confirmed">Active</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Cooperative Operations Desk</td>
+                    <td>operations@puertoprincesawonder.ph</td>
+                    <td>Booking &amp; Dispatch Staff</td>
+                    <td>
+                      <span class="badge-pill badge-processing">Standby</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-settings" class="sub-module-view" hidden>
+          <div class="module-banner">
+            <div>
+              <span class="module-eyebrow">SYSTEM PREFERENCES</span>
+              <h2>Dashboard Settings</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-neutral-outline"
+              data-jump-view="dashboard"
+            >
+              &larr; Back to Dashboard
+            </button>
+          </div>
+
+          <div class="panel-card settings-card">
+            <p>
+              Signed in as
+              <strong>Ms. Jeannyveve Cusi</strong> (jeannyveve.cusi@yahoo.com).
+            </p>
+            <div class="settings-btn-row">
+              <button
+                type="button"
+                id="restoreAllDemoDataBtn"
+                class="btn-neutral-outline"
+              >
+                Reset Default Data
+              </button>
+              <button
+                type="button"
+                id="settingsSignOutBtn"
+                class="btn-primary-solid"
+              >
+                Lock Admin Session
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+          <span
+            >&copy; 2026 Puerto Princesa of Wonder Services Cooperative Travel
+            and Tours. All rights reserved.</span
+          >
+          <div class="footer-links">
+            <a href="index.html">Customer Home</a>
+            <span>&middot;</span>
+            <a href="tripplanner.html">Trip Planner</a>
+            <span>&middot;</span>
+            <a href="admin.html">Admin Panel</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- MODAL FOR ADDING GUEST INFORMATION & CUSTOMER DETAILS -->
+    <dialog id="quickActionDialog" class="admin-dialog">
+      <form id="quickActionForm" method="dialog" class="dialog-box">
+        <div class="dialog-head">
+          <h3>Add Guest Information</h3>
+          <button type="button" id="closeDialogBtn" class="dialog-x">
+            &times;
+          </button>
+        </div>
+        <div class="dialog-body dialog-grid-2">
+          <label class="field-group"
+            ><span>Fullname</span><input id="gFullname" type="text" required
+          /></label>
+          <label class="field-group"
+            ><span>Birthdate</span><input id="gBirthdate" type="date" required
+          /></label>
+          <label class="field-group"
+            ><span>Email</span
+            ><input
+              id="gEmail"
+              type="email"
+              placeholder="guest@email.com"
+              required
+          /></label>
+          <label class="field-group"
+            ><span>Contact_no</span
+            ><input
+              id="gContactNo"
+              type="text"
+              placeholder="0917-000-0000"
+              required
+          /></label>
+          <label class="field-group"
+            ><span>Passport_no</span
+            ><input id="gPassportNo" type="text" placeholder="P1234567A"
+          /></label>
+          <label class="field-group"
+            ><span>Flight_no</span
+            ><input id="gFlightNo" type="text" placeholder="5J-637"
+          /></label>
+          <label class="field-group"
+            ><span>Flight_photo (Filename/Ref)</span
+            ><input
+              id="gFlightPhoto"
+              type="text"
+              placeholder="flight_ticket.jpg"
+          /></label>
+          <label class="field-group"
+            ><span>Valid_id (ID Type/Ref)</span
+            ><input
+              id="gValidId"
+              type="text"
+              placeholder="Philippine Passport / National ID"
+              required
+          /></label>
+
+          <label class="field-group"
+            ><span>1. Tour Package</span
+            ><input
+              id="gTourPackage"
+              type="text"
+              placeholder="e.g. Underground River Tour"
+              required
+          /></label>
+          <label class="field-group"
+            ><span>Tour Category</span>
+            <select id="gTourCategory">
+              <option value="Tour Only">Tour Only</option>
+              <option value="Customized Trip">Customized Trip</option>
+              <option value="Local Destination">Local Destination</option>
+              <option value="Beyond the Philippines">
+                Beyond the Philippines
+              </option>
+            </select>
+          </label>
+          <label class="field-group"
+            ><span>Destination</span
+            ><input
+              id="gDestLabel"
+              type="text"
+              value="Puerto Princesa"
+              required
+          /></label>
+
+          <label class="field-group"
+            ><span>2. Hotel Accommodation</span
+            ><input
+              id="gHotelName"
+              type="text"
+              placeholder="e.g. Puerto Princesa Bayfront Hotel"
+              required
+          /></label>
+          <label class="field-group"
+            ><span>Room &amp; Stay Duration</span
+            ><input
+              id="gHotelRoom"
+              type="text"
+              placeholder="e.g. Deluxe Twin (3D2N)"
+              required
+          /></label>
+
+          <label class="field-group"
+            ><span>3. Guests (Pax)</span
+            ><input id="gPax" type="number" min="1" value="2" required
+          /></label>
+          <label class="field-group"
+            ><span>Amount (&#8369;)</span
+            ><input
+              id="gAmount"
+              type="number"
+              min="500"
+              step="100"
+              value="2800"
+              required
+          /></label>
+          <label class="field-group"
+            ><span>Payment Method</span>
+            <select id="gPaymentMethod">
+              <option value="GCash">GCash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Others">Others</option>
+            </select>
+          </label>
+          <label class="field-group"
+            ><span>Status</span>
+            <select id="gStatus">
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Confirmed">Confirmed</option>
+            </select>
+          </label>
+        </div>
+        <div class="dialog-foot">
+          <button
+            type="button"
+            id="cancelDialogBtn"
+            class="btn-neutral-outline"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary-solid">
+            Save Guest Record
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

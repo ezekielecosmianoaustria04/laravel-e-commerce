@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="booking-gate.js"></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Puerto Princesa of Wonder</title>
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS FILES -->
+
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="stylesheet" href="contact.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script defer src="contact.js"></script>
+
+</head>
+
+<body class="contact-page">
+
+    <!-- ======================================
+         WEBSITE HEADER
+    ======================================= -->
+
+    <header class="navbar ppow-header"
+            aria-label="Website header">
+
+        <div class="brand-container">
+
+            <div class="company-logo">
+
+                <img src="logo_travel_and_tour.jpg"
+                     alt="Company Logo"
+                     onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+
+                <span class="logo-fallback" hidden>
+                    PW
+                </span>
+
+            </div>
+
+            <div class="brand">
+
+                Puerto Princesa of Wonder
+
+                <span>
+                    Services Cooperative Travel and Tours
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN NAVIGATION -->
+
+        <nav class="nav-links"
+             id="mainNavigation"
+             aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="tripplanner.html">Trip Planner</a>
+
+            <a href="local-destinations.html">
+                Local Destinations
+            </a>
+
+            <a href="beyond-philippines.html">
+                Beyond the Philippines
+            </a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html"
+               class="active"
+               aria-current="page">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <!-- SEARCH BAR -->
+
+            <div class="header-search-wrapper">
+
+                <button class="header-icon"
+                        id="headerSearchToggle"
+                        type="button"
+                        aria-label="Search destinations"
+                        aria-expanded="false"
+                        aria-controls="headerSearchForm">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+                <form class="home-search"
+                      id="headerSearchForm"
+                      role="search"
+                      hidden>
+
+                    <input type="search"
+                           id="home-location-search"
+                           placeholder="Search destinations..."
+                           aria-label="Search destinations"
+                           autocomplete="off">
+
+                    <button type="submit">
+
+                        Search
+
+                    </button>
+
+                    <div class="search-results"
+                         id="home-search-results"
+                         aria-live="polite">
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CUSTOMER ACCOUNT -->
+
+            <a href="customer-account.html"
+               class="customer-avatar-btn"
+               id="customerAccountButton"
+               aria-label="Customer account">
+
+                <img src="customer-user.jpg"
+                     alt="Customer Account"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <span class="customer-avatar-fallback"
+                      style="display:none">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+            </a>
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="header-icon mobile-menu"
+                    id="mobileMenuToggle"
+                    type="button"
+                    aria-label="Navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNavigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         CONTACT PAGE
+    ======================================= -->
+
+    <main id="contact-page">
+
+
+        <!-- ==================================
+             CONTACT SUB HERO
+        =================================== -->
+
+        <section class="contact-hero">
+
+            <!-- BACKGROUND PICTURE -->
+
+            <img class="contact-hero-background"
+                 src="contact.png"
+                 alt=""
+                 aria-hidden="true">
+
+            <div class="contact-hero-overlay"></div>
+
+            <div class="hero-panel">
+
+                <span class="eyebrow">
+
+                    LET'S CONNECT
+
+                </span>
+
+                <h1>
+
+                    Let's plan your next
+                    adventure.
+
+                </h1>
+
+                <p>
+
+                    Our travel team is here to help you
+                    explore Palawan and beyond.
+
+                </p>
+
+                <a class="contact-btn hero-btn"
+                   href="#inquiry">
+
+                    Send an Inquiry
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             CONTACT INFORMATION
+        =================================== -->
+
+        <section class="contact-information">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+
+                    WE ARE HERE FOR YOU
+
+                </span>
+
+                <h2>Get in Touch With Us</h2>
+
+                <p>
+
+                    Have questions about your next trip?
+                    Connect with our travel team.
+
+                </p>
+
+            </div>
+
+            <div class="contact-grid">
+
+
+                <!-- LOCATION -->
+
+                <article class="glass contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                    </div>
+
+                    <h2>Our Location</h2>
+
+                    <p>
+
+                        41-A Pineda, San Pedro,
+                        Puerto Princesa City,
+                        Palawan, Philippines 5300
+
+                    </p>
+
+                    <a class="card-link"
+                       href="https://www.google.com/maps/search/?api=1&amp;query=41-A+Pineda+San+Pedro+Puerto+Princesa+City+Palawan"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View on Google Maps
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </article>
+
+
+                <!-- FACEBOOK -->
+
+                <article class="glass contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="bi bi-facebook"></i>
+
+                    </div>
+
+                    <h2>Facebook Page</h2>
+
+                    <p>
+
+                        Puerto Princesa of Wonder
+                        Travel and Tours
+
+                    </p>
+
+                    <a class="card-link"
+                       href="https://www.facebook.com/puertoprincesaislandsofwonderTours"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit Facebook
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </article>
+
+
+                <!-- CONTACT NUMBER -->
+
+                <article class="glass contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="bi bi-telephone"></i>
+
+                    </div>
+
+                    <h2>Contact Number</h2>
+
+                    <div class="phone-information">
+
+                        <span>GLOBE</span>
+
+                        <a href="tel:+639064560426">
+
+                            0906-456-0426
+
+                        </a>
+
+                    </div>
+
+                    <div class="phone-information">
+
+                        <span>SMART</span>
+
+                        <a href="tel:+639192726174">
+
+                            0919-272-6174
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GMAIL -->
+
+                <article class="glass contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="bi bi-envelope"></i>
+
+                    </div>
+
+                    <h2>Gmail</h2>
+
+                    <p>
+
+                        jeannyveve.cusi@gmail.com
+
+                    </p>
+
+                    <a class="card-link"
+                       href="mailto:jeannyveve.cusi@gmail.com">
+
+                        Send Email
+
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             INQUIRY FORM
+        =================================== -->
+
+        <section class="glass inquiry-panel"
+                 id="inquiry">
+
+            <div class="inquiry-heading">
+
+                <div class="inquiry-icon">
+
+                    <i class="bi bi-chat-dots"></i>
+
+                </div>
+
+                <span class="eyebrow">
+
+                    START YOUR JOURNEY
+
+                </span>
+
+                <h2>Send Us an Inquiry</h2>
+
+                <p>
+
+                    Tell us about your preferred trip
+                    and travel arrangements.
+
+                </p>
+
+            </div>
+
+
+            <form id="inquiryForm"
+                  action="#inquiry"
+                  method="post">
+
+                <div class="form-grid">
+
+
+                    <!-- FULL NAME -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-person"></i>
+
+                            Full Name
+
+                        </span>
+
+                        <input type="text"
+                               name="full_name"
+                               autocomplete="name"
+                               placeholder="Enter your full name"
+                               required>
+
+                    </label>
+
+
+                    <!-- EMAIL -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-envelope"></i>
+
+                            Email Address
+
+                        </span>
+
+                        <input type="email"
+                               name="email"
+                               autocomplete="email"
+                               placeholder="you@example.com"
+                               required>
+
+                    </label>
+
+
+                    <!-- CONTACT NUMBER -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-telephone"></i>
+
+                            Contact Number
+
+                        </span>
+
+                        <input type="tel"
+                               name="contact_number"
+                               autocomplete="tel"
+                               placeholder="09XXXXXXXXX"
+                               required>
+
+                    </label>
+
+
+                    <!-- DESTINATION -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-geo-alt"></i>
+
+                            Preferred Destination
+
+                        </span>
+
+                        <select name="destination"
+                                required>
+
+                            <option value="">
+                                Select destination
+                            </option>
+
+                            <option>Puerto Princesa</option>
+
+                            <option>El Nido</option>
+
+                            <option>Coron</option>
+
+                            <option>Port Barton</option>
+
+                            <option>Vietnam</option>
+
+                            <option>Japan</option>
+
+                            <option>Other</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- TRAVEL DATE -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-calendar-event"></i>
+
+                            Travel Date
+
+                        </span>
+
+                        <input type="date"
+                               id="travelDate"
+                               name="travel_date"
+                               required>
+
+                    </label>
+
+
+                    <!-- NUMBER OF TRAVELERS -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-people"></i>
+
+                            Number of Travelers
+
+                        </span>
+
+                        <input type="number"
+                               name="travelers"
+                               min="1"
+                               placeholder="2"
+                               required>
+
+                    </label>
+
+
+                    <!-- TRIP OPTION -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-luggage"></i>
+
+                            Trip Option
+
+                        </span>
+
+                        <select name="trip_option"
+                                required>
+
+                            <option value="">
+                                Select trip option
+                            </option>
+
+                            <option>Tour Only</option>
+
+                            <option>Customized Trip</option>
+
+                            <option>Pre-Packaged Tour</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- TOUR TYPE -->
+
+                    <label>
+
+                        <span>
+
+                            <i class="bi bi-person-check"></i>
+
+                            Tour Type
+
+                        </span>
+
+                        <select name="tour_type"
+                                required>
+
+                            <option value="">
+                                Select tour type
+                            </option>
+
+                            <option>Joiners</option>
+
+                            <option>Exclusive</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- MESSAGE -->
+
+                    <label class="full-field">
+
+                        <span>
+
+                            <i class="bi bi-chat-text"></i>
+
+                            Your Message
+
+                        </span>
+
+                        <textarea name="message"
+                                  rows="5"
+                                  placeholder="Tell us about your travel plans..."
+                                  required></textarea>
+
+                    </label>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <div class="form-actions">
+
+                    <button class="contact-btn submit-btn"
+                            type="submit">
+
+                        Send Inquiry
+
+                        <i class="bi bi-send"></i>
+
+                    </button>
+
+                
+
+                    <p id="inquiryStatus"
+                       role="status"
+                       hidden>
+
+                    </p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         WEBSITE FOOTER
+    ======================================= -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            Puerto Princesa of Wonder Travel and Tours
+
+        </div>
+
+        <p>
+
+            Services Cooperative Travel and Tours
+
+        </p>
+
+        <p class="copyright">
+
+            © 2026 Puerto Princesa of Wonder.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

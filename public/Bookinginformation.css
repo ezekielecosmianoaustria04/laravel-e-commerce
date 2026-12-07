@@ -1,0 +1,43 @@
+/* Booking styles only. Shared header and footer come from tripplanner.css. */
+body.booking-page {background:#f0f7ff;color:#16365c;}
+#booking-page {min-height:70vh;background:linear-gradient(180deg,#f0f7ff,#e0edff,#f0f7ff);font-family:Arial,sans-serif;}
+#booking-page * {box-sizing:border-box;}
+#booking-page [hidden]{display:none!important;}
+#booking-page .booking-hero {min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:65px 20px;background:linear-gradient(90deg,rgba(10,30,55,.55),rgba(10,30,55,.28)),url("elnido.jpg") center/cover no-repeat;background-color:#16365c;color:white;text-shadow:0 2px 8px #0006;}
+#booking-page .booking-hero span{color:#fde047;font-weight:700;letter-spacing:1px;}
+#booking-page .booking-hero h1{font-size:clamp(30px,4vw,48px);color:white;margin:8px 0;}
+#booking-page .booking-hero p{color:white;margin:0;}
+.booking-layout{width:min(820px,94%);margin:auto;padding:40px 0 70px;}
+#booking-page .booking-card{background:rgba(255,255,255,.94);border:1px solid #dbeafe;border-radius:22px;box-shadow:0 15px 40px #16365c12;overflow:hidden;animation:bookingFade .4s ease;}
+#booking-page .ask{display:grid;justify-items:center;gap:18px;padding:30px 24px;border-bottom:1px solid #dbeafe;max-height:250px;opacity:1;transition:max-height .4s,opacity .3s,padding .4s;}
+#booking-page .ask.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;border:0;}
+#booking-page h2,#booking-page legend{font-size:23px;font-weight:700;color:#16365c;}
+#booking-page .yn{display:flex;gap:14px;}
+#booking-page button{font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,transform .2s;}
+#booking-page .yn-btn,#booking-page .continue-btn{background:#2563eb;color:white;border:1px solid #2563eb;border-radius:12px;padding:12px 30px;min-width:110px;}
+#booking-page button:not(:disabled):is(:hover,:active,[aria-pressed="true"]){background:#facc15;color:#16365c;border-color:#facc15;}
+#booking-page button:disabled{opacity:.5;cursor:not-allowed;}
+#booking-page .status{padding:18px;text-align:center;background:#dbeafe;color:#16365c;font-weight:600;margin:0;}
+#booking-page .flight{border:0;padding:28px;min-width:0;display:grid;gap:22px;margin:0;}
+#booking-page legend{float:left;width:100%;margin:0 0 5px;}
+#booking-page .flight>*{clear:both;}
+#booking-page .lock-note{display:none;color:#526b89;}
+#booking-page .flight:disabled{opacity:.55;background:#f0f7ff;}
+#booking-page .flight:disabled .lock-note{display:block;}
+#booking-page .dates{display:flex;align-items:flex-end;gap:14px;}
+#booking-page .field{display:grid;gap:8px;flex:1;min-width:0;font-weight:600;}
+#booking-page small,#booking-page .dash{color:#526b89;font-weight:400;}
+#booking-page .dash{padding-bottom:12px;}
+#booking-page input{font:inherit;width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid #bfdbfe;border-radius:10px;background:#f8fbff;color:#16365c;}
+#booking-page input:focus{outline:2px solid #2563eb;outline-offset:2px;}
+#booking-page .pax-row{display:flex;align-items:center;gap:15px;font-weight:600;}
+#booking-page .spin{position:relative;width:110px;}
+#booking-page .spin input{padding-right:36px;appearance:textfield;}
+#booking-page .spin input::-webkit-inner-spin-button,#booking-page .spin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+#booking-page .spin-btns{position:absolute;inset:4px 4px 4px auto;width:28px;display:grid;gap:2px;}
+#booking-page .spin-btns button{border:0;border-radius:5px;background:#dbeafe;color:#16365c;font-size:10px;padding:0;}
+#booking-page .error{color:#b91c1c;min-height:1.3em;margin:0;font-size:14px;}
+#booking-page .continue-btn{justify-self:end;}
+@keyframes bookingFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){#booking-page .booking-hero{min-height:240px;padding:45px 16px;}#booking-page .dates{flex-direction:column;align-items:stretch;}#booking-page .dash{display:none;}#booking-page .flight{padding:20px;}#booking-page .continue-btn{justify-self:stretch;}}
+@media(prefers-reduced-motion:reduce){#booking-page *{animation:none!important;transition:none!important;}}

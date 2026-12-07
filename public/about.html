@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="booking-gate.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Puerto Princesa of Wonder</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="about.css">
+
+    <script src="about.js" defer></script>
+
+</head>
+
+<body class="about-page">
+
+    <!-- ======================================
+         WEBSITE HEADER
+    ======================================= -->
+
+    <header class="navbar ppow-header" aria-label="Website header">
+
+        <div class="brand-container">
+
+            <div class="company-logo">
+
+                <img src="logo_travel_and_tour.jpg"
+                     alt="Company Logo">
+
+                <span class="logo-fallback" hidden>PW</span>
+
+            </div>
+
+            <div class="brand">
+
+                Puerto Princesa of Wonder
+
+                <span>
+                    Services Cooperative Travel and Tours
+                </span>
+
+            </div>
+
+        </div>
+
+        <nav class="nav-links"
+             id="mainNavigation"
+             aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="tripplanner.html">Trip Planner</a>
+
+            <a href="local-destinations.html">Local Destinations</a>
+
+            <a href="beyond-philippines.html">Beyond the Philippines</a>
+
+            <a href="about.html" class="active" aria-current="page">
+                About
+            </a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <!-- SEARCH BAR -->
+
+            <div class="header-search-wrapper">
+
+                <button class="header-icon"
+                        id="headerSearchToggle"
+                        type="button"
+                        aria-label="Search destinations"
+                        aria-expanded="false"
+                        aria-controls="headerSearchForm">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+                <form class="home-search"
+                      id="headerSearchForm"
+                      role="search"
+                      hidden>
+
+                    <input type="search"
+                           id="home-location-search"
+                           placeholder="Search destinations..."
+                           aria-label="Search destinations"
+                           autocomplete="off">
+
+                    <button type="submit">Search</button>
+
+                    <div class="search-results"
+                         id="home-search-results"
+                         aria-live="polite">
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- CUSTOMER ACCOUNT -->
+
+            <a href="customer-account.html"
+               class="customer-avatar-btn"
+               id="customerAccountButton"
+               aria-label="Customer account">
+
+                <img src="customer-user.jpg"
+                     alt="Customer Account">
+
+                <span class="customer-avatar-fallback" hidden>
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+            </a>
+
+            <!-- MOBILE MENU -->
+
+            <button class="header-icon mobile-menu"
+                    id="mobileMenuToggle"
+                    type="button"
+                    aria-label="Navigation menu"
+                    aria-controls="mainNavigation"
+                    aria-expanded="false">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         ABOUT US MAIN CONTENT
+    ======================================= -->
+
+    <main id="about-page">
+
+        <!-- SUB HERO -->
+
+        <section class="about-hero">
+
+            <img class="about-hero-background"
+                 src="visayas.png"
+                 alt=""
+                 aria-hidden="true">
+
+            <div class="about-hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="kicker">
+                    OUR STORY · SINCE 2014
+                </span>
+
+                <h1>Beyond the Journey.</h1>
+
+                <p>
+                    Discover the people behind every adventure.
+                </p>
+
+                <a href="#companyStory" class="hero-button">
+
+                    Discover Our Story
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             COMPANY INFORMATION
+        =================================== -->
+
+        <section class="company-section glass"
+                 id="companyStory">
+
+            <div class="company-content">
+
+                <span class="kicker">WHO WE ARE</span>
+
+                <h2>Your journey starts with us.</h2>
+
+                <p>
+                    Established in 2014, Puerto Princesa of Wonder
+                    Services Cooperative Travel and Tours is based
+                    in Puerto Princesa City, Palawan, Philippines.
+                    We provide organized tour packages and customized
+                    travel arrangements for local and international
+                    destinations.
+                </p>
+
+                <p>
+                    We aim to create memorable travel experiences
+                    while showcasing the beauty, culture, and
+                    communities of Palawan.
+                </p>
+
+            </div>
+
+            <div class="company-image">
+
+                <img src="puertoprincesa.png"
+                     alt="Beautiful scenery of Palawan"
+                     loading="lazy">
+
+                <div class="year glass">
+
+                    <strong>2014</strong>
+
+                    <span>Year Established</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             OWNER SECTION
+        =================================== -->
+
+        <section class="owner-section">
+
+            <span class="kicker">OUR LEADERSHIP</span>
+
+            <h2>Meet Our Owner</h2>
+
+            <p class="section-description">
+
+                Meet the person behind our commitment
+                to memorable travel experiences.
+
+            </p>
+
+            <article class="owner-card glass">
+
+                <div class="owner-photo">
+
+                    <img src="owner.png"
+                         alt="Ms. Jeannyveve Fabila Cusi"
+                         loading="lazy">
+
+                    <i class="bi bi-person-fill photo-placeholder"></i>
+
+                </div>
+
+                <h3>Ms. Jeannyveve Fabila Cusi</h3>
+
+                <span class="position">Owner</span>
+
+            </article>
+
+        </section>
+
+
+        <!-- ==================================
+             MANAGEMENT TEAM
+        =================================== -->
+
+        <section class="team-section">
+
+            <span class="kicker">OUR PEOPLE</span>
+
+            <h2>Meet Our Management Team</h2>
+
+            <p class="section-description">
+
+                Dedicated individuals working together
+                to make every journey unforgettable.
+
+            </p>
+
+
+            <!-- GENERAL MANAGERS -->
+
+            <section class="team-group">
+
+                <h3>General Managers</h3>
+
+                <div class="team-grid">
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="general-manager-1.jpg"
+                                 alt="General Manager"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>General Manager</span>
+
+                    </article>
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="general-manager-2.jpg"
+                                 alt="General Manager"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>General Manager</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- LIAISON OFFICERS -->
+
+            <section class="team-group">
+
+                <h3>Liaison Officers</h3>
+
+                <div class="team-grid">
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="liaison-officer-1.jpg"
+                                 alt="Liaison Officer"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Liaison Officer</span>
+
+                    </article>
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="liaison-officer-2.jpg"
+                                 alt="Liaison Officer"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Liaison Officer</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CORPORATE TRAVEL MANAGERS -->
+
+            <section class="team-group">
+
+                <h3>Corporate Travel Managers</h3>
+
+                <div class="team-grid">
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="corporate-travel-manager-1.jpg"
+                                 alt="Corporate Travel Manager"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Corporate Travel Manager</span>
+
+                    </article>
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="corporate-travel-manager-2.jpg"
+                                 alt="Corporate Travel Manager"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Corporate Travel Manager</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- TOUR COORDINATORS -->
+
+            <section class="team-group">
+
+                <h3>Tour Coordinators</h3>
+
+                <div class="team-grid">
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="tour-coordinator-1.jpg"
+                                 alt="Tour Coordinator"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Tour Coordinator</span>
+
+                    </article>
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="tour-coordinator-2.jpg"
+                                 alt="Tour Coordinator"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Tour Coordinator</span>
+
+                    </article>
+
+                    <article class="team-card">
+
+                        <div class="team-photo">
+
+                            <img src="tour-coordinator-3.jpg"
+                                 alt="Tour Coordinator"
+                                 loading="lazy">
+
+                            <i class="bi bi-person-fill photo-placeholder"></i>
+
+                        </div>
+
+                        <h4><!-- Personnel Name --></h4>
+
+                        <span>Tour Coordinator</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ==================================
+             COMPANY POLICIES
+        =================================== -->
+
+        <section class="company-policies"
+                 id="company-policies">
+
+            <div class="policy-heading">
+
+                <span class="kicker">
+                    TRAVEL WITH CONFIDENCE
+                </span>
+
+                <h2>Company Policies</h2>
+
+                <p class="section-description">
+
+                    Your privacy, safety, and satisfaction
+                    are our priorities. Please review our
+                    policies before making a reservation.
+
+                </p>
+
+            </div>
+
+
+            <!-- ==================================
+                 DATA PRIVACY POLICY
+            =================================== -->
+
+            <article class="policy-card glass"
+                     id="privacy-policy">
+
+                <button class="policy-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="privacyContent">
+
+                    <span class="policy-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </span>
+
+                    <span class="policy-title">
+
+                        <strong>Data Privacy Policy</strong>
+
+                        <small>
+                            Republic Act No. 10173
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-down policy-arrow"></i>
+
+                </button>
+
+                <div class="policy-content"
+                     id="privacyContent"
+                     hidden>
+
+                    <div class="policy-intro">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        <div>
+
+                            <h3>Data Privacy Act of 2012</h3>
+
+                            <p>
+                                Republic Act No. 10173
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Puerto Princesa of Wonder Services Cooperative
+                        Travel and Tours respects the privacy of its
+                        customers and recognizes the importance of
+                        protecting personal and sensitive information.
+                        We are committed to handling personal data
+                        responsibly, lawfully, and transparently in
+                        accordance with the Data Privacy Act of 2012.
+                    </p>
+
+
+                    <section class="policy-item">
+
+                        <h4>1. Collection of Personal Information</h4>
+
+                        <p>
+                            We may collect the following information
+                            when customers create an account, submit
+                            inquiries, or make travel reservations:
+                        </p>
+
+                        <ul>
+
+                            <li>Full name, birthdate, and age</li>
+
+                            <li>Email address and contact number</li>
+
+                            <li>Flight details and travel schedules</li>
+
+                            <li>Valid identification and travel documents</li>
+
+                            <li>Booking and accommodation information</li>
+
+                            <li>Payment references and transaction records</li>
+
+                            <li>Travel preferences and customer feedback</li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>2. Purpose of Data Collection</h4>
+
+                        <p>
+                            Personal information may be processed for
+                            the following purposes:
+                        </p>
+
+                        <ul>
+
+                            <li>Processing tour bookings and reservations.</li>
+
+                            <li>Verifying guest information and travel requirements.</li>
+
+                            <li>Arranging hotel accommodations and transportation.</li>
+
+                            <li>Processing payments and confirming transactions.</li>
+
+                            <li>Providing customer assistance and booking notifications.</li>
+
+                            <li>Improving travel recommendations and booking forecasts.</li>
+
+                            <li>Complying with applicable legal requirements.</li>
+
+                        </ul>
+
+                        <p>
+                            Information shall be processed using an
+                            applicable lawful basis, including consent
+                            when required, fulfillment of contractual
+                            obligations, or compliance with legal requirements.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>3. Data Protection and Confidentiality</h4>
+
+                        <p>
+                            Appropriate organizational, physical, and
+                            technical security measures shall be
+                            implemented to protect personal information
+                            against unauthorized access, disclosure,
+                            alteration, loss, and misuse. Access to
+                            customer information shall be restricted
+                            to authorized personnel.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>4. Data Sharing and Disclosure</h4>
+
+                        <p>
+                            Customer information may be shared with
+                            authorized hotels, tour operators,
+                            transportation providers, payment processors,
+                            and relevant government authorities when
+                            necessary and legally permitted.
+                            Personal information shall not be sold
+                            to third parties.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>5. Data Retention</h4>
+
+                        <p>
+                            Personal information shall be retained
+                            only for the period necessary to fulfill
+                            booking requirements, legitimate business
+                            purposes, and applicable legal obligations.
+                            Information that is no longer required
+                            shall be securely deleted or anonymized.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>6. Customer Privacy Rights</h4>
+
+                        <p>
+                            Under the Data Privacy Act of 2012,
+                            customers have applicable rights to:
+                        </p>
+
+                        <ul>
+
+                            <li>Be informed about personal data processing.</li>
+
+                            <li>Access their personal information.</li>
+
+                            <li>Request correction of inaccurate information.</li>
+
+                            <li>Object to certain processing activities.</li>
+
+                            <li>Request erasure or blocking when applicable.</li>
+
+                            <li>Exercise the right to data portability.</li>
+
+                            <li>Seek compensation for unlawful processing.</li>
+
+                            <li>File a complaint with the National Privacy Commission.</li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>7. Children's Privacy</h4>
+
+                        <p>
+                            Personal information relating to minors
+                            shall be collected only when necessary
+                            for travel arrangements and with appropriate
+                            authorization from their parent or legal
+                            guardian.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>8. Privacy Inquiries</h4>
+
+                        <p>
+                            Customers may contact the travel agency
+                            through the Contact Us page or its designated
+                            Data Protection Officer regarding privacy
+                            concerns, personal information, and the
+                            exercise of their privacy rights.
+                        </p>
+
+                    </section>
+
+                    <div class="policy-reference">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <div>
+
+                            <strong>Legal Reference</strong>
+
+                            <a href="https://privacy.gov.ph/data-privacy-act/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Republic Act No. 10173
+
+                                <i class="bi bi-box-arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <button class="policy-close"
+                            type="button"
+                            data-close-policy>
+
+                        Close Policy
+
+                        <i class="bi bi-chevron-up"></i>
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- ==================================
+                 TERMS AND CONDITIONS
+            =================================== -->
+
+            <article class="policy-card glass"
+                     id="terms-and-conditions">
+
+                <button class="policy-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="termsContent">
+
+                    <span class="policy-icon">
+
+                        <i class="bi bi-file-earmark-text"></i>
+
+                    </span>
+
+                    <span class="policy-title">
+
+                        <strong>Terms and Conditions</strong>
+
+                        <small>
+                            Booking, Payment, Cancellation and Refund
+                        </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-down policy-arrow"></i>
+
+                </button>
+
+                <div class="policy-content"
+                     id="termsContent"
+                     hidden>
+
+                    <div class="policy-intro">
+
+                        <i class="bi bi-journal-check"></i>
+
+                        <div>
+
+                            <h3>Travel and Booking Guidelines</h3>
+
+                            <p>
+                                Please read carefully before booking.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Welcome to Puerto Princesa of Wonder Services
+                        Cooperative Travel and Tours. These Terms
+                        and Conditions govern the use of our website,
+                        travel services, reservations, and transactions.
+                    </p>
+
+
+                    <section class="policy-item">
+
+                        <h4>1. Booking and Reservation Policy</h4>
+
+                        <p>
+                            All bookings are subject to availability
+                            and confirmation by the travel agency.
+                            Customers must provide accurate and complete
+                            guest information, travel dates, and
+                            necessary travel documents.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>2. Payment Policy</h4>
+
+                        <p>
+                            Customers must settle the required deposit
+                            or full payment within the specified payment
+                            period. Reservations shall be confirmed
+                            upon verification of payment and service
+                            availability. Failure to complete payment
+                            may result in cancellation.
+                        </p>
+
+                    </section>
+
+
+                    <!-- NO REFUND POLICY -->
+
+                    <section class="policy-item refund-policy">
+
+                        <div class="refund-heading">
+
+                            <i class="bi bi-exclamation-circle"></i>
+
+                            <h4>3. Cancellation and No-Refund Policy</h4>
+
+                        </div>
+
+                        <p>
+                            Confirmed bookings voluntarily cancelled
+                            by customers are generally non-refundable
+                            to the extent that payments have already
+                            been committed to hotels, transportation
+                            providers, tour operators, and other
+                            service providers.
+                        </p>
+
+                        <p>
+                            Applicable cancellation charges must
+                            be disclosed before payment. Refund requests
+                            shall be evaluated based on supplier
+                            conditions, the circumstances of cancellation,
+                            and applicable consumer protection laws.
+                        </p>
+
+                        <p>
+                            Nothing in this policy shall restrict
+                            customers' statutory refund rights.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>4. Rescheduling and Booking Modification</h4>
+
+                        <p>
+                            Requests to change travel dates, destinations,
+                            accommodations, or tour arrangements are
+                            subject to availability and approval.
+                            Additional charges may apply depending
+                            on the requested changes.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>5. No-Show and Late Arrival</h4>
+
+                        <p>
+                            Customers who fail to arrive at the
+                            designated meeting point or scheduled
+                            departure time may forfeit their reservation
+                            and applicable payments, subject to their
+                            legal rights.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>6. Weather Conditions and Force Majeure</h4>
+
+                        <p>
+                            Tours may be modified, postponed, or
+                            cancelled due to unfavorable weather
+                            conditions, natural disasters, government
+                            restrictions, safety concerns, or other
+                            circumstances beyond the agency's
+                            reasonable control.
+                        </p>
+
+                        <p>
+                            Affected customers shall be informed
+                            of available alternatives, rescheduling
+                            options, or applicable refunds.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>7. Customized Trip Policy</h4>
+
+                        <p>
+                            Customers may personalize their travel
+                            itineraries by selecting destinations,
+                            tours, hotel accommodations, and other
+                            available services. Customized trip
+                            prices are subject to availability and
+                            final confirmation by the travel agency.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>8. Tour Package Pricing</h4>
+
+                        <p>
+                            Displayed tour package prices, promotional
+                            discounts, and estimated trip costs may
+                            vary depending on travel dates, the number
+                            of guests, seasonal demand, and service
+                            availability. The final price shall be
+                            presented before payment confirmation.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>9. Children's Tour Policy</h4>
+
+                        <p>
+                            Children aged two years old and below
+                            may qualify for free tour participation,
+                            subject to package conditions, proof of age,
+                            and service provider requirements.
+                            Additional charges for transportation,
+                            accommodation, or other services may apply.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>10. Customer Responsibilities</h4>
+
+                        <p>
+                            Customers are responsible for:
+                        </p>
+
+                        <ul>
+
+                            <li>Providing accurate guest information.</li>
+
+                            <li>Presenting valid travel documents.</li>
+
+                            <li>Following tour schedules and meeting times.</li>
+
+                            <li>Observing safety instructions.</li>
+
+                            <li>Respecting local communities and cultures.</li>
+
+                            <li>Protecting the environment during travel activities.</li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>11. Travel Safety and Liability</h4>
+
+                        <p>
+                            The travel agency shall exercise reasonable
+                            care in arranging travel services.
+                            Customers are encouraged to obtain
+                            appropriate travel insurance. Nothing
+                            in these terms shall exclude liability
+                            that cannot lawfully be excluded.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>12. AI Chatbot and Travel Recommendations</h4>
+
+                        <p>
+                            The website's AI-powered chatbot and
+                            personalized travel recommendations are
+                            intended to assist customers in planning
+                            their trips. Information generated by
+                            these features may require verification
+                            and does not constitute a confirmed
+                            reservation.
+                        </p>
+
+                    </section>
+
+
+                    <section class="policy-item">
+
+                        <h4>13. Acceptance of Terms and Conditions</h4>
+
+                        <p>
+                            By confirming a booking and proceeding
+                            with payment, customers acknowledge that
+                            they have reviewed and accepted the
+                            applicable Terms and Conditions and
+                            Cancellation and Refund Policy, and
+                            have been informed of the Data Privacy Policy.
+                        </p>
+
+                    </section>
+
+
+                    <div class="policy-reference">
+
+                        <i class="bi bi-question-circle"></i>
+
+                        <div>
+
+                            <strong>Need clarification?</strong>
+
+                            <a href="contact.html">
+
+                                Contact our travel agency
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <button class="policy-close"
+                            type="button"
+                            data-close-policy>
+
+                        Close Policy
+
+                        <i class="bi bi-chevron-up"></i>
+
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ==================================
+             CONTACT SECTION
+        =================================== -->
+
+        <section class="about-contact glass">
+
+            <span class="kicker">
+                LET'S EXPLORE TOGETHER
+            </span>
+
+            <h2>Ready for your next adventure?</h2>
+
+            <p>
+                Let our team help you plan your journey.
+            </p>
+
+            <a href="contact.html">
+
+                Contact Us
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         WEBSITE FOOTER
+    ======================================= -->
+
+    <footer>
+
+        <div class="footer-brand">
+
+            Puerto Princesa of Wonder Travel and Tours
+
+        </div>
+
+        <p>
+            Services Cooperative Travel and Tours
+        </p>
+
+        <div class="footer-policy-links">
+
+            <a href="about.html#privacy-policy">
+                Data Privacy Policy
+            </a>
+
+            <span aria-hidden="true">|</span>
+
+            <a href="about.html#terms-and-conditions">
+                Terms and Conditions
+            </a>
+
+        </div>
+
+        <p class="copyright">
+
+            © 2026 Puerto Princesa of Wonder.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

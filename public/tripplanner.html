@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <script src="booking-gate.js"></script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Trip Planner | Puerto Princesa of Wonder
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="tripplanner.css" rel="stylesheet"/>
+  <script defer="" src="tripplanner.js">
+  </script>
+ </head>
+ <body>
+  <header aria-label="Website header" class="navbar ppow-header">
+   <div class="brand-container">
+    <div class="company-logo">
+     <img alt="Company logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="logo_travel_and_tour.jpg"/>
+     <span class="logo-fallback" hidden="">
+      PW
+     </span>
+    </div>
+    <div class="brand">
+     Puerto Princesa of Wonder
+     <span>
+      Services Cooperative Travel and Tours
+     </span>
+    </div>
+   </div>
+   <nav aria-label="Main navigation" class="nav-links" id="mainNavigation">
+    <a href="index.html">
+     Home
+    </a>
+    <a aria-current="page" href="tripplanner.html">
+     Trip Planner
+    </a>
+    <a href="local-destinations.html">
+     Local Destinations
+    </a>
+    <a href="beyond-philippines.html">
+     Beyond the Philippines
+    </a>
+    <a href="about.html">
+     About
+    </a>
+    <a href="contact.html">
+     Contact
+    </a>
+   </nav>
+   <div class="header-actions">
+    <div class="header-search-wrapper">
+     <button aria-controls="headerSearchForm" aria-expanded="false" aria-label="Search destinations" class="header-icon" id="headerSearchToggle" type="button">
+      <i class="bi bi-search">
+      </i>
+     </button>
+     <form class="home-search" hidden="" id="headerSearchForm" role="search">
+      <input aria-label="Search destinations" autocomplete="off" id="home-location-search" placeholder="Search destinations..." type="search"/>
+      <button type="submit">
+       Search
+      </button>
+      <div aria-live="polite" class="search-results" id="home-search-results">
+       <a hidden="" href="local-destinations.html">
+        Puerto Princesa
+       </a>
+       <a hidden="" href="local-destinations.html">
+        El Nido
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Coron
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Port Barton
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Baguio
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Benguet
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Ilocos
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Pangasinan
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Pampanga
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Zambales
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Olongapo
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Cebu
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Bohol
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Boracay
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Iloilo
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Bacolod
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Siquijor
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Dumaguete
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Samar
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Leyte
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Davao
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Cagayan de Oro
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Camiguin
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Siargao
+       </a>
+       <a hidden="" href="local-destinations.html">
+        Bukidnon
+       </a>
+       <a hidden="" href="local-destinations.html">
+        General Santos
+       </a>
+       <a hidden="" href="beyond-philippines.html">
+        Japan
+       </a>
+       <a hidden="" href="beyond-philippines.html">
+        Vietnam
+       </a>
+      </div>
+     </form>
+    </div>
+    <a aria-label="Customer account" class="customer-avatar-btn" href="customer-account.html" id="customerAccountButton">
+     <img alt="Customer account" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="customer-user.jpg"/>
+     <span class="customer-avatar-fallback" style="display:none">
+      <i class="bi bi-person-fill">
+      </i>
+     </span>
+    </a>
+    <button aria-controls="mainNavigation" aria-expanded="false" aria-label="Navigation menu" class="header-icon mobile-menu" id="mobileMenuToggle" type="button">
+     <i class="bi bi-list">
+     </i>
+    </button>
+   </div>
+  </header>
+  <main class="app-page" id="planner-page">
+   <!-- SUBPAGE HERO WITH BACKGROUND IMAGE -->
+   <section class="subpage-hero planner-hero">
+    <div class="planner-hero-content">
+     <span class="eyebrow">
+      TRIP PLANNER
+     </span>
+     <h1>
+      How Would You Like to Plan Your Trip?
+     </h1>
+     <p>
+      Book a single tour, or customize your trip
+                and create unforgettable travel experiences.
+     </p>
+    </div>
+   </section>
+   <!-- KEEP YOUR EXISTING TOUR ONLY AND
+         CUSTOMIZE YOUR TRIP SECTIONS BELOW -->
+   <section class="section">
+    <div class="section-inner">
+     <div class="choice-grid">
+      <!-- TOUR ONLY -->
+      <article class="choice-card">
+       <img alt="Tour Only" class="choice-photo" src="elnido.jpg"/>
+       <h2>
+        Tour Only
+       </h2>
+       <p>
+        Browse ready-made tours, 
+                            then book the ones you like.
+       </p>
+       <button class="primary-btn" onclick="openTourOnly()" type="button">
+        Choose Tour Only
+       </button>
+      </article>
+      <!-- ======================================
+                            CUSTOMIZE YOUR TRIP
+                        ======================================= -->
+      <article class="choice-card">
+       <img alt="Customize Your Trip" class="choice-photo" src="coron.jpg"/>
+       <h2>
+        Customize Your Trip
+       </h2>
+       <p>
+        Drag and drop your tours to build your own
+                                itinerary with a live price.
+       </p>
+       <button class="primary-btn gold-btn" onclick="window.location.href='tripplanner-customized.html'" type="button">
+        Customize Your Trip
+       </button>
+      </article>
+     </div>
+     <!-- TOUR PACKAGE GENERATOR -->
+     <p class="choice-note">
+      Not sure yet? Try the
+      <button class="link-btn" onclick="window.location.href='index.html#tour-generator'" type="button">
+       Tour Package Generator
+      </button>
+      for suggestions.
+     </p>
+    </div>
+   </section>
+  </main>
+  <main class="app-page" id="destination-page" style="display: none;">
+   <section class="subpage-hero">
+    <span class="eyebrow">
+     TRIP PLANNER · TOUR ONLY
+    </span>
+    <h1>
+     Choose Your Destination
+    </h1>
+    <p>
+     Select your preferred destination to view available
+                tour packages.
+    </p>
+   </section>
+   <section class="section">
+    <div class="section-inner">
+     <div class="destination-selection-grid">
+      <article class="destination-selection-card">
+       <img alt="Puerto Princesa" src="puerto-princesa.jpg"/>
+       <div class="destination-selection-content">
+        <h2>
+         Puerto Princesa
+        </h2>
+        <p>
+         Discover the beauty of Puerto Princesa.
+        </p>
+        <button aria-pressed="false" onclick="chooseTourDestination('Puerto Princesa')" type="button">
+         View Tours
+        </button>
+       </div>
+      </article>
+      <!-- EL NIDO -->
+      <article class="destination-selection-card">
+       <img alt="El Nido" src="elnido.jpg"/>
+       <div class="destination-selection-content">
+        <h2>
+         El Nido
+        </h2>
+        <p>
+         Explore beautiful islands and lagoons of El Nido.
+        </p>
+        <button aria-pressed="false" onclick="chooseTourDestination('El Nido')" type="button">
+         View Tours
+        </button>
+       </div>
+      </article>
+      <!-- CORON -->
+      <article class="destination-selection-card">
+       <img alt="Coron" src="coron.jpg"/>
+       <div class="destination-selection-content">
+        <h2>
+         Coron
+        </h2>
+        <p>
+         Experience the natural beauty of Coron.
+        </p>
+        <button aria-pressed="false" onclick="chooseTourDestination('Coron')" type="button">
+         View Tours
+        </button>
+       </div>
+      </article>
+      <article class="destination-selection-card">
+       <img alt="Port Barton" src="portbarton.jpg"/>
+       <div class="destination-selection-content">
+        <h2>
+         Port Barton
+        </h2>
+        <p>
+         Experience the natural beauty of port Barton.
+        </p>
+        <button aria-pressed="false" onclick="chooseTourDestination('Port Barton')" type="button">
+         View Tours
+        </button>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+  </main>
+  <main class="app-page" id="tours-page" style="display: none;">
+   <section class="subpage-hero">
+    <span class="eyebrow">
+     TRIP PLANNER · TOUR ONLY
+    </span>
+    <h1 id="selected-destination-title">
+     Available Tour Packages
+    </h1>
+    <p id="selected-destination-description">
+     Choose from our available tour packages.
+    </p>
+   </section>
+   <section class="section">
+    <div class="section-inner">
+     <!-- BACK TO DESTINATIONS -->
+     
+     <!-- ==========================================
+     TOUR ONLY - TOUR PACKAGES
+     Paste inside your existing #tours-page.
+     Keep this dialog OUTSIDE #tour-tiles.
+========================================== -->
+     <div class="tour-tiles" id="tour-tiles">
+      <!-- 1. UNDERGROUND RIVER TOUR -->
+      <article class="tour-card" data-destination="Puerto Princesa" data-tour-id="1">
+       <img alt="Underground River Tour" loading="lazy" src="puerto-princesa-underground-river.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Underground River Tour
+        </h3>
+        <p class="tour-price">
+         ₱2,800 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(1)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 2. HONDA BAY ISLAND HOPPING -->
+      <article class="tour-card" data-destination="Puerto Princesa" data-tour-id="2">
+       <img alt="Honda Bay Island Hopping" loading="lazy" src="puerto-princesa-honda-bay.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Honda Bay Island Hopping
+        </h3>
+        <p class="tour-price">
+         ₱2,300 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(2)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 3. JUNGLE FIREFLY WATCHING -->
+      <article class="tour-card" data-destination="Puerto Princesa" data-tour-id="3">
+       <img alt="Jungle Firefly Watching" loading="lazy" src="puerto-princesa-firefly.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Jungle Firefly Watching
+        </h3>
+        <p class="tour-price">
+         ₱2,200 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(3)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 4. HALFDAY CITY TOUR -->
+      <article class="tour-card" data-destination="Puerto Princesa" data-tour-id="4">
+       <img alt="Halfday City Tour" loading="lazy" src="puerto-princesa-city-tour.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Halfday City Tour
+        </h3>
+        <p class="tour-price">
+         ₱990 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(4)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 6. DOLPHIN WATCHING TOUR PACKAGE -->
+      <article class="tour-card" data-destination="Puerto Princesa" data-tour-id="5">
+       <img alt="Bay Cruise &amp; Firefly Watching" loading="lazy" src="bay-cruise.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Bay Cruise &amp; Firefly Watching
+        </h3>
+        <p class="tour-price">
+         ₱2,000 / person
+        </p>
+        <div class="tour-card-actions">
+         <button class="tour-details-btn" onclick="openTourDetails(5)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <article class="tour-card" data-destination="Puerto Princesa" data-tour-id="6">
+       <img alt="Dolphin Watching Tour Package" loading="lazy" src="puerto-princesa-dolphin-watching.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Dolphin Watching Tour Package
+        </h3>
+        <p class="tour-price">
+         ₱1,500 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(6)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 7. EL NIDO ISLAND HOPPING TOUR A PACKAGE -->
+      <article class="tour-card" data-destination="El Nido" data-tour-id="7">
+       <img alt="El Nido Island Hopping Tour A Package" loading="lazy" src="el-nido-tour-a.png"/>
+       <div class="tour-card-content">
+        <h3>
+         El Nido Island Hopping Tour A Package
+        </h3>
+        <p class="tour-price">
+         ₱1,600 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(7)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 8. EL NIDO ISLAND HOPPING TOUR B PACKAGE -->
+      <article class="tour-card" data-destination="El Nido" data-tour-id="8">
+       <img alt="El Nido Island Hopping Tour B Package" loading="lazy" src="el-nido-tour-b.png"/>
+       <div class="tour-card-content">
+        <h3>
+         El Nido Island Hopping Tour B Package
+        </h3>
+        <p class="tour-price">
+         ₱1,700 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(8)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 9. EL NIDO ISLAND HOPPING TOUR C PACKAGE -->
+      <article class="tour-card" data-destination="El Nido" data-tour-id="9">
+       <img alt="El Nido Island Hopping Tour C Package" loading="lazy" src="el-nido-tour-c.png"/>
+       <div class="tour-card-content">
+        <h3>
+         El Nido Island Hopping Tour C Package
+        </h3>
+        <p class="tour-price">
+         ₱1,800 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(9)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 10. EL NIDO ISLAND HOPPING TOUR D PACKAGE -->
+      <article class="tour-card" data-destination="El Nido" data-tour-id="10">
+       <img alt="El Nido Island Hopping Tour D Package" loading="lazy" src="el-nido-tour-d.png"/>
+       <div class="tour-card-content">
+        <h3>
+         El Nido Island Hopping Tour D Package
+        </h3>
+        <p class="tour-price">
+         ₱1,900 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(10)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 11. CORON: ISLAND HOPPING TOUR A -->
+      <article class="tour-card" data-destination="Coron" data-tour-id="11">
+       <img alt="Coron: Island Hopping Tour A" loading="lazy" src="coron.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Coron: Island Hopping Tour A
+        </h3>
+        <p class="tour-price">
+         ₱1,300 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(11)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 12. CORON: TOWN TOUR -->
+      <article class="tour-card" data-destination="Coron" data-tour-id="12">
+       <img alt="Coron: Town Tour" loading="lazy" src="coron.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Coron: Town Tour
+        </h3>
+        <p class="tour-price">
+         ₱1,200 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(12)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 13. CORON: ISLAND ESCAPADE TOUR -->
+      <article class="tour-card" data-destination="Coron" data-tour-id="13">
+       <img alt="Coron: Island Escapade Tour" loading="lazy" src="coron.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Coron: Island Escapade Tour
+        </h3>
+        <p class="tour-price">
+         ₱1,800 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(13)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 14. CORON: ISLAND HOPPING TOUR B -->
+      <article class="tour-card" data-destination="Coron" data-tour-id="14">
+       <img alt="Coron: Island Hopping Tour B" loading="lazy" src="coron.jpg"/>
+       <div class="tour-card-content">
+        <h3>
+         Coron: Island Hopping Tour B
+        </h3>
+        <p class="tour-price">
+         ₱1,800 / person
+        </p>
+        <div class="tour-card-actions">
+         <button aria-haspopup="dialog" class="tour-details-btn" onclick="openTourDetails(14)" type="button">
+          Details
+         </button>
+        </div>
+       </div>
+      </article>
+      <p hidden="" id="no-tour-message">
+       Tour packages for this destination will be added soon.
+      </p>
+     </div>
+     <!-- One fullscreen dialog for all tour packages -->
+     <dialog aria-labelledby="tourDetailsDrawerLabel" class="tour-details-drawer" id="tourDetailsDrawer">
+      <div class="tour-drawer-header">
+       <div>
+        <span>
+         PUERTO PRINCESA OF WONDER
+        </span>
+        <h2 id="tourDetailsDrawerLabel">
+         Tour Package Details
+        </h2>
+       </div>
+       <button aria-label="Close tour details" class="tour-drawer-close" onclick="closeTourDetails()" type="button">
+        ×
+       </button>
+      </div>
+      <div class="tour-drawer-body">
+       <!-- TOUR 1: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="1" hidden="">
+        <img alt="Underground River Tour" src="puerto-princesa-underground-river.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          PUERTO PRINCESA, PALAWAN
+         </span>
+         <h2>
+          Underground River Tour
+         </h2>
+         <p class="tour-detail-price">
+          ₱2,800 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Explore the famous Puerto Princesa Underground River and its remarkable limestone cave formations.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Underground river boat experience
+          </li>
+          <li>
+           Limestone cave scenery
+          </li>
+          <li>
+           Nature sightseeing
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 2: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="2" hidden="">
+        <img alt="Honda Bay Island Hopping" src="puerto-princesa-honda-bay.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          PUERTO PRINCESA, PALAWAN
+         </span>
+         <h2>
+          Honda Bay Island Hopping
+         </h2>
+         <p class="tour-detail-price">
+          ₱2,300 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Discover the beaches and island scenery of Honda Bay on a relaxing island-hopping experience.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Island hopping
+          </li>
+          <li>
+           Beach relaxation
+          </li>
+          <li>
+           Coastal sightseeing
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 3: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="3" hidden="">
+        <img alt="Jungle Firefly Watching" src="puerto-princesa-firefly.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          PUERTO PRINCESA, PALAWAN
+         </span>
+         <h2>
+          Jungle Firefly Watching
+         </h2>
+         <p class="tour-detail-price">
+          ₱2,200 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Experience a peaceful evening nature excursion and watch fireflies illuminate the mangrove surroundings.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Evening nature excursion
+          </li>
+          <li>
+           Firefly viewing
+          </li>
+          <li>
+           Mangrove scenery
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 4: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="4" hidden="">
+        <img alt="Halfday City Tour" src="puerto-princesa-city-tour.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          PUERTO PRINCESA, PALAWAN
+         </span>
+         <h2>
+          Halfday City Tour
+         </h2>
+         <p class="tour-detail-price">
+          ₱990 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Explore notable landmarks and local attractions around Puerto Princesa on a convenient half-day trip.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           City sightseeing
+          </li>
+          <li>
+           Local landmarks
+          </li>
+          <li>
+           Photo stops
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 6: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="6" hidden="">
+        <img alt="Dolphin Watching Tour Package" src="puerto-princesa-dolphin-watching.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          PUERTO PRINCESA, PALAWAN
+         </span>
+         <h2>
+          Dolphin Watching Tour Package
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,500 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Enjoy a coastal wildlife-viewing excursion with opportunities to spot dolphins in their natural habitat. Sightings depend on weather and wildlife conditions.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Coastal boat experience
+          </li>
+          <li>
+           Wildlife viewing opportunities
+          </li>
+          <li>
+           Ocean scenery
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 7: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="7" hidden="">
+        <img alt="El Nido Island Hopping Tour A Package" src="el-nido-tour-a.png"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          EL NIDO, PALAWAN
+         </span>
+         <h2>
+          El Nido Island Hopping Tour A Package
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,600 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Experience El Nido’s dramatic limestone cliffs, clear lagoons and island scenery on an island-hopping adventure.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Lagoon scenery
+          </li>
+          <li>
+           Island hopping
+          </li>
+          <li>
+           Swimming opportunities
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 8: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="8" hidden="">
+        <img alt="El Nido Island Hopping Tour B Package" src="el-nido-tour-b.png"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          EL NIDO, PALAWAN
+         </span>
+         <h2>
+          El Nido Island Hopping Tour B Package
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,700 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Discover beautiful islands, caves and white-sand beaches on an El Nido island-hopping experience.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Snake Island
+          </li>
+          <li>
+           Cudugnon Cave
+          </li>
+          <li>
+           Cathedral Cave
+          </li>
+          <li>
+           Beach sightseeing
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 9: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="9" hidden="">
+        <img alt="El Nido Island Hopping Tour C Package" src="el-nido-tour-c.png"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          EL NIDO, PALAWAN
+         </span>
+         <h2>
+          El Nido Island Hopping Tour C Package
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,800 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Explore spectacular coastal scenery, hidden beaches and dramatic limestone cliffs.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Helicopter Island
+          </li>
+          <li>
+           Hidden Beach
+          </li>
+          <li>
+           Secret Beach
+          </li>
+          <li>
+           Coastal sightseeing
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 10: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="10" hidden="">
+        <img alt="El Nido Island Hopping Tour D Package" src="el-nido-tour-d.png"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          EL NIDO, PALAWAN
+         </span>
+         <h2>
+          El Nido Island Hopping Tour D Package
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,900 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Enjoy peaceful island landscapes, beautiful beaches and scenic lagoons around El Nido.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Cadlao Lagoon
+          </li>
+          <li>
+           Paradise Beach
+          </li>
+          <li>
+           Island scenery
+          </li>
+          <li>
+           Relaxation
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 11: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="11" hidden="">
+        <img alt="Coron: Island Hopping Tour A" src="coron.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          CORON, PALAWAN
+         </span>
+         <h2>
+          Coron: Island Hopping Tour A
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,300 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Discover Coron’s beautiful island landscapes, clear waters and scenic limestone formations.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Island hopping
+          </li>
+          <li>
+           Swimming opportunities
+          </li>
+          <li>
+           Limestone scenery
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 12: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="12" hidden="">
+        <img alt="Coron: Town Tour" src="coron.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          CORON, PALAWAN
+         </span>
+         <h2>
+          Coron: Town Tour
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,200 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Explore local attractions, scenic viewpoints and landmarks around Coron town.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Town sightseeing
+          </li>
+          <li>
+           Scenic viewpoints
+          </li>
+          <li>
+           Local attractions
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 13: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="13" hidden="">
+        <img alt="Coron: Island Escapade Tour" src="coron.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          CORON, PALAWAN
+         </span>
+         <h2>
+          Coron: Island Escapade Tour
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,800 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Relax among tropical islands, white-sand beaches and clear blue waters on an island escapade.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           White-sand beaches
+          </li>
+          <li>
+           Swimming opportunities
+          </li>
+          <li>
+           Island scenery
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <!-- TOUR 14: edit description and highlights directly here -->
+       <section class="tour-detail-content" data-tour-id="14" hidden="">
+        <img alt="Coron: Island Hopping Tour B" src="coron.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          CORON, PALAWAN
+         </span>
+         <h2>
+          Coron: Island Hopping Tour B
+         </h2>
+         <p class="tour-detail-price">
+          ₱1,800 / person
+         </p>
+         <h3>
+          About This Tour
+         </h3>
+         <p>
+          Discover more of Coron’s coastal landscapes and island scenery through a memorable boat excursion.
+         </p>
+         <h3>
+          Tour Highlights
+         </h3>
+         <ul>
+          <li>
+           Island hopping
+          </li>
+          <li>
+           Coastal sightseeing
+          </li>
+          <li>
+           Swimming opportunities
+          </li>
+         </ul>
+         <p class="tour-detail-note">
+          Tour routes, inclusions and availability are subject to confirmation by the travel agency.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+       <section class="tour-detail-content" data-tour-id="5" hidden="">
+        <img alt="Bay Cruise &amp; Firefly Watching" src="bay-cruise.jpg"/>
+        <div class="tour-detail-info">
+         <span class="tour-detail-location">
+          PUERTO PRINCESA, PALAWAN
+         </span>
+         <h2>
+          Bay Cruise &amp; Firefly Watching
+         </h2>
+         <p class="tour-detail-price">
+          ₱2,000 / person
+         </p>
+         <p>
+          Contact the travel agency for itinerary, inclusions and availability.
+         </p>
+         <button class="tour-drawer-cart"
+        onclick="window.location.href='guestinformation.html'" type="button">
+          Book Now
+         </button>
+        </div>
+       </section>
+      </div>
+     </dialog>
+     <!-- ACTION BUTTONS -->
+     <div class="form-actions mt-5" style="justify-content: center;">
+      <button class="secondary-btn" onclick="showTripPlannerPage('planner-page')" type="button">
+       Back to Trip Planner
+      </button>
+      <button class="secondary-btn" onclick="openCustomizeChoice()" type="button">
+       Customize Your Trip Instead
+      </button>
+   </dialog>
+  </main>
+  <footer>
+   <div class="footer-brand">
+    Puerto Princesa of Wonder
+   </div>
+   <p>
+    Services Cooperative Travel and Tours
+   </p>
+   <p class="copyright">
+    © 2026 Puerto Princesa of Wonder. All Rights Reserved.
+   </p>
+  </footer>
+ </body>
+</html>

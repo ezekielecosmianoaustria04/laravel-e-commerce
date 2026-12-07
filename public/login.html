@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up | Puerto Princesa of Wonder</title>
+
+    <link rel="stylesheet" href="login.css">
+    <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit" async defer></script>
+    <script src="login.js" defer></script>
+    <style>
+        .otp-boxes { display: flex; gap: 10px; justify-content: center; margin: 8px 0 14px; }
+        .otp-digit { width: 52px; height: 58px; text-align: center; font-size: 24px; font-weight: 700;
+                     border: 1px solid #cbdcf1; border-radius: 12px; background: #fff; color: #16365c; }
+        .otp-digit:focus { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    </style>
+</head>
+
+<body>
+
+<main class="login-page">
+
+    <!-- LEFT SIDE -->
+    <section class="login-hero">
+        <div class="hero-content">
+            <span class="eyebrow">WELCOME TRAVELER!</span>
+
+            <h1>Discover<br><em>Philippines.</em></h1>
+
+            <p>
+                Explore the beauty of Philippines and experience
+                unforgettable adventures with us.
+            </p>
+        </div>
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="login-container">
+
+        <div class="login-box">
+
+            <!-- COMPANY LOGO -->
+            <div class="login-brand">
+
+                <div class="brand-logo">
+                    <img src="logo_travel_and_tour.jpg"
+                         alt="Company Logo"
+                         onerror="this.style.display='none'">
+                    <span>PW</span>
+                </div>
+
+                <div class="login-brand-name">
+                    PUERTO PRINCESA OF WONDER
+                    <span>Services Cooperative Travel and Tours</span>
+                </div>
+
+            </div>
+
+            <!-- WELCOME TEXT -->
+            <div class="welcome-text">
+                <h2 id="formTitle">Welcome!</h2>
+                <p id="formSubtitle">
+                    Log in to your account to continue.
+                </p>
+            </div>
+
+            <!-- LOGIN AND SIGN UP TABS -->
+            <div class="tabs" role="tablist">
+
+                <button type="button"
+                        id="loginTab"
+                        class="tab active"
+                        role="tab"
+                        aria-controls="loginPanel"
+                        aria-selected="true">
+                    Login
+                </button>
+
+                <button type="button"
+                        id="signupTab"
+                        class="tab"
+                        role="tab"
+                        aria-controls="signupPanel"
+                        aria-selected="false">
+                    Sign Up
+                </button>
+
+            </div>
+
+            <!-- SUCCESS AND ERROR MESSAGE -->
+            <div id="message"
+                 class="message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- ==================================
+                 LOGIN FORM
+            =================================== -->
+
+            <section id="loginPanel"
+                     role="tabpanel"
+                     aria-labelledby="loginTab">
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="loginEmail"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input type="password"
+                                   id="loginPassword"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="loginPassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="forgot-password">
+
+                        <button type="button" id="forgotPassword">
+                            Forgot Password?
+                        </button>
+
+                    </div>
+
+                    <!-- RECAPTCHA (login.js draws it; site key is set in login.js) -->
+                    <div id="loginRecaptcha" style="margin:0 0 16px;"></div>
+
+                    <button type="submit" class="submit-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <!-- OTP VERIFICATION -->
+                <form id="otpForm" hidden>
+
+                    <div class="form-group">
+
+                        <label>
+                            Verification Code
+                        </label>
+
+                        <div class="otp-boxes">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                        </div>
+
+                    </div>
+
+                    <p style="font-size:13px;color:#526b89;margin:0 0 16px;">
+                        Code sent to your phone <strong id="otpSentTo"></strong>.
+                        It expires in 5 minutes.
+                    </p>
+
+                    <p id="otpDevHint" hidden
+                       style="font-size:14px;font-weight:700;color:#b45309;margin:0 0 12px;"></p>
+
+                    <button type="submit" class="submit-btn">
+                        Verify and Login
+                    </button>
+
+                    <div class="forgot-password">
+
+                        <button type="button" id="otpResend">
+                            Resend code
+                        </button>
+
+                        <button type="button" id="otpCancel">
+                            Back to login
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- SOCIAL LOGIN -->
+
+                <div class="social-auth">
+
+                    <div class="social-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-buttons">
+
+                        <button type="button"
+                                class="social-btn google-btn"
+                                data-provider="Google">
+
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                                <path fill="#EA4335"
+                                    d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                <path fill="#4285F4"
+                                    d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.27 5.48-4.79 7.18l7.73 6C44.39 38.03 46.98 31.88 46.98 24.55z"/>
+                                <path fill="#FBBC05"
+                                    d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.77-4.59l-7.98-6.19C.91 16.46 0 20.12 0 24s.91 7.54 2.56 10.78z"/>
+                                <path fill="#34A853"
+                                    d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                            </svg>
+
+                            <span>Google</span>
+
+                        </button>
+
+                        <button type="button"
+                                class="social-btn facebook-btn"
+                                data-provider="Facebook">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#1877F2"
+                                    d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.532-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.49 0-1.955.925-1.955 1.874V12h3.328l-.532 3.47h-2.796v8.38A12.003 12.003 0 0 0 24 12z"/>
+                            </svg>
+
+                            <span>Facebook</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="signup-text">
+
+                    Don't have an account?
+
+                    <button type="button" data-switch="signup">
+                        Sign Up
+                    </button>
+
+                </p>
+
+            </section>
+
+            <!-- ==================================
+                 SIGN UP FORM
+            =================================== -->
+
+            <section id="signupPanel"
+                     role="tabpanel"
+                     aria-labelledby="signupTab"
+                     hidden>
+
+                <form id="signupForm">
+
+                    <!-- FULL NAME -->
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="fullName"
+                               name="fullName"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               minlength="2"
+                               required>
+
+                    </div>
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="signupEmail">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="signupEmail"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <!-- CONTACT NUMBER -->
+
+                    <div class="form-group">
+
+                        <label for="contactNo">
+                            Contact Number (Optional)
+                        </label>
+
+                        <input type="tel"
+                               id="contactNo"
+                               name="contactNo"
+                               placeholder="e.g. 09XXXXXXXXX"
+                               autocomplete="tel">
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="signupPassword">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input type="password"
+                                   id="signupPassword"
+                                   name="password"
+                                   placeholder="At least 8 characters"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="signupPassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   name="confirmPassword"
+                                   placeholder="Re-enter your password"
+                                   autocomplete="new-password"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="confirmPassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="account-note">
+                        Sign Up is for customer accounts only.
+                        Admin accounts must be created by an
+                        authorized administrator.
+                    </p>
+
+                    <div id="signupRecaptcha" style="margin:0 0 16px;"></div>
+
+                    <button type="submit" class="submit-btn">
+                        Create Customer Account
+                    </button>
+
+                </form>
+
+                <!-- SOCIAL SIGN UP -->
+
+                <div class="social-auth">
+
+                    <div class="social-divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-buttons">
+
+                        <button type="button"
+                                class="social-btn google-btn"
+                                data-provider="Google">
+
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                                <path fill="#EA4335"
+                                    d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                <path fill="#4285F4"
+                                    d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.27 5.48-4.79 7.18l7.73 6C44.39 38.03 46.98 31.88 46.98 24.55z"/>
+                                <path fill="#FBBC05"
+                                    d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.77-4.59l-7.98-6.19C.91 16.46 0 20.12 0 24s.91 7.54 2.56 10.78z"/>
+                                <path fill="#34A853"
+                                    d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                            </svg>
+
+                            <span>Google</span>
+
+                        </button>
+
+                        <button type="button"
+                                class="social-btn facebook-btn"
+                                data-provider="Facebook">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#1877F2"
+                                    d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.532-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.49 0-1.955.925-1.955 1.874V12h3.328l-.532 3.47h-2.796v8.38A12.003 12.003 0 0 0 24 12z"/>
+                            </svg>
+
+                            <span>Facebook</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="signup-text">
+
+                    Already have an account?
+
+                    <button type="button" data-switch="login">
+                        Login
+                    </button>
+
+                </p>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <p class="login-footer">
+                © 2026 Puerto Princesa of Wonder Services
+                Cooperative Travel and Tours
+            </p>
+
+            <button type="button" id="guestBtn" class="back-home"
+                    style="background:none;border:none;cursor:pointer;font:inherit;">
+                Continue as Guest
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

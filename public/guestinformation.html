@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="auth-guard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest Information | Puerto Princesa of Wonder</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="hotelaccommodation.css" />
+
+    <link rel="stylesheet" href="guestinformation.css" />
+  </head>
+
+  <body class="hotel-page">
+    <header class="navbar ppow-header" aria-label="Website header">
+      <div class="brand-container">
+        <div class="company-logo">
+          <img
+            src="logo_travel_and_tour.jpg"
+            alt="Company logo"
+          />
+          <span class="logo-fallback" hidden>PW</span>
+        </div>
+        <div class="brand">
+          Puerto Princesa of Wonder
+          <span>Services Cooperative Travel and Tours</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="mainNavigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="tripplanner.html">Trip Planner</a>
+        <a href="local-destinations.html">Local Destinations</a>
+        <a href="beyond-philippines.html">Beyond the Philippines</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="local-destinations.html"
+          class="header-icon"
+          aria-label="Search destinations"
+          ><i class="bi bi-search"></i
+        ></a>
+        <a
+          href="customer-account.html"
+          class="customer-avatar-btn"
+          aria-label="Customer account"
+          ><i class="bi bi-person-fill"></i
+        ></a>
+        <button
+          class="header-icon mobile-menu"
+          id="mobileMenuToggle"
+          type="button"
+          aria-label="Navigation menu"
+          aria-controls="mainNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="page" id="hotel-selection">
+      <div class="title-row">
+        <div>
+          <span class="section-eyebrow">STEP 2 OF 2</span>
+          <h1>Guest Information</h1>
+          <p class="hotel-subtitle">
+            Fill in the details of every guest travelling with you.
+          </p>
+        </div>
+      </div>
+
+      <div class="booking-layout">
+        <section class="offer booking-main">
+          <div id="statusMsg" class="booking-status" role="status" hidden></div>
+
+          <form id="guestForm" novalidate>
+            <div id="guestList"></div>
+            <template id="guestTemplate">
+<div class="guest-card-head">
+  <h3>Guest</h3>
+  <span class="free-badge" hidden>FREE</span>
+</div>
+
+<div class="form-grid">
+  <label>First Name
+    <input type="text" name="first" required autocomplete="off" />
+  </label>
+
+  <label>Middle Name <span class="field-note">(optional)</span>
+    <input type="text" name="middle" autocomplete="off" />
+  </label>
+
+  <label>Last Name
+    <input type="text" name="last" required autocomplete="off" />
+  </label>
+
+  <label>Birthdate
+    <input type="date" name="birthdate" required />
+  </label>
+
+  <label>Contact No.
+    <input type="tel" name="contact" required autocomplete="off" />
+  </label>
+
+  <label>Flight No.
+    <input type="text" name="flightNo" required autocomplete="off" />
+  </label>
+
+  <label>Attached flight photo
+    <input type="file" name="flightPhoto" accept="image/*,.pdf" required />
+  </label>
+
+  <label>Valid ID / Birth Certificate
+    <input type="file" name="validId" accept="image/*,.pdf" required />
+  </label>
+</div>
+
+<div class="free-info"><span>Free Tour for 2 Years Old and Below</span></div>
+<p class="age-note field-note"></p>
+            </template>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="form-actions">
+              <!-- TERMS AND CONDITIONS -->
+<section class="policy-section">
+
+    <h3>
+        <i class="bi bi-shield-check"></i>
+        Terms and Conditions
+    </h3>
+
+    <p>
+        Please read and understand our policies before
+        proceeding to payment.
+    </p>
+
+    <div class="policy-content">
+
+        <h4>Booking and Reservation Policy</h4>
+        <p>
+            All bookings are subject to availability and confirmation.
+            Customers must provide accurate and complete guest
+            information and travel documents.
+        </p>
+
+        <h4>Cancellation and Refund Policy</h4>
+        <p>
+            Confirmed bookings voluntarily cancelled by customers
+            are generally non-refundable, particularly when payments
+            have already been committed to service providers.
+            Refunds remain subject to applicable laws, supplier
+            conditions, and the circumstances of cancellation.
+        </p>
+
+        <h4>Rescheduling Policy</h4>
+        <p>
+            Changes to confirmed bookings are subject to availability,
+            approval, and applicable additional charges.
+        </p>
+
+        <h4>No-Show Policy</h4>
+        <p>
+            Customers who fail to arrive at the scheduled departure
+            or designated meeting point may forfeit their reservation
+            and payment, subject to applicable refund rights.
+        </p>
+
+        <h4>Weather and Unforeseen Circumstances</h4>
+        <p>
+            Tours may be cancelled or rescheduled due to unfavorable
+            weather, government restrictions, or safety concerns.
+            Customers will be informed of available alternatives
+            or applicable refunds.
+        </p>
+
+        <h4>Privacy and Data Protection</h4>
+        <p>
+            Personal information and travel documents shall be
+            handled in accordance with the Philippine Data Privacy
+            Act of 2012 and used for legitimate booking and
+            reservation purposes.
+        </p>
+
+    </div>
+
+    <a href="about.html"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="policy-link">
+
+        <i class="bi bi-file-earmark-text"></i>
+        View Company Policies
+
+    </a>
+
+    <label class="policy-agreement">
+
+        <input type="checkbox"
+               id="agreePolicy"
+               required>
+
+        <span>
+            I have read, understood, and agreed to the
+            <strong>Terms and Conditions, Cancellation and
+            Refund Policy, and Privacy Policy.</strong>
+        </span>
+
+    </label>
+
+</section>
+
+<!-- PROCEED TO PAYMENT -->
+<div class="form-actions">
+
+    <button type="submit"
+            class="book-btn"
+            id="proceedPaymentBtn"
+            disabled>
+
+        <i class="bi bi-credit-card"></i>
+        Proceed to Payment
+
+    </button>
+
+</div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="offer summary-card" aria-label="Booking summary">
+          <h2>Booking Summary</h2>
+
+          <div class="summary-block">
+            <h3>ROOM</h3>
+            <div id="roomSummary"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>FLIGHT</h3>
+            <div id="flightSummary"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>GUESTS</h3>
+            <div id="guestSummary"></div>
+          </div>
+
+          <div class="summary-total">
+            <span>Estimated Total</span>
+            <strong id="summaryTotal">₱0</strong>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-brand">Puerto Princesa of Wonder Travel and Tours</div>
+      <p>Services Cooperative Travel and Tours</p>
+      <p class="copyright">
+        © 2026 Puerto Princesa of Wonder. All Rights Reserved.
+      </p>
+    </footer>
+
+    <script src="guestinformation.js" defer></script>
+  </body>
+</html>

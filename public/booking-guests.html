@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="auth-guard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest Information | Puerto Princesa of Wonder</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="hotelaccommodation.css" />
+
+    <style>
+      .hotel-page .ppow-header a.header-icon,
+      .hotel-page .ppow-header .customer-avatar-btn {
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+      }
+      .hotel-page .ppow-header .customer-avatar-btn {
+        background: #16365c;
+        color: #fff;
+        border-color: #16365c;
+      }
+
+      /* Two-column layout: guest forms on the left, summary on the right */
+      .booking-layout {
+        display: grid;
+        gap: 28px;
+        align-items: start;
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      }
+      .booking-main {
+        min-width: 0;
+      }
+
+      .booking-status {
+        padding: 14px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        background: #dbeafe;
+        color: #16365c;
+        text-align: center;
+        font-weight: 700;
+      }
+      .booking-status.error {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      .guest-card {
+        margin-top: 20px;
+        padding: 22px;
+        border: 1px solid #dbeafe;
+        border-radius: 18px;
+        background: #f8fbff;
+      }
+      .guest-card:first-of-type {
+        margin-top: 0;
+      }
+      .guest-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .guest-card-head h3 {
+        margin: 0;
+        color: #16365c;
+        font-size: 17px;
+      }
+      .free-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #facc15;
+        color: #16365c;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .form-grid label {
+        display: grid;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #16365c;
+        min-width: 0;
+      }
+      .form-grid input {
+        height: 46px;
+        padding: 0 12px;
+        border: 1px solid #cbdcf1;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #16365c;
+        font: inherit;
+        font-weight: 400;
+      }
+      .form-grid input[type="file"] {
+        height: auto;
+        padding: 9px 10px;
+        font-size: 12px;
+        width: 100%;
+        min-width: 0;
+      }
+      .form-grid input:focus {
+        outline: 3px solid #93c5fd;
+        outline-offset: 2px;
+      }
+      .field-note {
+        color: #526b89;
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .free-info {
+        margin: 14px 0 0;
+        padding: 0;
+        background: none;
+        border: none;
+        color: #16365c;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .age-note {
+        margin: 12px 0 0;
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+      .back-link {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .form-actions .book-btn {
+        width: auto;
+        min-width: 220px;
+      }
+      .form-error {
+        color: #dc2626;
+        font-size: 12px;
+        min-height: 16px;
+        margin: 10px 0 0;
+      }
+
+      /* Summary card */
+      .summary-card {
+        display: grid;
+        gap: 18px;
+        position: sticky;
+        top: 100px;
+      }
+      .summary-card h2 {
+        margin: 0;
+        font-size: 20px;
+        color: #16365c;
+      }
+      .summary-block {
+        padding: 16px;
+        background: #f8fbff;
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+      }
+      .summary-block h3 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        color: #2563eb;
+        font-weight: 800;
+      }
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        color: #526b89;
+        padding: 4px 0;
+      }
+      .summary-row strong {
+        color: #16365c;
+        text-align: right;
+      }
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        border-radius: 14px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        color: #16365c;
+        font-weight: 700;
+      }
+      .summary-total strong {
+        color: #2563eb;
+        font-size: 22px;
+      }
+      .summary-empty {
+        font-size: 13px;
+        color: #526b89;
+        margin: 0;
+      }
+      .terms {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid #dbeafe;
+      }
+      .terms h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 6px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        color: #16365c;
+      }
+      .terms h3 i {
+        color: #2563eb;
+      }
+      .terms p {
+        margin: 0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 400;
+        color: #526b89;
+      }
+
+      @media (max-width: 950px) {
+        .booking-layout {
+          grid-template-columns: 1fr;
+        }
+        .summary-card {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="hotel-page">
+    <header class="navbar ppow-header" aria-label="Website header">
+      <div class="brand-container">
+        <div class="company-logo">
+          <img
+            src="logo_travel_and_tour.jpg"
+            alt="Company logo"
+            onerror="
+              this.hidden = true;
+              this.nextElementSibling.hidden = false;
+            "
+          />
+          <span class="logo-fallback" hidden>PW</span>
+        </div>
+        <div class="brand">
+          Puerto Princesa of Wonder
+          <span>Services Cooperative Travel and Tours</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="mainNavigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="tripplanner.html">Trip Planner</a>
+        <a href="local-destinations.html">Local Destinations</a>
+        <a href="beyond-philippines.html">Beyond the Philippines</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="local-destinations.html"
+          class="header-icon"
+          aria-label="Search destinations"
+          ><i class="bi bi-search"></i
+        ></a>
+        <a
+          href="customer-account.html"
+          class="customer-avatar-btn"
+          aria-label="Customer account"
+          ><i class="bi bi-person-fill"></i
+        ></a>
+        <button
+          class="header-icon mobile-menu"
+          id="mobileMenuToggle"
+          type="button"
+          aria-label="Navigation menu"
+          aria-controls="mainNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="page" id="hotel-selection">
+      <div class="title-row">
+        <div>
+          <span class="section-eyebrow">STEP 2 OF 2</span>
+          <h1>Guest Information</h1>
+          <p class="hotel-subtitle">
+            Fill in the details of every guest travelling with you.
+          </p>
+        </div>
+      </div>
+
+      <div class="booking-layout">
+        <section class="offer booking-main">
+          <div id="statusMsg" class="booking-status" role="status" hidden></div>
+
+          <form id="guestForm" novalidate>
+            <div id="guestList"></div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <section class="terms">
+              <h3><i class="bi bi-shield-check"></i> Terms and Conditions</h3>
+              <p>
+                Please read and understand our policies before proceeding to
+                payment.
+              </p>
+            </section>
+
+            <div class="form-actions">
+              <a href="booking-flight.html" class="back-link">
+                <i class="bi bi-arrow-left"></i> Back to flight details
+              </a>
+              <button type="submit" class="book-btn">
+                Save Guest Information
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="offer summary-card" aria-label="Booking summary">
+          <h2>Booking Summary</h2>
+
+          <div class="summary-block">
+            <h3>ROOM</h3>
+            <div id="roomSummary"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>FLIGHT</h3>
+            <div id="flightSummary"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>ITINERARY</h3>
+            <div id="itinerarySummary"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>GUESTS</h3>
+            <div id="guestSummary"></div>
+          </div>
+
+          <div class="summary-total">
+            <span>Estimated Total</span>
+            <strong id="summaryTotal">₱0</strong>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-brand">Puerto Princesa of Wonder Travel and Tours</div>
+      <p>Services Cooperative Travel and Tours</p>
+      <p class="copyright">
+        © 2026 Puerto Princesa of Wonder. All Rights Reserved.
+      </p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const $ = (id) => document.getElementById(id);
+
+        /* Price per paying guest (free for 2 years old and below). PLACEHOLDER: set the real rate */
+        const GUEST_RATE = 1000;
+
+        const peso = (amount) =>
+          new Intl.NumberFormat("en-PH", {
+            style: "currency",
+            currency: "PHP",
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+          }).format(amount);
+
+        const fmt = (value) =>
+          new Date(value).toLocaleString("en-PH", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          });
+
+        /* Mobile menu */
+        $("mobileMenuToggle").addEventListener("click", () => {
+          $("mainNavigation").classList.toggle("open");
+        });
+
+        /* Guests come after the flight details */
+        const flight = JSON.parse(
+          localStorage.getItem("ppowFlightDetails_v1") || "null",
+        );
+        if (!flight) {
+          location.replace("booking-flight.html");
+          return;
+        }
+
+        const booking = JSON.parse(
+          localStorage.getItem("ppowHotelBooking_v1") || "null",
+        );
+        const pax = Math.min(100, Math.max(1, parseInt(flight.pax, 10) || 1));
+
+        /* Summary: room */
+        if (booking) {
+          const addonCount = (booking.additionalBeds || []).reduce(
+            (s, a) => s + a.quantity,
+            0,
+          );
+          $("roomSummary").innerHTML = `
+            <div class="summary-row"><span>Room</span><strong>${booking.roomName}</strong></div>
+            <div class="summary-row"><span>Bed</span><strong>${booking.bedSize} × ${booking.bedQuantity}</strong></div>
+            <div class="summary-row"><span>Additional beds</span><strong>${addonCount}</strong></div>
+            <div class="summary-row"><span>Rooms</span><strong>${booking.numberOfRooms}</strong></div>
+          `;
+          $("summaryTotal").textContent = peso(booking.total);
+        } else {
+          $("roomSummary").innerHTML =
+            `<p class="summary-empty">No room selected.</p>`;
+        }
+
+        /* Summary: itinerary */
+        const nights = Math.max(
+          0,
+          Math.round(
+            (new Date(flight.departure) - new Date(flight.arrival)) / 86400000,
+          ),
+        );
+        $("itinerarySummary").innerHTML =
+          `<div class="summary-row"><span>Duration</span><strong>${nights} night(s) / ${nights + 1} day(s)</strong></div>`;
+        $("flightSummary").innerHTML = `
+          <div class="summary-row"><span>Arrival</span><strong>${fmt(flight.arrival)}</strong></div>
+          <div class="summary-row"><span>Departure</span><strong>${fmt(flight.departure)}</strong></div>
+          <div class="summary-row"><span>Pax</span><strong>${pax}</strong></div>
+        `;
+
+        /* Summary: guests (free count updates live) */
+        const renderGuestSummary = () => {
+          const cards = [...document.querySelectorAll(".guest-card")];
+          const free = cards.filter(
+            (c) => !c.querySelector(".free-badge").hidden,
+          ).length;
+          const paying = pax - free;
+          const guestFee = paying * GUEST_RATE;
+          const roomTotal = booking ? booking.total : 0;
+          $("guestSummary").innerHTML = `
+            <div class="summary-row"><span>Total guests</span><strong>${pax}</strong></div>
+            <div class="summary-row"><span>Free (2 yrs &amp; below)</span><strong>${free}</strong></div>
+            <div class="summary-row"><span>Paying guests</span><strong>${paying}</strong></div>
+            <div class="summary-row"><span>Guest fee</span><strong>${peso(guestFee)}</strong></div>
+          `;
+          $("summaryTotal").textContent = peso(roomTotal + guestFee);
+        };
+
+        /* Age in whole years from a yyyy-mm-dd birthdate */
+        const ageYears = (dateStr) => {
+          const birth = new Date(dateStr + "T00:00:00");
+          const today = new Date();
+          let age = today.getFullYear() - birth.getFullYear();
+          const m = today.getMonth() - birth.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+          return age;
+        };
+
+        const todayInput = new Date(
+          Date.now() - new Date().getTimezoneOffset() * 60000,
+        )
+          .toISOString()
+          .slice(0, 10);
+
+        /* Build one form per guest */
+        const list = $("guestList");
+
+        for (let i = 1; i <= pax; i++) {
+          const card = document.createElement("article");
+          card.className = "guest-card";
+          card.dataset.index = i;
+
+          card.innerHTML = `
+            <div class="guest-card-head">
+              <h3>Guest ${i}</h3>
+              <span class="free-badge" hidden>FREE</span>
+            </div>
+
+            <div class="form-grid">
+              <label>First Name
+                <input type="text" name="first" required autocomplete="off" />
+              </label>
+
+              <label>Middle Name <span class="field-note">(optional)</span>
+                <input type="text" name="middle" autocomplete="off" />
+              </label>
+
+              <label>Last Name
+                <input type="text" name="last" required autocomplete="off" />
+              </label>
+
+              <label>Birthdate
+                <input type="date" name="birthdate" max="${todayInput}" required />
+              </label>
+
+              <label>Contact No.
+                <input type="tel" name="contact" required autocomplete="off" />
+              </label>
+
+              <label>Flight No.
+                <input type="text" name="flightNo" required autocomplete="off" />
+              </label>
+
+              <label>Attached flight photo
+                <input type="file" name="flightPhoto" accept="image/*,.pdf" required />
+              </label>
+
+              <label>Valid ID / Birth Certificate
+                <input type="file" name="validId" accept="image/*,.pdf" required />
+              </label>
+            </div>
+
+            <div class="free-info"><span>Free Tour for 2 Years Old and Below</span></div>
+            <p class="age-note field-note"></p>
+          `;
+
+          const birthdate = card.querySelector('[name="birthdate"]');
+          const badge = card.querySelector(".free-badge");
+          const note = card.querySelector(".age-note");
+
+          birthdate.addEventListener("change", () => {
+            if (!birthdate.value) {
+              badge.hidden = true;
+              note.textContent = "";
+            } else {
+              const age = ageYears(birthdate.value);
+              const free = age >= 0 && age <= 2;
+              badge.hidden = !free;
+              note.textContent = free
+                ? "This guest is free (2 years old and below)."
+                : `Age: ${age} year(s) old.`;
+            }
+            renderGuestSummary();
+          });
+
+          list.appendChild(card);
+        }
+
+        renderGuestSummary();
+
+        const showStatus = (text, isError) => {
+          const status = $("statusMsg");
+          status.textContent = text;
+          status.classList.toggle("error", !!isError);
+          status.hidden = false;
+        };
+
+        $("guestForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          $("formError").textContent = "";
+
+          const cards = [...list.querySelectorAll(".guest-card")];
+          const guests = [];
+
+          for (const card of cards) {
+            const get = (name) => card.querySelector(`[name="${name}"]`);
+            const fields = [
+              "first",
+              "last",
+              "birthdate",
+              "contact",
+              "flightNo",
+              "flightPhoto",
+              "validId",
+            ];
+
+            for (const name of fields) {
+              const el = get(name);
+              const empty =
+                el.type === "file" ? el.files.length === 0 : !el.value.trim();
+              if (empty) {
+                $("formError").textContent =
+                  `Guest ${card.dataset.index}: please complete the required fields.`;
+                el.focus();
+                return;
+              }
+            }
+
+            const age = ageYears(get("birthdate").value);
+
+            guests.push({
+              guest: Number(card.dataset.index),
+              firstName: get("first").value.trim(),
+              middleName: get("middle").value.trim(),
+              lastName: get("last").value.trim(),
+              birthdate: get("birthdate").value,
+              age,
+              free: age >= 0 && age <= 2,
+              contactNo: get("contact").value.trim(),
+              flightNo: get("flightNo").value.trim(),
+              /* Only file names are stored; files themselves are not saved in the browser */
+              flightPhotoName: get("flightPhoto").files[0].name,
+              validIdName: get("validId").files[0].name,
+            });
+          }
+
+          localStorage.setItem(
+            "ppowGuests_v1",
+            JSON.stringify({
+              guests,
+              payingGuests: guests.filter((g) => !g.free).length,
+              totalAmount:
+                (booking ? booking.total : 0) +
+                guests.filter((g) => !g.free).length * GUEST_RATE,
+              savedAt: new Date().toISOString(),
+            }),
+          );
+
+          const freeCount = guests.filter((g) => g.free).length;
+          showStatus(
+            `Guest information saved (${guests.length} guest(s), ${freeCount} free).`,
+            false,
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

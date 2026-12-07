@@ -1,0 +1,1776 @@
+/* ==========================================
+   COLOR VARIABLES
+========================================== */
+
+:root {
+
+    --page: #f0f7ff;
+    --surface: #ffffff;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --light-blue: #dbeafe;
+    --navy: #16365c;
+    --muted: #526b89;
+    --yellow: #facc15;
+    --line: #dbeafe;
+
+    --shadow: 0 10px 30px rgba(22, 54, 92, 0.10);
+
+}
+
+
+/* ==========================================
+   GENERAL RESET
+========================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 100px;
+
+}
+
+body.palawan-customized-page {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: var(--page);
+
+    color: var(--navy);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+button,
+input {
+
+    font: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+a {
+
+    text-decoration: none;
+
+}
+
+img {
+
+    max-width: 100%;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+
+    outline: 3px solid var(--blue);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   HEADER
+
+   THE HEADER DESIGN IS IN tripplanner.css
+
+   DO NOT DUPLICATE THE HEADER STYLING HERE
+========================================== */
+
+
+/* ==========================================
+   MAIN PAGE
+========================================== */
+
+body.palawan-customized-page .palawan-custom-main {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 70vh;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: var(--page);
+
+}
+
+
+/* ==========================================
+   HERO SECTION
+
+   CHANGE BACKGROUND PICTURE HERE
+========================================== */
+
+body.palawan-customized-page .custom-hero {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 460px;
+
+    width: 100%;
+
+    padding: 85px 20px;
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(22, 54, 92, 0.70),
+            rgba(22, 54, 92, 0.30)
+        ),
+
+        url("luzon.jpg") center / cover no-repeat;
+
+    background-color: var(--navy);
+
+    color: white;
+
+}
+
+
+/* ==========================================
+   HERO CONTENT
+========================================== */
+
+.custom-hero .hero-content {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    animation: heroEntrance 0.8s ease both;
+
+}
+
+@keyframes heroEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   HERO LABEL
+========================================== */
+
+body.palawan-customized-page .custom-hero .eyebrow {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--yellow);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* ==========================================
+   HERO TITLE
+========================================== */
+
+body.palawan-customized-page .custom-hero h1 {
+
+    margin: 0 0 20px;
+
+    color: white;
+
+    font-size: clamp(38px, 5vw, 72px);
+
+    font-weight: 800;
+
+    line-height: 1.12;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+
+}
+
+body.palawan-customized-page .custom-hero h1 span {
+
+    color: var(--yellow);
+
+}
+
+
+/* ==========================================
+   HERO DESCRIPTION
+========================================== */
+
+body.palawan-customized-page .custom-hero p {
+
+    max-width: 650px;
+
+    margin: 0 auto 30px;
+
+    color: white;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   HERO EXPLORE BUTTON
+========================================== */
+
+.hero-explore-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px 28px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: var(--blue);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    transition:
+
+        background 0.3s ease,
+
+        color 0.3s ease,
+
+        transform 0.3s ease,
+
+        box-shadow 0.3s ease;
+
+}
+
+.hero-explore-btn:hover {
+
+    background: var(--yellow);
+
+    color: var(--navy);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(250, 204, 21, 0.25);
+
+}
+
+
+/* ==========================================
+   PALAWAN MAP SECTION
+========================================== */
+
+.palawan-map-section {
+
+    width: 100%;
+
+    padding: 65px 6%;
+
+    background: var(--page);
+
+}
+
+.palawan-map-container {
+
+    width: 100%;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+}
+
+
+/* ==========================================
+   PALAWAN MAP HEADING
+========================================== */
+
+.palawan-map-heading {
+
+    margin-bottom: 35px;
+
+    text-align: center;
+
+}
+
+.section-label {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+.palawan-map-heading h2 {
+
+    margin: 0 0 12px;
+
+    color: var(--navy);
+
+    font-size: clamp(28px, 3vw, 42px);
+
+    font-weight: 800;
+
+}
+
+.palawan-map-heading p {
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   GLASSY MAP FRAME
+========================================== */
+
+.glassy-map-frame {
+
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: 12px;
+
+    border: 1px solid white;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: var(--shadow);
+
+    transition:
+
+        box-shadow 0.4s ease,
+
+        border-color 0.4s ease;
+
+}
+
+.glassy-map-frame:hover {
+
+    border-color: var(--yellow);
+
+    box-shadow: 0 15px 40px rgba(22, 54, 92, 0.16);
+
+}
+
+.palawan-map-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    border-radius: 16px;
+
+    object-fit: contain;
+
+}
+
+
+/* ==========================================
+   FEATURED DESTINATION SECTION
+========================================== */
+
+.travel-showcase {
+
+    width: 100%;
+
+    padding: 80px 6%;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #eaf3ff
+        );
+
+}
+
+.travel-showcase-inner {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(240px, 0.85fr)
+
+        minmax(0, 1.8fr);
+
+    align-items: center;
+
+    gap: 50px;
+
+    width: 100%;
+
+    max-width: 1450px;
+
+    margin: 0 auto;
+
+}
+
+
+/* ==========================================
+   LEFT SIDE TRAVEL CONTENT
+========================================== */
+
+.travel-intro {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+}
+
+.travel-eyebrow {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+}
+
+.travel-intro h2 {
+
+    margin: 0 0 24px;
+
+    color: var(--navy);
+
+    font-size: clamp(38px, 4.5vw, 65px);
+
+    font-weight: 900;
+
+    line-height: 1.08;
+
+    letter-spacing: -1.5px;
+
+}
+
+.travel-intro h2 span {
+
+    color: var(--blue);
+
+}
+
+.travel-intro p {
+
+    max-width: 420px;
+
+    margin: 0 0 30px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+}
+
+
+/* ==========================================
+   PALAWAN DESTINATIONS BUTTON
+========================================== */
+
+.travel-explore {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px 25px;
+
+    border-radius: 30px;
+
+    background: var(--blue);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+
+}
+
+.travel-explore:hover {
+
+    background: var(--yellow);
+
+    color: var(--navy);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(250, 204, 21, 0.25);
+
+}
+
+
+/* ==========================================
+   DESTINATION SLIDER
+========================================== */
+
+.travel-slider-area {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+.travel-cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+
+}
+
+
+/* ==========================================
+   DESTINATION CARDS
+
+   CHANGE CARD SIZE HERE
+========================================== */
+
+.travel-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 420px;
+
+    border: 2px solid white;
+
+    border-radius: 20px;
+
+    background: var(--light-blue);
+
+    box-shadow: var(--shadow);
+
+    transition:
+
+        transform 0.35s ease,
+
+        box-shadow 0.35s ease,
+
+        border-color 0.35s ease;
+
+}
+
+.travel-card:hover {
+
+    transform: translateY(-7px);
+
+    border-color: var(--yellow);
+
+    box-shadow: 0 15px 35px rgba(22, 54, 92, 0.18);
+
+}
+
+
+/* ==========================================
+   DESTINATION CARD PICTURES
+========================================== */
+
+.travel-card img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+
+}
+
+.travel-card:hover img {
+
+    transform: scale(1.08);
+
+}
+
+
+/* ==========================================
+   DESTINATION CARD IMAGE OVERLAY
+========================================== */
+
+.travel-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    background:
+
+        linear-gradient(
+            to top,
+            rgba(10, 30, 55, 0.90),
+            transparent 65%
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   DESTINATION CARD TEXT
+========================================== */
+
+.travel-card-info {
+
+    position: absolute;
+
+    z-index: 1;
+
+    left: 20px;
+
+    right: 15px;
+
+    bottom: 24px;
+
+    color: white;
+
+}
+
+.travel-card-info h3 {
+
+    margin: 0 0 8px;
+
+    color: white;
+
+    font-size: clamp(19px, 2vw, 27px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    transition: color 0.3s ease;
+
+}
+
+.travel-card:hover .travel-card-info h3 {
+
+    color: var(--yellow);
+
+}
+
+.travel-card-info p {
+
+    margin: 0;
+
+    color: var(--yellow);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   SLIDER TRANSITION
+========================================== */
+
+.travel-card.slide-enter {
+
+    animation: slideEntrance 0.45s ease;
+
+}
+
+@keyframes slideEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   SLIDER BOTTOM SECTION
+========================================== */
+
+.travel-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+}
+
+.featured-label {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+}
+
+.travel-counter {
+
+    color: var(--blue);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   SLIDER CONTROL BUTTONS
+========================================== */
+
+.travel-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.travel-controls button {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 45px;
+
+    height: 45px;
+
+    padding: 0;
+
+    border: 1px solid var(--blue);
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: var(--blue);
+
+    font-size: 20px;
+
+    transition: all 0.3s ease;
+
+}
+
+.travel-controls button:hover {
+
+    background: var(--yellow);
+
+    border-color: var(--yellow);
+
+    color: var(--navy);
+
+    transform: translateY(-3px);
+
+}
+
+.travel-controls button:active {
+
+    transform: scale(0.94);
+
+}
+
+.travel-controls button:disabled {
+
+    opacity: 0.5;
+
+    cursor: default;
+
+}
+
+
+/* ==========================================
+   CUSTOMIZE YOUR PALAWAN TRIP
+========================================== */
+
+.local-adventure-section {
+
+    width: 100%;
+
+    padding: 85px 6%;
+
+    background: var(--page);
+
+}
+
+.local-adventure-container {
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 1fr;
+
+    align-items: center;
+
+    gap: 65px;
+
+    width: 100%;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+}
+
+
+/* ==========================================
+   LEFT SIDE IMAGE
+========================================== */
+
+.local-adventure-image {
+
+    width: 100%;
+
+    height: 500px;
+
+    overflow: hidden;
+
+    border: 5px solid white;
+
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.local-adventure-image img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+
+}
+
+.local-adventure-image:hover img {
+
+    transform: scale(1.05);
+
+}
+
+
+/* ==========================================
+   RIGHT SIDE CONTENT
+========================================== */
+
+.local-adventure-content {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+.local-adventure-label {
+
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--blue);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.local-adventure-content h2 {
+
+    margin: 0 0 25px;
+
+    color: var(--navy);
+
+    font-size: clamp(32px, 4vw, 58px);
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    letter-spacing: -1px;
+
+}
+
+.local-adventure-content h2 span {
+
+    color: var(--blue);
+
+}
+
+.local-adventure-content p {
+
+    max-width: 650px;
+
+    margin: 0 0 32px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 2;
+
+}
+
+
+/* ==========================================
+   CUSTOMIZE YOUR TRIP BUTTON
+========================================== */
+
+.local-adventure-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    min-width: 245px;
+
+    padding: 17px 28px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    background: var(--blue);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+
+}
+
+.local-adventure-btn:hover {
+
+    background: var(--yellow);
+
+    color: var(--navy);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(250, 204, 21, 0.3);
+
+}
+
+
+/* ==========================================
+   SCROLL REVEAL ANIMATION
+========================================== */
+
+.reveal.reveal-ready {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+
+        opacity 0.75s ease,
+
+        transform 0.75s ease;
+
+}
+
+.reveal.reveal-ready.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+body.palawan-customized-page .custom-footer {
+
+    width: 100%;
+
+    padding: 40px 6%;
+
+    border-top: 1px solid var(--line);
+
+    background: #e0edff;
+
+    color: var(--navy);
+
+    text-align: center;
+
+}
+
+.custom-footer .footer-brand {
+
+    margin-bottom: 10px;
+
+    color: var(--navy);
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+}
+
+.custom-footer p {
+
+    margin: 0 0 8px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+.custom-footer .copyright {
+
+    margin-top: 18px;
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1150px) {
+
+    .travel-showcase-inner {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+    .travel-intro h2 {
+
+        font-size: 48px;
+
+    }
+
+    .travel-card {
+
+        height: 380px;
+
+    }
+
+    .local-adventure-container {
+
+        gap: 35px;
+
+    }
+
+    .local-adventure-image {
+
+        height: 430px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    body.palawan-customized-page .custom-hero {
+
+        min-height: 380px;
+
+        padding: 60px 18px;
+
+    }
+
+    body.palawan-customized-page .custom-hero h1 {
+
+        font-size: 43px;
+
+    }
+
+    body.palawan-customized-page .custom-hero .eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    body.palawan-customized-page .custom-hero p {
+
+        font-size: 14px;
+
+    }
+
+    .palawan-map-section {
+
+        padding: 45px 4%;
+
+    }
+
+    .glassy-map-frame {
+
+        padding: 6px;
+
+        border-radius: 15px;
+
+    }
+
+    .palawan-map-image {
+
+        border-radius: 10px;
+
+    }
+
+    .travel-showcase {
+
+        padding: 55px 5%;
+
+    }
+
+    .travel-cards {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .travel-card {
+
+        height: 310px;
+
+    }
+
+    .travel-card-info {
+
+        left: 12px;
+
+        bottom: 18px;
+
+    }
+
+    .travel-card-info h3 {
+
+        font-size: 19px;
+
+    }
+
+    .travel-intro h2 {
+
+        font-size: 42px;
+
+    }
+
+    .local-adventure-section {
+
+        padding: 50px 5%;
+
+    }
+
+    .local-adventure-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+    .local-adventure-image {
+
+        height: 350px;
+
+    }
+
+    .local-adventure-content h2 {
+
+        font-size: 38px;
+
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+
+    body.palawan-customized-page .custom-hero h1 {
+
+        font-size: 36px;
+
+    }
+
+    .travel-card {
+
+        height: 250px;
+
+    }
+
+    .travel-card-info h3 {
+
+        font-size: 17px;
+
+    }
+
+    .featured-label {
+
+        font-size: 9px;
+
+    }
+
+    .travel-controls button {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+    .local-adventure-image {
+
+        height: 260px;
+
+    }
+
+    .local-adventure-content h2 {
+
+        font-size: 32px;
+
+    }
+
+    .local-adventure-btn {
+
+        width: 100%;
+
+        min-width: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+    .reveal.reveal-ready {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+
+
+
+
+
+
+/* ==========================================
+   PAGE ENTRANCE TRANSITION
+========================================== */
+
+.palawan-custom-main {
+    animation: pageEntrance 0.8s ease-out both;
+}
+
+@keyframes pageEntrance {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   HERO TEXT ANIMATION
+========================================== */
+
+.custom-hero .eyebrow {
+    animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.custom-hero h1 {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.custom-hero p {
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+.custom-hero .hero-explore-btn {
+    animation: fadeUp 0.8s ease 0.6s both;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   SCROLL REVEAL TRANSITION
+========================================== */
+
+.reveal.reveal-ready {
+    opacity: 0;
+    transform: translateY(45px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.reveal-ready.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   LEFT SIDE ENTRANCE
+========================================== */
+
+.local-adventure-image.reveal-ready,
+.travel-intro.reveal-ready {
+    transform: translateX(-45px);
+}
+
+
+/* ==========================================
+   RIGHT SIDE ENTRANCE
+========================================== */
+
+.local-adventure-content.reveal-ready,
+.travel-slider-area.reveal-ready {
+    transform: translateX(45px);
+}
+
+.local-adventure-image.reveal-ready.visible,
+.travel-intro.reveal-ready.visible,
+.local-adventure-content.reveal-ready.visible,
+.travel-slider-area.reveal-ready.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ==========================================
+   PALAWAN MAP TRANSITION
+========================================== */
+
+.glassy-map-frame {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.glassy-map-frame:hover {
+    transform: translateY(-5px);
+    border-color: #facc15;
+    box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+}
+
+
+/* ==========================================
+   DESTINATION CARD HOVER
+========================================== */
+
+.travel-card {
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.travel-card:hover {
+    transform: translateY(-10px);
+    border-color: #facc15;
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.20);
+}
+
+
+/* ==========================================
+   IMAGE ZOOM TRANSITION
+========================================== */
+
+.travel-card img,
+.local-adventure-image img {
+    transition: transform 0.7s ease;
+}
+
+.travel-card:hover img,
+.local-adventure-image:hover img {
+    transform: scale(1.08);
+}
+
+
+/* ==========================================
+   DESTINATION TEXT TRANSITION
+========================================== */
+
+.travel-card-info h3 {
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.travel-card:hover .travel-card-info h3 {
+    color: #facc15;
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   SLIDER ENTRANCE ANIMATION
+========================================== */
+
+.travel-card.slide-enter {
+    animation: cardEntrance 0.5s ease both;
+}
+
+.travel-card.slide-enter:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.travel-card.slide-enter:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+@keyframes cardEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* ==========================================
+   BUTTON TRANSITIONS
+========================================== */
+
+.hero-explore-btn,
+.travel-explore,
+.local-adventure-btn,
+.travel-controls button {
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.hero-explore-btn:hover,
+.travel-explore:hover,
+.local-adventure-btn:hover,
+.travel-controls button:hover {
+
+    background-color: #facc15;
+    color: #16365c;
+    border-color: #facc15;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.25);
+}
+
+
+/* ==========================================
+   BUTTON ICON TRANSITION
+========================================== */
+
+.travel-explore i,
+.local-adventure-btn i {
+    transition: transform 0.3s ease;
+}
+
+.travel-explore:hover i,
+.local-adventure-btn:hover i {
+    transform: translateX(5px);
+}
+
+
+/* ==========================================
+   HEADER YELLOW HOVER TRANSITION
+========================================== */
+
+.ppow-header .nav-links a,
+.ppow-header .header-icon,
+.ppow-header .customer-avatar-btn {
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.ppow-header .nav-links a:hover,
+.ppow-header .header-icon:hover,
+.ppow-header .customer-avatar-btn:hover {
+
+    background-color: #facc15;
+    color: #16365c;
+    border-color: #facc15;
+}
+
+
+/* ==========================================
+   SMOOTH SCROLLING
+========================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal.reveal-ready {
+        opacity: 1;
+        transform: none !important;
+    }
+
+}

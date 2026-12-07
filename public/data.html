@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stored Data</title>
+  <link rel="stylesheet" href="data.css">
+</head>
+<body>
+  <header class="data-header">
+    <h1>Stored Data</h1>
+    <a href="admin.html" class="data-back">Back to Admin</a>
+  </header>
+
+  <div class="data-layout">
+    <aside class="data-tables" id="tableList">
+      <p class="data-muted">Loading tables...</p>
+    </aside>
+
+    <main class="data-main">
+      <p id="dataStatus" class="data-muted">Choose a table on the left.</p>
+      <div id="dataWrap" class="data-table-wrap" hidden>
+        <h2 id="dataTitle"></h2>
+        <div class="data-scroll">
+          <table class="data-table">
+            <thead id="dataHead"></thead>
+            <tbody id="dataBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+</body>
+</html>
