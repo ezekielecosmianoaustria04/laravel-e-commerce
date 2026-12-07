@@ -4,86 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ROOM DATA
     ========================================== */
 
-    const rooms = [
-
-        {
-            name: "Standard Room",
-            desc: "Quiet room with garden view.",
-            price: 1800,
-            image: "standard-room.jpg"
-        },
-
-        {
-            name: "Deluxe Room",
-            desc: "Bigger space with a work desk.",
-            price: 2400,
-            image: "deluxe-room.jpg"
-        },
-
-        {
-            name: "Superior Room",
-            desc: "High floor with city view.",
-            price: 2700,
-            image: "superior-room.jpg"
-        },
-
-        {
-            name: "Family Room",
-            desc: "Fits the whole family comfortably.",
-            price: 3600,
-            image: "family-room.jpg"
-        },
-
-        {
-            name: "Junior Suite",
-            desc: "Separate sitting area.",
-            price: 4200,
-            image: "junior-suite.jpg"
-        },
-
-        {
-            name: "Executive Suite",
-            desc: "Lounge access and breakfast.",
-            price: 5200,
-            image: "executive-suite.jpg"
-        },
-
-        {
-            name: "Ocean View Room",
-            desc: "Balcony facing the sea.",
-            price: 4800,
-            image: "ocean-view-room.jpg"
-        },
-
-        {
-            name: "Garden Villa",
-            desc: "Private garden and plunge pool.",
-            price: 6500,
-            image: "garden-villa.jpg"
-        },
-
-        {
-            name: "Honeymoon Suite",
-            desc: "Bathtub, candles, and late checkout.",
-            price: 7200,
-            image: "honeymoon-suite.jpg"
-        },
-
-        {
-            name: "Presidential Suite",
-            desc: "Two bedrooms, dining area, and butler.",
-            price: 9800,
-            image: "presidential-suite.jpg"
-        },
-
-        {
-            name: "Penthouse",
-            desc: "Top floor with a rooftop terrace.",
-            price: 12000,
-            image: "penthouse.jpg"
-        }
-
-    ];
+    const rooms = [...document.querySelectorAll("#slideArt img")];
 
 
     /* ==========================================
@@ -230,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
 
-            headerSearchResults.style.display = "none";
+            headerSearchResults.hidden = true;
 
         }
 
@@ -295,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!query) {
 
-            headerSearchResults.style.display = "none";
+            headerSearchResults.hidden = true;
 
             return;
 
@@ -307,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         );
 
-        headerSearchResults.style.display = "block";
+        headerSearchResults.hidden = false;
 
         if (!matches.length) {
 
@@ -315,7 +236,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             message.textContent = "No matching destinations.";
 
-            message.style.padding = "12px";
 
             headerSearchResults.appendChild(message);
 
@@ -331,9 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             link.textContent = destination.name;
 
-            link.style.display = "block";
 
-            link.style.padding = "12px";
 
             headerSearchResults.appendChild(link);
 
@@ -498,39 +416,23 @@ document.addEventListener("DOMContentLoaded", () => {
        ROOM SLIDER
     ========================================== */
 
+    rooms.forEach((image, index) => {
+        const refresh = () => {
+            if (state.slide === index) renderSlide();
+        };
+        image.addEventListener("error", refresh);
+        image.addEventListener("load", refresh);
+    });
+
     function renderSlide() {
 
         const room = rooms[state.slide];
 
-        const art = $("slideArt");
-
-        art.replaceChildren();
-
-        const image = document.createElement("img");
-
-        image.alt = room.name;
-
-        image.addEventListener("error", () => {
-
-            if (image.parentNode !== art) return;
-
-            art.innerHTML = `
-
-                <i class="bi bi-image"
-                    aria-label="Room image unavailable">
-                </i>
-
-            `;
-
+        rooms.forEach((image, index) => {
+            image.hidden = index !== state.slide;
         });
-
-        art.appendChild(image);
-
-        image.src = room.image;
-
-        $("roomName").textContent = room.name;
-
-        $("roomDescription").textContent = room.desc;
+        $("roomImageFallback").hidden = !(room.complete && !room.naturalWidth);
+        room.hidden = !$("roomImageFallback").hidden;
 
         [...$("pagination").children].forEach((button, index) => {
 
@@ -598,7 +500,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 "aria-label",
 
-                `Room ${index + 1}: ${room.name}`
+                `Room ${index + 1}: ${room.alt}`
 
             );
 
@@ -668,7 +570,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const index = rooms.findIndex(room =>
 
-            room.name.toLowerCase().includes(query)
+            room.alt.toLowerCase().includes(query)
 
         );
 
@@ -678,15 +580,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             status.textContent =
 
-                `${rooms[index].name} found.`;
+                `${rooms[index].alt} found.`;
 
-            status.style.color = "#15803d";
+            status.classList.remove("is-success", "is-error");
+            status.classList.add("is-success");
 
         } else {
 
             status.textContent = "No matching room found.";
 
-            status.style.color = "#dc2626";
+            status.classList.remove("is-success", "is-error");
+            status.classList.add("is-error");
 
         }
 
@@ -729,8 +633,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             state.bed = select.value;
 
-            renderBed();
-
             renderPrice();
 
         });
@@ -765,8 +667,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? `Maximum of ${MAX_BEDS} main beds.`
 
                 : "";
-
-        renderBed();
 
         renderPrice();
 
@@ -822,73 +722,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             row.className = "addon-item";
 
-            row.innerHTML = `
-
-                <div class="addon-item-head">
-
-                    <strong>Additional Bed ${index + 1}</strong>
-
-                    <button type="button"
-                        class="remove-btn"
-                        aria-label="Remove additional bed">
-
-                        <i class="bi bi-trash"></i>
-
-                    </button>
-
-                </div>
-
-                <div class="bed-row">
-
-                    <label class="field">
-
-                        <span>Bed Size</span>
-
-                        <select class="addon-select">
-
-                            ${beds.map(bed => `
-
-                                <option value="${bed.id}"
-
-                                    ${bed.id === addon.bed
-                                        ? "selected"
-                                        : ""}>
-
-                                    ${bed.label} (+${peso(bed.add)})
-
-                                </option>
-
-                            `).join("")}
-
-                        </select>
-
-                    </label>
-
-                    <div class="field">
-
-                        <span>No. of Beds</span>
-
-                        <div class="stepper">
-
-                            <button type="button"
-                                class="a-minus"
-                                aria-label="Fewer extra beds">−</button>
-
-                            <output>${addon.qty}</output>
-
-                            <button type="button"
-                                class="a-plus"
-                                aria-label="More extra beds">+</button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <p class="addon-cost"></p>
-
-            `;
+            row.append($("addonTemplate").content.firstElementChild.cloneNode(true));
+            const item = row.firstElementChild;
+            row.className = item.className;
+            row.replaceChildren(...item.childNodes);
+            row.querySelector(".addon-item-head strong").textContent = `Additional Bed ${index + 1}`;
+            const options = row.querySelector(".addon-select");
+            beds.forEach(bed => options.add(new Option(`${bed.label} (+${peso(bed.add)})`, bed.id)));
+            options.value = addon.bed;
 
             const select = row.querySelector(".addon-select");
 
@@ -916,8 +757,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     `Additional cost: ${peso(
                         getBed(addon.bed).add * addon.qty
                     )}`;
-
-                renderBed();
 
                 renderPrice();
 
@@ -996,106 +835,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : `<i class="bi bi-plus-circle"></i>
                Add Another Bed`;
 
-        renderBed();
-
         renderPrice();
-
-    }
-
-
-    /* ==========================================
-       BED PREVIEW
-    ========================================== */
-
-    function renderBed() {
-
-        const bed = getBed(state.bed);
-
-        const width = bed.width;
-
-        const x = (200 - width) / 2;
-
-        const extraCount = state.addons.reduce(
-
-            (sum, addon) => sum + addon.qty,
-
-            0
-
-        );
-
-        $("bedPicture").innerHTML = `
-
-            <svg viewBox="0 0 200 115"
-                role="img"
-                aria-label="${bed.label}">
-
-                <rect x="${x}"
-                    y="20"
-                    width="${width}"
-                    height="18"
-                    rx="5"
-                    fill="#2563eb"/>
-
-                <rect x="${x + 4}"
-                    y="38"
-                    width="${width - 8}"
-                    height="38"
-                    rx="5"
-                    fill="#ffffff"
-                    stroke="#2563eb"
-                    stroke-width="2"/>
-
-                <rect x="${x + 10}"
-                    y="42"
-                    width="${Math.min(30, width / 3)}"
-                    height="15"
-                    rx="4"
-                    fill="#facc15"/>
-
-                <rect x="${x}"
-                    y="76"
-                    width="6"
-                    height="16"
-                    fill="#16365c"/>
-
-                <rect x="${x + width - 6}"
-                    y="76"
-                    width="6"
-                    height="16"
-                    fill="#16365c"/>
-
-                <text x="190"
-                    y="15"
-                    text-anchor="end"
-                    font-size="15"
-                    font-weight="bold"
-                    fill="#2563eb">
-
-                    × ${state.qty}
-
-                </text>
-
-            </svg>
-
-            <div class="bed-preview-label">
-
-                ${bed.label} × ${state.qty}
-
-            </div>
-
-            <div class="bed-preview-extra">
-
-                ${extraCount > 0
-
-                    ? `${extraCount} additional bed(s) selected`
-
-                    : "No additional beds selected"
-
-                }
-
-            </div>
-
-        `;
 
     }
 
@@ -1118,7 +858,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function calculatePrice() {
 
-        const base = rooms[state.slide].price;
+        const base = Number(rooms[state.slide].dataset.price);
 
         const mainExtra =
 
@@ -1206,11 +946,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const bookingData = {
 
-            roomName: room.name,
+            roomName: room.alt,
 
-            roomImage: room.image,
+            roomImage: room.getAttribute("src"),
 
-            roomPrice: room.price,
+            roomPrice: Number(room.dataset.price),
 
             bedSize: getBed(state.bed).label,
 
@@ -1248,21 +988,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
             );
 
-            $("roomsMsg").style.color = "#15803d";
+            $("roomsMsg").classList.remove("is-success", "is-error");
+            $("roomsMsg").classList.add("is-success");
 
             $("roomsMsg").textContent =
 
                 "Room selection saved successfully.";
 
-            /*
-            Uncomment when your booking page is ready:
-
-            window.location.href = "booking-information.html";
-            */
+            window.location.href = "bookinginformation.html";
 
         } catch (error) {
 
-            $("roomsMsg").style.color = "#dc2626";
+            $("roomsMsg").classList.remove("is-success", "is-error");
+            $("roomsMsg").classList.add("is-error");
 
             $("roomsMsg").textContent =
 
@@ -1277,7 +1015,7 @@ document.addEventListener("DOMContentLoaded", () => {
        INITIALIZE
     ========================================== */
 
-    $("roomTotal").textContent = rooms.length;
+    if ($("roomTotal")) $("roomTotal").textContent = rooms.length;
 
     buildPagination();
 
@@ -1290,5 +1028,14 @@ document.addEventListener("DOMContentLoaded", () => {
     renderAddons();
 
     updateCustomerAccount();
+    headerSearchResults.hidden = true;
 
+    document.querySelectorAll(".company-logo img, .customer-avatar-btn img").forEach(image => {
+        const fallback = () => {
+            image.hidden = true;
+            if (image.nextElementSibling) image.nextElementSibling.hidden = false;
+        };
+        image.addEventListener("error", fallback);
+        if (image.complete && !image.naturalWidth) fallback();
+    });
 });

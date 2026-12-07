@@ -57,7 +57,7 @@
     </section>
 
     <!-- MAIN SHELL -->
-    <div id="adminShell" class="admin-shell" hidden>
+    <div id="adminShell" class="admin-shell">
       <!-- SIDEBAR -->
       <aside
         class="admin-sidebar"
@@ -65,14 +65,17 @@
         aria-label="Admin navigation"
       >
         <div class="sidebar-top-brand">
-          <img
-            class="sidebar-seal"
-            src="logo_seal.png"
-            alt="Puerto Princesa Islands of Wonder Services Coop Travel and Tours"
-          />
+          <div class="sidebar-logo-mark">
+            <img
+              src="logo_travel_and_tour.jpg"
+              alt="Puerto Princesa of Wonder"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="sidebar-logo-fallback">PPW</span>
+          </div>
           <div class="sidebar-brand-text">
-            <strong>Puerto Princesa of Wonder</strong>
-            <span>Services Cooperative Travel and Tours</span>
+            <strong>PPW Tours</strong>
+            <span>Cooperative Operations</span>
           </div>
           <button
             type="button"
@@ -632,71 +635,68 @@
               </div>
               <input type="hidden" id="editingTourId" />
 
-              <div class="field-group" id="countryField" hidden>
-                <span>Country</span>
-                <select id="tourCountrySelect">
-                  <option value="">-- Choose country --</option>
-                </select>
-              </div>
-
-              <label class="field-group" id="destField">
+              <label class="field-group">
                 <span>Destination</span>
-                <input id="tourDestInput" type="text" placeholder="e.g. Puerto Princesa" />
+                <input
+                  id="tourDestInput"
+                  type="text"
+                  placeholder="e.g. Puerto Princesa"
+                  required
+                />
               </label>
 
               <label class="field-group">
                 <span>Package Name</span>
-                <input id="tourNameInput" type="text" placeholder="e.g. Underground River Tour" />
+                <input
+                  id="tourNameInput"
+                  type="text"
+                  placeholder="e.g. Underground River Tour"
+                  required
+                />
               </label>
-
-              <!-- ITINERARY: number of days, then one accordion per day -->
-              <div class="field-group">
-                <div class="attach-row-header">
-                  <span>Number of Days</span>
-                  <span class="attach-badge-pill" id="itineraryNightsLabel">0 Days / 0 Nights</span>
-                </div>
-                <select id="itineraryDaysSelect"></select>
-                <div id="itineraryList" class="draft-list"></div>
-              </div>
 
               <label class="field-group">
                 <span>Price (&#8369;)</span>
-                <input id="tourPriceInput" type="number" min="0" step="50" placeholder="e.g. 2800" />
+                <input
+                  id="tourPriceInput"
+                  type="number"
+                  min="0"
+                  step="50"
+                  placeholder="e.g. 2800"
+                  required
+                />
               </label>
 
               <label class="field-group">
                 <span>Description</span>
-                <textarea id="tourDescInput" rows="3" placeholder="Short summary of the package..."></textarea>
+                <textarea
+                  id="tourDescInput"
+                  rows="3"
+                  placeholder="Key highlights and package inclusions..."
+                  required
+                ></textarea>
               </label>
 
-              <label class="field-group">
-                <span>Package Inclusions</span>
-                <textarea id="tourInclusionsInput" rows="3" placeholder="One item per line, e.g. Entrance fees"></textarea>
-              </label>
-
-              <label class="field-group">
-                <span>Package Exclusions</span>
-                <textarea id="tourExclusionsInput" rows="3" placeholder="One item per line, e.g. Personal expenses"></textarea>
-              </label>
-
-              <!-- PICTURES (UP TO 10) -->
+              <!-- ATTACH 5PICS -->
               <div class="field-group">
                 <div class="attach-row-header">
-                  <span>Attach Pictures</span>
-                  <span class="attach-badge-pill" id="tourFivePicsCount">0 / 10 pics</span>
+                  <span>Attach 5pics</span>
+                  <span class="attach-badge-pill" id="tourFivePicsCount"
+                    >0 / 5 pics</span
+                  >
                 </div>
                 <label
                   class="attach-circle-trigger"
                   for="tourFivePicsInput"
-                  title="Attach up to 10 pictures"
+                  title="Attach up to 5 pictures"
                 >
                   <span class="attach-circle-icon">&#128247;</span>
-                  <span>Attach Picture (Up to 10 pics)</span>
+                  <span>Attach Picture (Up to 5 pics)</span>
                 </label>
                 <input
                   id="tourFivePicsInput"
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/*"
                   multiple
                   hidden
                 />
@@ -727,7 +727,7 @@
                   <thead>
                     <tr>
                       <th>Package</th>
-                      <th>Photos (up to 10)</th>
+                      <th>Photos (5pics)</th>
                       <th>Destination</th>
                       <th>Price</th>
                       <th>Status</th>

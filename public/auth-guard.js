@@ -15,9 +15,7 @@
     var target = "login.html?reason=booking&next=" + encodeURIComponent(page);
 
     fetch("/laravel-e-commerce/public/api/session", { cache: "no-store" })
-        .then(function (response) {
-            return response.json();
-        })
+        .then(function (response) { return response.json(); })
         .then(function (data) {
             if (data.logged_in && data.role === "customer") {
                 html.style.visibility = "";

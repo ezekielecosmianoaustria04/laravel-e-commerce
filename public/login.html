@@ -6,7 +6,7 @@
     <title>Login & Sign Up | Puerto Princesa of Wonder</title>
 
     <link rel="stylesheet" href="login.css">
-    <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit" async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="login.js" defer></script>
     <style>
         .otp-boxes { display: flex; gap: 10px; justify-content: center; margin: 8px 0 14px; }
@@ -153,8 +153,11 @@
 
                     </div>
 
-                    <!-- RECAPTCHA (login.js draws it; site key is set in login.js) -->
-                    <div id="loginRecaptcha" style="margin:0 0 16px;"></div>
+                    <!-- RECAPTCHA -->
+                    <!-- Google official test key (always passes). Replace with your real site key before going live. -->
+                    <div class="g-recaptcha"
+                         data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+                         style="margin:0 0 16px;"></div>
 
                     <button type="submit" class="submit-btn">
                         Login
@@ -186,9 +189,6 @@
                         It expires in 5 minutes.
                     </p>
 
-                    <p id="otpDevHint" hidden
-                       style="font-size:14px;font-weight:700;color:#b45309;margin:0 0 12px;"></p>
-
                     <button type="submit" class="submit-btn">
                         Verify and Login
                     </button>
@@ -200,7 +200,7 @@
                         </button>
 
                         <button type="button" id="otpCancel">
-                            Back to login
+                           
                         </button>
 
                     </div>
@@ -388,10 +388,8 @@
                         authorized administrator.
                     </p>
 
-                    <div id="signupRecaptcha" style="margin:0 0 16px;"></div>
-
                     <button type="submit" class="submit-btn">
-                        Create Customer Account
+                        Create Account
                     </button>
 
                 </form>
@@ -461,10 +459,9 @@
                 Cooperative Travel and Tours
             </p>
 
-            <button type="button" id="guestBtn" class="back-home"
-                    style="background:none;border:none;cursor:pointer;font:inherit;">
+            <a href="index.html" class="back-home">
                 Continue as Guest
-            </button>
+            </a>
 
         </div>
 

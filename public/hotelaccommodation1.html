@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Hotel Accommodation | Puerto Princesa of Wonder
+    </title>
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS FILES -->
+
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="stylesheet" href="hotelaccommodation1.css">
+
+</head>
+
+<body class="hotel-page">
+
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header class="navbar ppow-header"
+            aria-label="Website header">
+
+        <div class="brand-container">
+
+            <div class="company-logo">
+
+                <img src="logo_travel_and_tour.jpg"
+                     alt="Company logo">
+
+                <span class="logo-fallback" hidden>
+                    PW
+                </span>
+
+            </div>
+
+            <div class="brand">
+
+                Puerto Princesa of Wonder
+
+                <span>
+                    Services Cooperative Travel and Tours
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links"
+             id="mainNavigation"
+             aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="tripplanner.html">Trip Planner</a>
+
+            <a href="local-destinations.html">
+                Local Destinations
+            </a>
+
+            <a href="beyond-philippines.html">
+                Beyond the Philippines
+            </a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="contact.html">Contact Us</a>
+
+        </nav>
+
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <div class="header-search-wrapper">
+
+                <button class="header-icon"
+                        id="headerSearchToggle"
+                        type="button"
+                        aria-label="Search destinations"
+                        aria-expanded="false"
+                        aria-controls="headerSearchForm">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+
+                <form class="home-search"
+                      id="headerSearchForm"
+                      role="search"
+                      hidden>
+
+                    <input id="home-location-search"
+                           type="search"
+                           placeholder="Search destinations..."
+                           aria-label="Search destinations"
+                           autocomplete="off">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                    <div class="search-results"
+                         id="home-search-results"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CUSTOMER ACCOUNT -->
+
+            <a href="customer-account.html"
+               class="customer-avatar-btn"
+               id="customerAccountButton"
+               aria-label="Customer account">
+
+                <img src="customer-user.jpg"
+                     alt="Customer account">
+
+                <span class="customer-avatar-fallback" hidden>
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+            </a>
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="header-icon mobile-menu"
+                    id="mobileMenuToggle"
+                    type="button"
+                    aria-label="Navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNavigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         SUB HERO
+    ========================================== -->
+
+    <section class="hotel-hero">
+
+        <div class="hotel-hero-content">
+
+            <span class="hotel-eyebrow">
+
+                REST, RELAX AND EXPLORE
+
+            </span>
+
+            <h1>Hotel Accommodation</h1>
+
+            <p>
+
+                Discover comfortable stays and exceptional
+                accommodations for your next adventure.
+
+            </p>
+
+            <a href="#hotel-selection"
+               class="hotel-hero-btn">
+
+                Explore Rooms
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         HOTEL SELECTION
+    ========================================== -->
+
+    <main id="hotel-selection"
+          class="hotel-content">
+
+
+        <!-- ==========================================
+             CHOOSE YOUR ROOM
+        ========================================== -->
+
+        <section id="roomPage">
+
+            <div class="top">
+
+                <div>
+
+                    <h2>Choose your room</h2>
+
+                    <p id="roomCount" class="sub"></p>
+
+                </div>
+
+
+                <!-- HOTEL COMPANY FILTER -->
+
+                <div>
+
+                    <select id="companyFilter"
+                            aria-label="Filter by hotel company">
+
+                        <option value="all">
+
+                            All hotel companies
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROOM CARDS DISPLAY -->
+
+            <div id="roomGrid"
+                 class="grid">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             HOTEL COMPANY SELECTION
+        ========================================== -->
+
+        <section id="companyPage" hidden>
+
+
+            <!-- BACK BUTTON -->
+
+            <button type="button"
+                    id="backRooms"
+                    class="back">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to Rooms
+
+            </button>
+
+
+            <!-- SELECTED ROOM -->
+
+            <h2 id="selectedRoom"></h2>
+
+            
+
+
+            <!-- HOTEL COMPANY CARDS DISPLAY -->
+
+            <div id="companyGrid"
+                 class="grid">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             ROOM AND COMPANY CARD TEMPLATE
+
+             DO NOT REMOVE THIS SECTION
+        ========================================== -->
+
+        <template id="cardTemplate">
+
+            <button type="button"
+                    class="room-card">
+
+                <div class="pic">
+
+                    <img alt="">
+
+                    <span class="tag"></span>
+
+                </div>
+
+            </button>
+
+        </template>
+
+
+
+        <!-- ==========================================
+             EDIT ROOM PICTURES HERE
+
+             DITO KA MAGPAPALIT NG ROOM PICTURES
+        ========================================== -->
+
+        <template id="roomCatalog">
+
+
+            <!-- ======================================
+                 STANDARD ROOM
+            ====================================== -->
+
+            <div data-room="standard"
+                 data-companies="0,1,2">
+
+                <img src="standard-room.jpg"
+                     alt="Standard Room">
+
+                <span>Standard Room</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 VALUED ROOM
+            ====================================== -->
+
+            <div data-room="valued"
+                 data-companies="0,1">
+
+                <img src="valued-room.jpg"
+                     alt="Valued Room">
+
+                <span>Valued Room</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 DELUXE ROOM
+            ====================================== -->
+
+            <div data-room="deluxe"
+                 data-companies="1,2">
+
+                <img src="deluxe-room.jpg"
+                     alt="Deluxe Room">
+
+                <span>Deluxe Room</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 FAMILY ROOM
+            ====================================== -->
+
+            <div data-room="family"
+                 data-companies="0,2">
+
+                <img src="family-room.jpg"
+                     alt="Family Room">
+
+                <span>Family Room</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 TWIN ROOM
+            ====================================== -->
+
+            <div data-room="twin"
+                 data-companies="1">
+
+                <img src="twin-room.jpg"
+                     alt="Twin Room">
+
+                <span>Twin Room</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 SUITE ROOM
+            ====================================== -->
+
+            <div data-room="suite"
+                 data-companies="0">
+
+                <img src="suite.jpg"
+                     alt="Suite">
+
+                <span>Suite</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 GARDEN ROOM
+            ====================================== -->
+
+            <div data-room="garden"
+                 data-companies="2">
+
+                <img src="garden-room.jpg"
+                     alt="Garden Room">
+
+                <span>Garden Room</span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 PREMIER ROOM
+            ====================================== -->
+
+            <div data-room="premier"
+                 data-companies="0,1">
+
+                <img src="premier-room.jpg"
+                     alt="Premier Room">
+
+                <span>Premier Room</span>
+
+            </div>
+
+
+        </template>
+
+
+
+        <!-- ==========================================
+             EDIT HOTEL COMPANY PICTURES HERE
+
+             DITO KA MAGPAPALIT NG HOTEL PICTURES
+             AT HOTEL COMPANY NAMES
+        ========================================== -->
+
+        <template id="companyCatalog">
+
+
+            <!-- ======================================
+                 HOTEL COMPANY 1
+            ====================================== -->
+
+            <div data-company="0">
+
+                <img src="palawan-seaside-hotel.jpg"
+                     alt="Palawan Seaside Hotel">
+
+                <span>
+
+                    Palawan Seaside Hotel
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 HOTEL COMPANY 2
+            ====================================== -->
+
+            <div data-company="1">
+
+                <img src="puerto-bay-resort.png"
+                     alt="Puerto Bay Resort">
+
+                <span>
+
+                    Puerto Bay Resort
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 HOTEL COMPANY 3
+            ====================================== -->
+
+            <div data-company="2">
+
+                <img src="wonder-garden-inn.jpg"
+                     alt="Wonder Garden Inn">
+
+                <span>
+
+                    Diwata Nature Resort
+
+                </span>
+
+            </div>
+
+
+        </template>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         WEBSITE FOOTER
+    ========================================== -->
+
+    <footer class="ppow-footer">
+
+        <div class="footer-container">
+
+
+            <!-- ======================================
+                 COMPANY INFORMATION
+            ====================================== -->
+
+            <div class="footer-column footer-company">
+
+                <div class="footer-brand-info">
+
+                    <img src="logo_travel_and_tour.jpg"
+                         alt="Company Logo"
+                         class="footer-logo">
+
+                    <div>
+
+                        <h3>Puerto Princesa of Wonder</h3>
+
+                        <span>
+
+                            Services Cooperative Travel and Tours
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <p>
+
+                    Discover beautiful destinations and
+                    unforgettable travel experiences with us.
+
+                </p>
+
+
+                <!-- SOCIAL MEDIA -->
+
+                <div class="footer-socials">
+
+                    <a href="https://www.facebook.com/puertoprincesaislandsofwonderTours"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+
+                        <i class="bi bi-facebook"></i>
+
+                    </a>
+
+                    <a href="mailto:jeannyveve.cusi@gmail.com"
+                       aria-label="Email">
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 QUICK LINKS
+            ====================================== -->
+
+            <div class="footer-column">
+
+                <h4>Quick Links</h4>
+
+                <ul class="footer-links">
+
+                    <li>
+
+                        <a href="index.html">
+                            Home
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="tripplanner.html">
+                            Trip Planner
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="local-destinations.html">
+                            Local Destinations
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="beyond-philippines.html">
+                            Beyond the Philippines
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="about.html">
+                            About Us
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 CONTACT INFORMATION
+            ====================================== -->
+
+            <div class="footer-column">
+
+                <h4>Contact Us</h4>
+
+                <ul class="footer-contact">
+
+
+                    <!-- LOCATION -->
+
+                    <li>
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        <span>
+
+                            Puerto Princesa City,
+                            Palawan, Philippines
+
+                        </span>
+
+                    </li>
+
+
+                    <!-- EMAIL -->
+
+                    <li>
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                        <a href="mailto:jeannyveve.cusi@gmail.com">
+
+                            jeannyveve.cusi@gmail.com
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- GLOBE -->
+
+                    <li>
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <a href="tel:+639064560426">
+
+                            0906-456-0426 (Globe)
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- SMART -->
+
+                    <li>
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <a href="tel:+639192726174">
+
+                            0919-272-6174 (Smart)
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- FACEBOOK -->
+
+                    <li>
+
+                        <i class="bi bi-facebook"></i>
+
+                        <a href="https://www.facebook.com/puertoprincesaislandsofwonderTours"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Puerto Princesa Islands of Wonder
+                            Travel and Tours
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 OFFICE HOURS
+            ====================================== -->
+
+            <div class="footer-column">
+
+                <h4>Office Hours</h4>
+
+                <p>
+
+                    <i class="bi bi-clock-fill"></i>
+
+                    8:00 AM – 5:00 PM
+
+                </p>
+
+                <p>
+
+                    Plan your next adventure with us.
+
+                </p>
+
+                <a href="contact.html"
+                   class="footer-inquire-btn">
+
+                    Inquire Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==========================================
+             TOURISM AND REGULATORY ORGANIZATIONS
+        ========================================== -->
+
+        <section class="footer-accreditations">
+
+            <div class="accreditation-heading">
+
+                <h3>
+
+                    Tourism and Regulatory Organizations
+
+                </h3>
+
+                <p>
+
+                    Agency and tourism references
+
+                </p>
+
+            </div>
+
+
+            <div class="accreditation-grid">
+
+
+                <!-- DOT -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="dot-logo.jpg"
+                             alt="Department of Tourism">
+
+                    </div>
+
+                    <span>
+
+                        Department of Tourism
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- CITY GOVERNMENT -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="puerto-princesa-seal.jpg"
+                             alt="City of Puerto Princesa">
+
+                    </div>
+
+                    <span>
+
+                        City of Puerto Princesa
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- CDA -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="cda-logo.jpg"
+                             alt="Cooperative Development Authority">
+
+                    </div>
+
+                    <span>
+
+                        Cooperative Development Authority
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- PHILGEPS -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="philgeps-logo.jpg"
+                             alt="PS-PhilGEPS">
+
+                    </div>
+
+                    <span>
+
+                        PS-PhilGEPS
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- TRANSPARENCY SEAL -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="transparency-seal.jpg"
+                             alt="Philippine Transparency Seal">
+
+                    </div>
+
+                    <span>
+
+                        Philippine Transparency Seal
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- PUERTO PRINCESA TOURISM -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="puerto-princesa-tourism.jpg"
+                             alt="Puerto Princesa Tourism">
+
+                    </div>
+
+                    <span>
+
+                        Puerto Princesa Tourism
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             DATA PRIVACY AND TERMS AND CONDITIONS
+        ========================================== -->
+
+        <div class="footer-policy-links">
+
+            <a href="about.html#privacy-policy">
+
+                <i class="bi bi-shield-check"></i>
+
+                Data Privacy Policy
+
+            </a>
+
+            <span aria-hidden="true">|</span>
+
+            <a href="about.html#terms-and-conditions">
+
+                <i class="bi bi-file-earmark-text"></i>
+
+                Terms and Conditions
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ==========================================
+             COPYRIGHT
+        ========================================== -->
+
+        <div class="footer-bottom">
+
+            <p>
+
+                &copy; 2026 Puerto Princesa of Wonder
+                Services Cooperative Travel and Tours.
+                All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="hotelaccommodation1.js" defer></script>
+
+</body>
+
+</html>

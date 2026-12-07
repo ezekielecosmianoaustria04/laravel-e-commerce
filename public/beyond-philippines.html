@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-    <script src="booking-gate.js"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,12 +17,10 @@
 
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="beyond-philippines.css">
-    <link rel="stylesheet" href="beyond-packages.css">
 
     <!-- JAVASCRIPT -->
 
     <script defer src="beyond-philippines.js"></script>
-    <script defer src="beyond-packages.js" data-category="Beyond the Philippines"></script>
 
 </head>
 
@@ -79,9 +76,9 @@
 
             </a>
 
-            <a href="about.html">About</a>
+            <a href="about.html">About Us</a>
 
-            <a href="contact.html">Contact</a>
+            <a href="contact.html">Contact Us</a>
 
         </nav>
 
@@ -276,8 +273,6 @@
         </section>
 
 
-        <div id="dbPackageAnchor"></div>
-
         <!-- ==================================
              VIETNAM PRE-PACKAGED TOURS
         =================================== -->
@@ -339,7 +334,7 @@
                      VIETNAM TOUR PACKAGE 1
                 =========================== -->
 
-                <article class="package-card">
+                <article class="package-card" data-itinerary="hanoi-halong">
 
                     <div class="package-image">
 
@@ -377,6 +372,7 @@
                             <li>Daily breakfast</li>
                             <li>Ha Long Bay cruise</li>
                             <li>Guided city tour</li>
+                            <li>Airfare round trip</li>
                             <li>Airport transfers</li>
 
                         </ul>
@@ -385,18 +381,13 @@
 
                             <small>Starting from</small>
 
-                            <strong>₱18,999</strong>
+                            <strong>₱52,921.80</strong>
 
                             <small>per person</small>
 
                         </div>
 
-                        <a class="package-book"
-                           href="contact.html?package=Hanoi%20and%20Ha%20Long%20Bay">
-
-                            Book Now
-
-                        </a>
+                        <button class="package-book" type="button" aria-haspopup="dialog" aria-controls="internationalBookingDrawer">Book Now</button>
 
                     </div>
 
@@ -407,7 +398,7 @@
                      VIETNAM TOUR PACKAGE 2
                 =========================== -->
 
-                <article class="package-card">
+                <article class="package-card" data-itinerary="danang-hoian">
 
                     <div class="package-image">
 
@@ -445,6 +436,7 @@
                             <li>Daily breakfast</li>
                             <li>Golden Bridge</li>
                             <li>Ba Na Hills and Hoi An tour</li>
+                            <li>Airfare round trip</li>
                             <li>Airport transfers</li>
 
                         </ul>
@@ -453,18 +445,13 @@
 
                             <small>Starting from</small>
 
-                            <strong>₱24,999</strong>
+                            <strong>₱57,531.06</strong>
 
                             <small>per person</small>
 
                         </div>
 
-                        <a class="package-book"
-                           href="contact.html?package=Da%20Nang%20and%20Hoi%20An">
-
-                            Book Now
-
-                        </a>
+                        <button class="package-book" type="button" aria-haspopup="dialog" aria-controls="internationalBookingDrawer">Book Now</button>
 
                     </div>
 
@@ -536,7 +523,7 @@
                      JAPAN TOUR PACKAGE 1
                 =========================== -->
 
-                <article class="package-card">
+                <article class="package-card" data-itinerary="japan-escapade">
 
                     <div class="package-image">
 
@@ -558,12 +545,12 @@
 
                             <i class="bi bi-calendar3"></i>
 
-                            5 Days / 4 Nights
+                            8 Days / 7 Nights
 
                         </span>
 
                         <h3>
-                            Tokyo &amp; Mount Fuji Tour
+                            Japan Escapade
                         </h3>
 
                         <h4>Package Inclusions</h4>
@@ -582,17 +569,13 @@
 
                             <small>Starting from</small>
 
-                            <strong>₱39,999</strong>
+                            <strong>₱184,801.65</strong>
 
                             <small>per person</small>
 
                         </div>
 
-                        <a class="package-book"
-                           href="contact.html?package=Tokyo%20and%20Mount%20Fuji">
-
-                            Book Now
-                        </a>
+                        <button class="package-book" type="button" aria-haspopup="dialog" aria-controls="internationalBookingDrawer">Book Now</button>
 
                     </div>
 
@@ -603,7 +586,7 @@
                      JAPAN TOUR PACKAGE 2
                 =========================== -->
 
-                <article class="package-card">
+                <article class="package-card" data-itinerary="okinawa-cruise">
 
                     <div class="package-image">
 
@@ -625,12 +608,12 @@
 
                             <i class="bi bi-calendar3"></i>
 
-                            5 Days / 4 Nights
+                            3 Days / 2 Nights
 
                         </span>
 
                         <h3>
-                            Osaka &amp; Kyoto Tour
+                            2 Nights Okinawa Japan Cruise Ex Keelung
                         </h3>
 
                         <h4>Package Inclusions</h4>
@@ -649,17 +632,13 @@
 
                             <small>Starting from</small>
 
-                            <strong>₱42,999</strong>
+                            <strong>₱12,095.06</strong>
 
                             <small>per person</small>
 
                         </div>
 
-                        <a class="package-book"
-                           href="contact.html?package=Osaka%20and%20Kyoto">
-
-                            Book Now
-                        </a>
+                        <button class="package-book" type="button" aria-haspopup="dialog" aria-controls="internationalBookingDrawer">Book Now</button>
 
                     </div>
 
@@ -706,9 +685,7 @@
             <i class="bi bi-info-circle"></i>
 
             <p>
-                Package rates and inclusions are indicative
-                and subject to availability. Please contact
-                us to confirm final pricing and travel arrangements.
+                Please contact us to confirm final pricing and travel arrangements.
             </p>
 
         </div>
@@ -720,28 +697,436 @@
          WEBSITE FOOTER
     ======================================= -->
 
-    <footer>
+    <footer class="ppow-footer">
+  <div class="footer-container">
+    <div class="footer-column footer-company">
+      <div class="footer-brand-info"><img src="logo_travel_and_tour.jpg" alt="Company logo" class="footer-logo"><div><h3>Puerto Princesa of Wonder</h3><span>Services Cooperative Travel and Tours</span></div></div>
+      <p>Discover beautiful destinations and unforgettable travel experiences with us.</p>
+      <div class="footer-socials"><a href="https://www.facebook.com/puertoprincesaislandsofwonderTours" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="mailto:jeannyveve.cusi@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a></div>
+    </div>
+    <div class="footer-column"><h4>Quick Links</h4><ul class="footer-links">
+      <li><a href="index.html">Home</a></li><li><a href="tripplanner.html">Trip Planner</a></li><li><a href="local-destinations.html">Local Destinations</a></li><li><a href="beyond-philippines.html">Beyond the Philippines</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li>
+    </ul></div>
+    <div class="footer-column"><h4>Contact Us</h4><ul class="footer-contact">
+      <li><i class="bi bi-geo-alt-fill"></i><span>Puerto Princesa City, Palawan, Philippines</span></li>
+      <li><i class="bi bi-envelope-fill"></i><a href="mailto:jeannyveve.cusi@gmail.com">jeannyveve.cusi@gmail.com</a></li>
+      <li><i class="bi bi-telephone-fill"></i><a href="tel:+639064560426">0906-456-0426 (Globe)</a></li>
+      <li><i class="bi bi-telephone-fill"></i><a href="tel:+639192726174">0919-272-6174 (Smart)</a></li>
+      <li><i class="bi bi-facebook"></i><a href="https://www.facebook.com/puertoprincesaislandsofwonderTours" target="_blank" rel="noopener noreferrer">Puerto Princesa Islands of Wonder Travel and Tours</a></li>
+    </ul></div>
+    <div class="footer-column"><h4>Office Hours</h4><p><i class="bi bi-clock-fill"></i> 8:00 AM – 5:00 PM</p><p>Plan your next adventure with us.</p><a class="footer-inquire-btn" href="contact.html">Inquire Now </a></div>
+  </div>
+  <section class="footer-accreditations">
 
-        <div class="footer-brand">
+    <div class="accreditation-heading">
 
-            Puerto Princesa of Wonder Travel and Tours
+        <h3>
+            Tourism and Regulatory Organizations
+        </h3>
+
+        <p>
+            Agency and tourism references
+        </p>
+
+    </div>
+
+    <div class="accreditation-grid">
+
+        <!-- DEPARTMENT OF TOURISM -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="dot-logo.jpg"
+                     alt="Department of Tourism">
+            </div>
+
+            <span>Department of Tourism</span>
 
         </div>
 
-        <p>
 
-            Services Cooperative Travel and Tours
+        <!-- PUERTO PRINCESA CITY -->
+        <div class="accreditation-item">
 
-        </p>
+            <div class="accreditation-logo">
+                <img src="puerto-princesa-seal.jpg"
+                     alt="City of Puerto Princesa">
+            </div>
 
-        <p class="copyright">
+            <span>City of Puerto Princesa</span>
 
-            © 2026 Puerto Princesa of Wonder.
-            All Rights Reserved.
+        </div>
 
-        </p>
 
-    </footer>
+        <!-- COOPERATIVE DEVELOPMENT AUTHORITY -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="cda-logo.jpg"
+                     alt="Cooperative Development Authority">
+            </div>
+
+            <span>Cooperative Development Authority</span>
+
+        </div>
+
+
+        <!-- PHILGEPS -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="philgeps-logo.jpg"
+                     alt="PS-PhilGEPS">
+            </div>
+
+            <span>PS-PhilGEPS</span>
+
+        </div>
+
+
+        <!-- TRANSPARENCY SEAL -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="transparency-seal.jpg"
+                     alt="Philippine Transparency Seal">
+            </div>
+
+            <span>Philippine Transparency Seal</span>
+
+        </div>
+
+
+        <!-- PUERTO PRINCESA TOURISM -->
+        <div class="accreditation-item">
+
+            <div class="accreditation-logo">
+                <img src="puerto-princesa-tourism.jpg"
+                     alt="Puerto Princesa Tourism">
+            </div>
+
+            <span>Puerto Princesa Tourism</span>
+
+        </div>
+
+    </div>
+
+</section>
+  <div class="footer-policy-links">
+
+            <a href="about.html#privacy-policy">
+                Data Privacy Policy
+            </a>
+
+            <span aria-hidden="true">|</span>
+
+            <a href="about.html#terms-and-conditions">
+                Terms and Conditions
+            </a>
+
+        </div>
+  <div class="footer-bottom"><p>&copy; 2026 Puerto Princesa of Wonder Services Cooperative Travel and Tours. All Rights Reserved.</p></div>
+</footer>
+
+
+<dialog id="internationalBookingDrawer" class="international-booking-drawer" aria-labelledby="internationalDrawerTitle">
+  <div class="ibd-header"><span>TOUR PACKAGE DETAILS</span><button type="button" id="internationalDrawerClose" aria-label="Close booking details" autofocus><i class="bi bi-x-lg"></i></button></div>
+  <div class="ibd-body">
+    <div class="ibd-gallery" id="internationalGallery" role="region" aria-label="Tour photo slideshow">
+      <img id="internationalDrawerImage" alt="">
+      <span id="ibdPhotoFallback" hidden>Destination photo unavailable</span>
+      <button type="button" class="ibd-arrow ibd-prev" id="ibdPrev" aria-label="Previous photo">&#10094;</button>
+      <button type="button" class="ibd-arrow ibd-next" id="ibdNext" aria-label="Next photo">&#10095;</button>
+      <span id="ibdCounter" class="ibd-counter">1 / 5</span>
+    </div>
+    <div class="ibd-controls"><div id="ibdDots" class="ibd-dots" aria-label="Choose photo"></div><button type="button" id="ibdPause" aria-label="Pause slideshow"><i class="bi bi-pause-fill"></i></button></div>
+    <p id="internationalDrawerCountry" class="ibd-country"></p>
+    <h2 id="internationalDrawerTitle"></h2>
+    <p id="internationalDrawerDuration"></p>
+    <div class="ibd-itinerary">
+      <ol id="internationalDrawerItinerary"></ol>
+    </div>
+    <h3>Package Inclusions</h3><ul id="internationalDrawerInclusions"></ul>
+    <p class="ibd-note">Rates and inclusions are indicative and subject to availability. Please confirm final arrangements with the travel agency.</p>
+  </div>
+  <div class="ibd-bottom"><div><small>Starting from / person</small><strong id="internationalDrawerPrice"></strong></div><button type="button" id="internationalDrawerProceed">Proceed to Booking
+    </button><p id="internationalDrawerError" role="status"></p></div>
+</dialog>
+
+
+<!-- ======================================
+     EDIT TOUR ITINERARIES HERE
+     Add paragraphs, headings or list items inside each day.
+======================================= -->
+
+<!-- Hanoi &amp; Ha Long Bay Tour -->
+<template id="itinerary-hanoi-halong">
+    <!-- DAY 1 -->
+    <div data-day="1">
+        <ul>
+            <li>Arrival at Noi Bai International Airport</li>
+            <li>Transfer to hotel by coach (Private)</li>
+            <li>Check in and rest (Standard check in time at 2:00PM)</li>
+            <li>Rest Overnight</li>
+            <li>HANOI - HANOI LAROSA HOTEL, 3 Star (1 night)</li>
+        </ul>
+    </div>
+
+    <!-- DAY 2 -->
+    <div data-day="2">
+        <ul>
+            <li>Breakfast at the hotel</li>
+            <li>Pick up at the hotel lobby and proceed to tour.</li>
+            <li>Tran Quoc Pagoda - The oldest Buddhist temple in Hanoi, is located on a small island near the southeastern shore of Hanoi's West Lake, Vietnam.</li>
+            <li>Ho Chi Minh Mausoleum (Close on Monday and Friday Morning) - The Ho Chi Minh Mausoleum in Hanoi, Vietnam is a vast granite and red marble structure which houses the tomb of Ho Chi Minh, affectionately known by some Vietnamese as Uncle Hồ.</li>
+            <li>One Pillar Pagoda - This pagoda is a historic Buddhist temple in the central Ba Đình district (near the Thăng Long Citadel), Hanoi, the capital of Vietnam. The most famous part of this architecture complex is Liên Hoa Đài (means Lotus Station) which is a temple with special structure: a building laid on one pillar.</li>
+            <li>Have lunch at local restaurant.</li>
+            <li>Temple of Literature - The Temple of Literature or Temple of Culture is a Temple of Confucious in Hanoi - hosting the Imperial Academy, Vietnam's first national university. The temple was built in 1070 at the time of Emperor. It is one of several temples in Vietnam which is dedicated to Confucious, sages and scholars.</li>
+            <li>After the tour, transfer back to hotel.</li>
+            <li>Rest overnight.</li>
+            <li>HANOI - HANOI LAROSA HOTEL, 3 Star (1 night)</li>
+            <li>1 Breakfast, 1 Lunch</li>
+        </ul>
+    </div>
+
+    <!-- DAY 3 -->
+    <div data-day="3">
+        <ul>
+            <li>HANOI, VIETNAM</li>
+            <li>Breakfast at the hotel</li>
+            <li>Have free time for the rest of the day or you may avail optional tours with us</li>
+            <li>Rest overnight</li>
+            <li>HANOI - HANOI LAROSA HOTEL, 3 Star (1 night)</li>
+            <li>1 Breakfast</li>
+        </ul>
+    </div>
+
+    <!-- DAY 4 -->
+    <div data-day="4">
+        <ul>
+            <li>HANOI, VIETNAM</li>
+            <li>Breakfast at the hotel</li>
+            <li>Check out from the hotel.</li>
+            <li>Transfer to airport.</li>
+            <li>Noi Bai International Airport</li>
+            <li>Check in individually.</li>
+            <li>1 Breakfast</li>
+        </ul>
+    </div>
+
+</template>
+
+<!-- Da Nang &amp; Hoi An Tour -->
+<template id="itinerary-danang-hoian">
+    <!-- DAY 1 -->
+    <div data-day="1">
+        <ul>
+            <li>Da Nang Vietnam Arrival at Danang International</li>
+            <li>Linh Ung Pagoda</li>
+            <li>Pink Church (Danang Cathedral)</li>
+            <li>Love Bridge and Dragon Bridge</li>
+            <li>DA NANG - ROYAL LOTUS HOTEL DANANG, 4 Star (1 night)</li>
+            <li>1 Lunch & 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 2 -->
+    <div data-day="2">
+        <ul>
+            <li>Breakfast at the hotel</li>
+            <li>Ba Na Hills</li>
+            <li>Golden Bridge</li>
+            <li>DA NANG - ROYAL LOTUS HOTEL DANANG, 4 Star (1 night)</li>
+            <li>1 Breakfast, 1 Lunch, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 3 -->
+    <div data-day="3">
+        <ul>
+            <li>Cam Thanh Coconut Village</li>
+            <li>Basket Boat</li>
+            <li>Hoi An Ancient Town</li>
+            <li>Hoi An Memories Show</li>
+            <li>HOI AN - MULBERRY COLLECTION SILK ECO, 4 Star (1 night)</li>
+            <li>1 Breakfast, 1 Lunch, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 4 -->
+    <div data-day="4">
+        <ul>
+            <li>HOI AN, VIETNAM</li>
+            <li>Breakfast at the hotel</li>
+            <li>Have free time for the rest of the day or you may avail optional tours with us</li>
+            <li>Rest overnight</li>
+            <li>HOI AN - MULBERRY COLLECTION SILK ECO, 4 Star (1 night)</li>
+            <li>1 Breakfast</li>
+        </ul>
+    </div>
+
+    <!-- DAY 5 -->
+    <div data-day="5">
+        <ul>
+            <li>Breakfat at the hotel</li>
+            <li>Have free time until check out</li>
+            <li>Meet the tour guide and transfer to the airport</li>
+            <li>Da Nang International Airport - Check in for your flight back to Manila</li>
+            <li>1 Breakfast</li>
+        </ul>
+    </div>
+
+</template>
+
+<!-- Japan Escapade -->
+<template id="itinerary-japan-escapade">
+    <!-- DAY 1 -->
+    <div data-day="1">
+        <ul>
+            <li>Manila Airport - Kansai International Airport</li>
+            <li>OSAKA, JAPAN - Check in at the hotel <br>A bento box will be given for your dinner</li>
+            <li>OSAKA - KARAKSA HOTEL GRANDE SHIN-OSAKA TOWER, 4 Star (1 night)</li>
+            <li>1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 2 -->
+    <div data-day="2">
+        <ul>
+            <li>OSAKA, JAPAN - Breakfast at the hotel</li>
+            <li>Osaka Castle Park - One of Japan's most famous landmarks and played a major role in the unification of Japan (Stay for about 1hour) <br>Transfer to Nara (About 1 hour drive by bus)</li>
+            <li>Todaiji Temple & Nara Deer Park - A World Heritage temple in Nara Park famous for its Great Buddha and home to hundreds of freely roaming deer (Stay for about 1hour)<br>Transfer to Kyoto (About 1 hour drive by bus)<br>Lunch at Sushi School</li>
+            <li>Fushimi Inari Shrine - The Fushimi Inari Taisha is a famous Shinto shrine in Kyoto, known for its thousands of bright red torii gates that form scenic pathways up a sacred mountain. Dedicated to Inari, the deity of rice and prosperity, it is one of Japan’s most iconic and visited cultural landmarks.</li>
+            <li>Arashiyama Bamboo Grove - The Arashiyama Bamboo Grove is a serene natural attraction in Kyoto, famous for its towering bamboo stalks that create a peaceful, almost otherworldly atmosphere. It’s one of Japan’s most photographed spots, offering a tranquil walking path surrounded by swaying green bamboo.<br>Transfer to Osaka (About 1 hour drive by bus)</li>
+            <li>OSAKA, JAPAN - Dinner at a local restaurant - Transfer back at the hotel</li>
+            <li>OSAKA - KARAKSA HOTEL GRANDE SHIN-OSAKA TOWER, 4 Star (1 night)</li>
+            <li>1 Breakfast, 1 Lunch, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 3 -->
+    <div data-day="3">
+        <ul>
+            <li>OSAKA, JAPAN - Breakfast at the hotel</li>
+            <li>Universal Studios Japan <br> The world's greatest theme park inspired by blockbuster Hollywood Movies (Stay for about 8 hours) <br> Lunch on your own arrangement <br> Dinner at a local restaurant <br> Transfer back to the hotel</li>
+            <li>OSAKA - KARAKSA HOTEL GRANDE SHIN - OSAKA TOWER, 4 Star (1 night)</li>
+            <li>1 Breakfast, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 4 -->
+    <div data-day="4">
+        <ul>
+            <li>OSAKA, JAPAN <br> Breakfast at the hotel <br> Check out from the hotel <br> Transfer to Shin-Osaka Train Station <br>Ride Japan's Shinkansen up to Mishima Station (About 3 hours)</li>
+            <li>SHIZUOKA, JAPAN - Gotemba Premium Outlet <br>It is an outlet mall with over 200 stores (Stay for about 2 hours)</li>
+            <li>Lunch at a local restaurant</li>
+            <li>Transfer to Kawaguchiko (About 1 hour drive by bus)</li>
+            <li>KAWAGUCHIKO, JAPAN <br> Check in at the hotel <br> Enjoy Japanese Traditional dinner at the hotel</li>
+            <li>SHIZUOKA - KAWAGUCHIKO YAMAGISHI RYOKAN HOTEL, 3 Star (1 night)</li>
+            <li>1 Breakfast, 1 Lunch, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 5 -->
+    <div data-day="5">
+        <ul>
+            <li>KAWAGUCHIKO, JAPAN</li>
+            <li>Breakfast at the hotel</li>
+            <li>Check out at the hotel</li>
+            <li>Transfer to Yamanashi</li>
+            <li>Mt. Fuji <br>This place offers a magnificent view of Japan’s famous landmark. (If weather did not permit, visit Oshino Hakkai. (Stay for about 1 hour))</li>
+            <li>Fuji-Q Highland <br> Is one of Japan's most popular amusement parks, located in the Fuji Five Lake region at the foot of Mount Fuji. It is best known for its thrilling, record-breaking roller coasters and elaborate, anime- themed rides and attractions.</li>
+            <li>Lunch at Fuji-Q Highlands</li>
+            <li>Transfer to Tokyo (About 1 hour and 30 mins drive by bus)</li>
+            <li>Asakusa Kannon Temple & Nakamise Shopping Street <br> The Asakusa Kannon Temple, also known as Senso-ji, is Tokyo’s oldest and most famous Buddhist temple, renowned for its vibrant architecture and cultural significance. Leading up to it is the Nakamise Shopping Street, a lively pathway lined with traditional stalls selling local snacks, souvenirs, and crafts, creating a festive and historic atmosphere. (Stay for about 1 hour)</li>
+            <li>Tokyo Sky Tree<br>Pass by this world’s highest stand-alone communication tower</li>
+            <li>Dinner at a local restaurant</li>
+            <li>Check in at the hotel</li>
+            <li>TOKYO - SUNSHINE CITY PRINCE HOTEL, 3 Star (1 night)</li>
+            <li>1 Breakfast, 1 Lunch, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 6 -->
+    <div data-day="6">
+        <ul>
+            <li>TOKYO, JAPAN</li>
+            <li>Breakfast at the hotel</li>
+            <li>Tokyo Disney Resort - Disney Sea or Disneyland<br>A famous theme park and vacation resort for the whole family (Stay for about 8 hours)</li>
+            <li>Lunch will be on your own arrangement</li>
+            <li>Transfer back to the hotel</li>
+            <li>Dinner at the hotel</li>
+            <li>TOKYO - SUNSHINE CITY PRINCE HOTEL, 3 Star (1 night)</li>
+            <li>1 Breakfast, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 7 -->
+    <div data-day="7">
+        <ul>
+            <li>TOKYO, JAPAN</li>
+            <li>Breakfast at the hotel</li>
+            <li>Have free time on your own leisure. No service, no guide. Or you may also avail of optional tour with us.</li>
+            <li>Have a rest at the hotel</li>
+            <li>TOKYO - SUNSHINE CITY PRINCE HOTEL, 3 Star (1 night)</li>
+            <li>1 Breakfast</li>
+
+        </ul>
+    </div>
+
+    <!-- DAY 8 -->
+    <div data-day="8">
+        <ul>
+            <li>Breakfast at the hotel</li>
+            <li>Check out from the hotel</li>
+            <li>Aqua City Shopping Center</li>
+            <li>Enjoy last minute shopping for souvenirs</li>
+            <li>Transfer to airport for your flight back to Manila</li>
+            <li>1 Breakfast</li>
+        </ul>
+    </div>
+
+</template>
+
+<!-- Okinawa Japan Cruise -->
+<template id="itinerary-okinawa-cruise">
+    <!-- DAY 1 -->
+    <div data-day="1">
+        <ul>
+            <li>Arrive at Taoyuan International Airport</li>
+            <li>Transfer to port on your own</li>
+            <li>Be at the port 3 to 4 hours before departure.</li>
+            <li>TAIPEI, TAIWAN (Keelung Cruise Terminal )</li>
+            <li>Embark in Keelung. With an endless adventures, set sail on a cruise holiday.</li>
+            <li>Dinner on board</li>
+            <li>1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 2 -->
+    <div data-day="2">
+        <ul>
+            <li>Breakfast on board</li>
+            <li>OKINAWA ISLAND, JAPAN</li>
+            <li>NAHA PORT<br>Naha Port is an important harbor surrounded by stunning natural landscapes, including scenic coastal areas and lush greenery. Located on Okinawa's main island, it serves as a gateway to beautiful beaches, cultural heritage sites, and hiking trails. The port is a vital hub for transportation and tourism.</li>
+            <li>ISHIGAKI PORT<br>Ishigaki Port is an important port surrounded by Natural Heritage Sites and a repository of subtropical nature such as the Sekiseishoko National Park. You can find a beautiful coastline with magnificent beaches and excellent hiking trails in the center of the island.</li>
+            <li>HIGH SEAS<br> High Seas - Enjoy activities and amenities on-board.<br>Lunch on board<br>Dinner on board></li>
+            <li>1 Breakfast, 1 Lunch, 1 Dinner</li>
+        </ul>
+    </div>
+
+    <!-- DAY 3 -->
+    <div data-day="3">
+        <ul>
+            <li>Breakfast on board</li>
+            <li>TAIPEI, TAIWAN (Keelung Cruise Terminal)</li>
+            <li>Disembark in Keelung. A charming port city brimming with culture, history, and natural beauty, Keelung is Taiwan's very own coastal hidden gem. Take in the panoramic views of the coastline, indulge at the night markets, and marvel at the magic of Keelung</li>
+            <li>Transfer to the airport on your own or stay more nights in Taiwan.</li>
+            <li>1 Breakfast</li>
+        </ul>
+    </div>
+
+</template>
 
 </body>
 

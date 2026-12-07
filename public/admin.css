@@ -154,20 +154,11 @@ body.ppow-admin-body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.sidebar-seal {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  display: block;
-}
-
 .sidebar-logo-mark {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: transparent;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -179,7 +170,6 @@ body.ppow-admin-body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
 }
 
 .sidebar-logo-fallback {
@@ -188,27 +178,15 @@ body.ppow-admin-body {
   color: #7dd3fc;
 }
 
-.sidebar-brand-text {
-  min-width: 0;
-}
-
 .sidebar-brand-text strong {
   display: block;
-  font-size: 14px;
-  line-height: 1.25;
+  font-size: 15px;
   color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .sidebar-brand-text span {
-  display: block;
   font-size: 11px;
   color: #9ca3af;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .mobile-close-btn,
@@ -1571,30 +1549,3 @@ body.ppow-admin-body {
   font-weight: 700;
   color: #4b5563;
 }
-
-/* ===== Tour package form: inclusions, exclusions, itinerary, pictures, countries ===== */
-[hidden] { display: none !important; }
-.country-manager { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.country-manager input { flex: 1 1 180px; }
-.draft-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-.draft-row { display: flex; gap: 6px; align-items: center; }
-.draft-row input { flex: 1; }
-.draft-day { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px dashed #d1d5db; border-radius: 8px; }
-.draft-day textarea { width: 100%; }
-.draft-empty { color: #9ca3af; font-size: 12px; margin: 0; }
-.pic-thumb-wrap { position: relative; display: inline-block; margin: 6px; }
-.pic-remove-btn { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border: none; border-radius: 50%; background: #dc2626; color: #fff; cursor: pointer; line-height: 22px; padding: 0; }
-
-/* Itinerary accordions and delete button */
-.draft-day { border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; background: #fff; }
-.draft-day summary { cursor: pointer; background: #facc15; color: #1e3a5f; font-weight: 700; padding: 8px 10px; }
-.draft-day > input, .draft-day > textarea { width: calc(100% - 20px); margin: 8px 10px; }
-.draft-day > textarea { display: block; }
-.mini-btn-delete { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
-.mini-btn-delete:hover { background: #b91c1c; }
-
-/* Itinerary: Day label beside its title and details */
-.day-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; }
-.day-label { flex: 0 0 72px; font-weight: 700; color: #1e3a5f; padding-top: 10px; }
-.day-fields { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.day-fields input, .day-fields textarea { width: 100%; }

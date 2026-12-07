@@ -1,10 +1,15 @@
+
+/* ==========================================
+   LOCAL DESTINATIONS
+   FULL REVISED JAVASCRIPT
+========================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const $ = id => document.getElementById(id);
 
-
     /* ==========================================
-       PHILIPPINES MAP - ISLAND GROUP BOUNDS
+       PHILIPPINES MAP BOUNDS
     ========================================== */
 
     const bounds = {
@@ -57,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ==========================================
-       PALAWAN PRE-PACKAGED TOURS VISIBILITY
+       PALAWAN PRE-PACKAGED TOURS
     ========================================== */
 
     function showPalawanPackages(show = false) {
@@ -70,17 +75,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
-    /* HIDE PACKAGES WHEN PAGE FIRST LOADS */
-
     showPalawanPackages(false);
 
 
     /* ==========================================
-       INITIALIZE INTERACTIVE SATELLITE MAP
+       INITIALIZE SATELLITE MAP
     ========================================== */
 
-    if (typeof L !== "undefined") {
+    if (typeof L !== "undefined" && $("philippinesMap")) {
 
         map = L.map("philippinesMap", {
 
@@ -89,29 +91,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }).setView([12.5, 122.3], 6);
 
 
-        /* ESRI WORLD IMAGERY */
-
         L.tileLayer(
 
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
 
             {
-
                 maxZoom: 18,
 
                 attribution:
                     "Imagery © Esri and its data providers"
-
             }
 
         ).addTo(map).on("tileerror", () => {
 
-            mapLabel.textContent =
-                "Map imagery could not load. Destination selection still works.";
+            if (mapLabel) {
+
+                mapLabel.textContent =
+                    "Map imagery could not load. Destination selection still works.";
+
+            }
 
         });
 
-    } else {
+    } else if ($("philippinesMap")) {
 
         $("philippinesMap").textContent =
             "Map unavailable. Check your internet connection.";
@@ -121,13 +123,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ==========================================
        SELECT ISLAND GROUP
-       LUZON / VISAYAS / MINDANAO
     ========================================== */
 
     function selectIsland(island) {
 
-
-        /* HIDE PALAWAN PACKAGES */
+        if (!bounds[island]) return;
 
         showPalawanPackages(false);
 
@@ -139,10 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const active =
                 button.dataset.island === island;
 
-            button.classList.toggle(
-                "active",
-                active
-            );
+            button.classList.toggle("active", active);
 
             button.setAttribute(
                 "aria-pressed",
@@ -165,12 +162,20 @@ document.addEventListener("DOMContentLoaded", () => {
             const toggle =
                 group.querySelector(".region-toggle");
 
-            grid.hidden = true;
+            if (grid) {
 
-            toggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
+                grid.hidden = true;
+
+            }
+
+            if (toggle) {
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
 
         });
 
@@ -186,18 +191,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
         /* UPDATE TEXT */
 
-        title.textContent =
-            island + " Regions";
+        if (title) {
 
-        hint.textContent =
-            "Choose a region below to view provinces and cities.";
+            title.textContent = island + " Regions";
 
-        mapLabel.textContent =
-            "Showing " + island +
-            ". Select a province or city to zoom in.";
+        }
+
+        if (hint) {
+
+            hint.textContent =
+                "Choose a region below to view provinces and cities.";
+
+        }
+
+        if (mapLabel) {
+
+            mapLabel.textContent =
+                "Showing " + island +
+                ". Select a province or city to zoom in.";
+
+        }
 
 
-        /* ZOOM MAP TO SELECTED ISLAND */
+        /* ZOOM MAP */
 
         if (map) {
 
@@ -242,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ==========================================
-       REGION DROPDOWN FUNCTION
+       REGION DROPDOWN
     ========================================== */
 
     groups.forEach(group => {
@@ -253,16 +269,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const grid =
             group.querySelector(".place-grid");
 
+        if (!toggle || !grid) return;
+
 
         toggle.addEventListener("click", () => {
 
-
-            /* HIDE PALAWAN PACKAGES */
-
             showPalawanPackages(false);
 
-
-            /* REMOVE ACTIVE PROVINCE */
 
             places.forEach(place => {
 
@@ -274,49 +287,62 @@ document.addEventListener("DOMContentLoaded", () => {
             const opening = grid.hidden;
 
 
-            /* CLOSE OTHER OPEN REGIONS */
+            /* CLOSE OTHER REGIONS */
 
             groups
-
                 .filter(item => !item.hidden)
-
                 .forEach(item => {
 
-                    item.querySelector(".place-grid")
-                        .hidden = true;
+                    const itemGrid =
+                        item.querySelector(".place-grid");
 
-                    item.querySelector(".region-toggle")
-                        .setAttribute(
+                    const itemToggle =
+                        item.querySelector(".region-toggle");
+
+                    if (itemGrid) {
+
+                        itemGrid.hidden = true;
+
+                    }
+
+                    if (itemToggle) {
+
+                        itemToggle.setAttribute(
                             "aria-expanded",
                             "false"
                         );
 
+                    }
+
                 });
 
 
-            /* OPEN OR CLOSE SELECTED REGION */
+            /* OPEN SELECTED REGION */
 
             grid.hidden = !opening;
 
             toggle.setAttribute(
-
                 "aria-expanded",
-
                 String(opening)
-
             );
 
 
-            /* UPDATE REGION INFORMATION */
-
             if (opening) {
 
-                hint.textContent =
-                    "Select a province or city in " +
-                    group.dataset.region + ".";
+                if (hint) {
 
-                mapLabel.textContent =
-                    group.dataset.region;
+                    hint.textContent =
+                        "Select a province or city in " +
+                        group.dataset.region + ".";
+
+                }
+
+                if (mapLabel) {
+
+                    mapLabel.textContent =
+                        group.dataset.region;
+
+                }
 
             }
 
@@ -345,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
             button.classList.add("active");
 
 
-            /* GET LOCATION DATA FROM HTML */
+            /* GET LOCATION DATA */
 
             const name = button.dataset.place;
 
@@ -354,15 +380,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const lng = Number(button.dataset.lng);
 
 
-            /* ======================================
-               SHOW PALAWAN PRE-PACKAGED TOURS
-
-               LUZON > MIMAROPA > PALAWAN
-            ====================================== */
+            /* SHOW PALAWAN PACKAGES */
 
             const selectedRegion =
                 button.closest(".region-group");
-
 
             const isPalawan =
 
@@ -370,28 +391,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 selectedRegion?.dataset.island === "Luzon" &&
 
-                selectedRegion?.dataset.region.includes("MIMAROPA") &&
+                selectedRegion?.dataset.region?.includes("MIMAROPA") &&
 
                 !selectedRegion.hidden &&
 
-                !selectedRegion.querySelector(".place-grid").hidden;
+                selectedRegion.querySelector(".place-grid")?.hidden === false;
 
 
             showPalawanPackages(isPalawan);
 
 
-            /* ======================================
-               UPDATE SELECTED LOCATION
-            ====================================== */
+            /* UPDATE SELECTED LOCATION */
 
-            mapLabel.textContent =
-                "Selected: " + name +
-                " (approximate location)";
+            if (mapLabel) {
+
+                mapLabel.textContent =
+                    "Selected: " + name +
+                    " (approximate location)";
+
+            }
 
 
-            /* ======================================
-               UPDATE MAP MARKER
-            ====================================== */
+            /* UPDATE MAP MARKER */
 
             if (
 
@@ -409,16 +430,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
-                /* CREATE MAP POPUP */
-
                 const popup =
                     document.createElement("strong");
 
                 popup.textContent = name;
 
-
-                /* ADD LOCATION MARKER */
 
                 marker = L.marker([lat, lng])
 
@@ -427,8 +443,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     .bindPopup(popup);
 
 
-                /* SMOOTH MAP ZOOM */
-
                 map.flyTo(
 
                     [lat, lng],
@@ -436,9 +450,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     9,
 
                     {
-
                         duration: 1.1
-
                     }
 
                 );
@@ -452,7 +464,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             document.querySelector(".map-panel")
 
-                .scrollIntoView({
+                ?.scrollIntoView({
 
                     behavior: "smooth",
 
@@ -484,20 +496,19 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
-        /* OPEN REGION OR PROVINCE */
-
         if (place || region) {
 
             const group =
 
                 region || place.closest(".region-group");
 
+            if (!group) return;
 
             selectIsland(group.dataset.island);
 
 
             group.querySelector(".region-toggle")
-                .click();
+                ?.click();
 
 
             if (place) {
@@ -519,44 +530,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
             /* CLOSE HEADER SEARCH */
 
-            $("headerSearchForm").hidden = true;
+            if ($("headerSearchForm")) {
 
-            $("headerSearchToggle").setAttribute(
+                $("headerSearchForm").hidden = true;
 
-                "aria-expanded",
+            }
 
-                "false"
+            if ($("headerSearchToggle")) {
 
-            );
+                $("headerSearchToggle").setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
-            $("headerSearchToggle")
+                $("headerSearchToggle").setAttribute(
+                    "aria-label",
+                    "Open search"
+                );
 
-                .querySelector("i")
+                const icon =
+                    $("headerSearchToggle").querySelector("i");
 
-                .className = "bi bi-search";
+                if (icon) {
+
+                    icon.className = "bi bi-search";
+
+                }
+
+            }
 
             return;
 
         }
 
 
-        /* ======================================
-           PALAWAN TOUR PACKAGES
-        ====================================== */
+        /* PALAWAN DESTINATIONS */
 
         if ([
 
             "Puerto Princesa",
-
             "El Nido",
-
             "Coron",
-
             "Port Barton"
 
         ].includes(name)) {
 
-            location.href =
+            window.location.href =
 
                 "tripplanner.html?view=tour-only&destination=" +
 
@@ -567,13 +586,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ======================================
-           INTERNATIONAL DESTINATIONS
-        ====================================== */
+        /* INTERNATIONAL DESTINATIONS */
 
         if (["Japan", "Vietnam"].includes(name)) {
 
-            location.href =
+            window.location.href =
                 "beyond-philippines.html";
 
             return;
@@ -581,13 +598,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* DESTINATION NOT AVAILABLE */
+        if (mapLabel) {
 
-        mapLabel.textContent =
+            mapLabel.textContent =
 
-            "No map entry for " + name +
+                "No map entry for " + name +
 
-            " in the current directory.";
+                " in the current directory.";
+
+        }
 
     }
 
@@ -691,46 +710,38 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!input || !results) return;
 
 
-        /* GET SEARCH QUERY */
-
         const query = normalizeSearch(input.value);
 
         results.replaceChildren();
 
         results.style.display =
-
             query ? "flex" : "none";
-
 
         if (!query) return;
 
 
-        /* COMBINE ALL SEARCH DESTINATIONS */
+        /* COMBINE ALL DESTINATIONS */
 
         const allDestinations = [
 
             ...new Set([
 
                 ...places.map(
-
                     place => place.dataset.place
-
                 ),
 
                 ...groups.map(
-
                     group => group.dataset.region
-
                 ),
 
                 ...destinations
 
             ])
 
-        ];
+        ].filter(Boolean);
 
 
-        /* FILTER SEARCH RESULTS */
+        /* FILTER RESULTS */
 
         const matches = allDestinations.filter(
 
@@ -753,7 +764,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* NO MATCHING DESTINATIONS */
+        /* NO MATCH */
 
         if (!matches.length) {
 
@@ -772,7 +783,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* DISPLAY SEARCH RESULTS */
+        /* DISPLAY RESULTS */
 
         matches.forEach(destination => {
 
@@ -793,7 +804,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             });
 
-
             results.append(link);
 
         });
@@ -803,7 +813,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ==========================================
        HEADER INITIALIZATION
-       SAME FUNCTIONALITY AS HOMEPAGE
     ========================================== */
 
     function initializeHeader() {
@@ -829,7 +838,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const navigation =
             $("mainNavigation");
 
-
         if (!header) return;
 
 
@@ -840,7 +848,6 @@ document.addEventListener("DOMContentLoaded", () => {
         function setSearch(open) {
 
             if (!searchForm || !searchToggle) return;
-
 
             searchForm.hidden = !open;
 
@@ -863,8 +870,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            /* CHANGE SEARCH ICON */
-
             const icon =
                 searchToggle.querySelector("i");
 
@@ -880,12 +885,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            /* OPEN SEARCH INPUT */
-
             if (open) {
 
                 setMenu(false);
-
 
                 if (searchInput) {
 
@@ -899,8 +901,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (searchResults) {
 
-                    searchResults.style.display =
-                        "none";
+                    searchResults.style.display = "none";
 
                 }
 
@@ -919,11 +920,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             navigation.classList.toggle(
-
                 "open",
-
                 open
-
             );
 
 
@@ -935,8 +933,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             );
 
-
-            /* CHANGE MOBILE MENU ICON */
 
             const icon =
                 mobileMenu.querySelector("i");
@@ -953,8 +949,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            /* CLOSE SEARCH IF MENU IS OPEN */
-
             if (open) {
 
                 setSearch(false);
@@ -964,9 +958,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ======================================
-           SEARCH BUTTON CLICK
-        ====================================== */
+        /* SEARCH BUTTON */
 
         if (searchToggle && searchForm) {
 
@@ -985,9 +977,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ======================================
-           LIVE SEARCH INPUT
-        ====================================== */
+        /* LIVE SEARCH */
 
         if (searchInput) {
 
@@ -1006,9 +996,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ======================================
-           SEARCH FORM SUBMISSION
-        ====================================== */
+        /* SEARCH FORM */
 
         if (searchForm) {
 
@@ -1029,9 +1017,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ======================================
-           MOBILE MENU BUTTON
-        ====================================== */
+        /* MOBILE MENU BUTTON */
 
         if (mobileMenu && navigation) {
 
@@ -1043,8 +1029,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     setMenu(
 
-                        !navigation.classList
-                            .contains("open")
+                        !navigation.classList.contains("open")
 
                     );
 
@@ -1053,41 +1038,29 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            /* CLOSE MENU AFTER CLICKING LINK */
-
             navigation.querySelectorAll("a")
 
                 .forEach(link => {
 
-                    link.addEventListener(
+                    link.addEventListener("click", () => {
 
-                        "click",
+                        setMenu(false);
 
-                        () => {
-
-                            setMenu(false);
-
-                        }
-
-                    );
+                    });
 
                 });
 
         }
 
 
-        /* ======================================
-           CLOSE SEARCH WHEN CLICKING OUTSIDE
-        ====================================== */
+        /* CLOSE SEARCH WHEN CLICKING OUTSIDE */
 
         document.addEventListener("click", event => {
 
             if (
 
                 !event.target.closest(
-
                     ".header-search-wrapper"
-
                 )
 
             ) {
@@ -1106,32 +1079,22 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        /* ======================================
-           ESCAPE KEY FUNCTION
-        ====================================== */
+        /* ESCAPE KEY */
 
-        document.addEventListener(
+        document.addEventListener("keydown", event => {
 
-            "keydown",
+            if (event.key === "Escape") {
 
-            event => {
+                setSearch(false);
 
-                if (event.key === "Escape") {
-
-                    setSearch(false);
-
-                    setMenu(false);
-
-                }
+                setMenu(false);
 
             }
 
-        );
+        });
 
 
-        /* ======================================
-           ACTIVE NAVIGATION LINK
-        ====================================== */
+        /* ACTIVE NAVIGATION LINK */
 
         const currentPage =
 
@@ -1160,30 +1123,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     link.classList.toggle(
-
                         "active",
-
                         active
-
                     );
 
 
                     if (active) {
 
                         link.setAttribute(
-
                             "aria-current",
-
                             "page"
-
                         );
 
                     } else {
 
                         link.removeAttribute(
-
                             "aria-current"
-
                         );
 
                     }
@@ -1204,14 +1159,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const account =
             $("customerAccountButton");
 
-
         if (!account) return;
 
 
         try {
-
-
-            /* CHECK CUSTOMER LOGIN STATUS */
 
             const loggedIn = JSON.parse(
 
@@ -1224,8 +1175,6 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            /* GET CUSTOMER PROFILE */
-
             const profile = JSON.parse(
 
                 localStorage.getItem(
@@ -1237,13 +1186,10 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            /* CUSTOMER IS LOGGED IN */
-
             if (loggedIn === true) {
 
                 account.href =
                     "customer-account.html";
-
 
                 account.title =
 
@@ -1255,9 +1201,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
-
-                /* CUSTOMER IS NOT LOGGED IN */
-
                 account.href = "login.html";
 
                 account.title = "Login or Sign Up";
@@ -1266,13 +1209,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
 
-            console.error(
-
-                "Account error:",
-
-                error
-
-            );
+            console.error("Account error:", error);
 
             account.href = "login.html";
 
@@ -1282,15 +1219,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ==========================================
-       INITIALIZE ALL FUNCTIONS
+       INITIALIZE ORIGINAL PAGE FUNCTIONS
     ========================================== */
 
     initializeHeader();
 
     updateCustomerAccount();
 
-
-    /* UPDATE ACCOUNT WHEN RETURNING TO PAGE */
 
     window.addEventListener(
 
@@ -1301,8 +1236,6 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 
-    /* UPDATE ACCOUNT WHEN STORAGE CHANGES */
-
     window.addEventListener(
 
         "storage",
@@ -1312,3 +1245,1122 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 });
+
+
+
+/* ==========================================
+   TOUR PACKAGE DETAILS DATABASE
+========================================== */
+
+const tourDrawerPackages = {
+
+
+    /* ======================================
+       PUERTO PRINCESA PACKAGE
+    ======================================= */
+
+    "puerto-princesa": {
+
+        title: "3D2N Puerto Princesa Getaway",
+
+        price: 8800,
+
+        destination: "Puerto Princesa",
+
+        location: "Puerto Princesa, Palawan",
+
+        duration: "3 Days and 2 Nights",
+
+
+        /* FIVE PACKAGE PICTURES */
+
+        images: [
+
+            "puerto-princesa-underground-river.jpg",
+
+            "puerto-princesa-city-tour.jpg",
+
+            "honda-bay.png",
+
+            "bakers-hill.jpg",
+
+            "mitra-ranch.jpg"
+
+        ],
+
+
+        /* PACKAGE DETAILS */
+
+        description:
+
+            "Enjoy a 3-day and 2-night vacation in Puerto Princesa, Palawan. Explore the famous Underground River, discover popular city attractions, and experience the natural beauty and local culture of Puerto Princesa. This package is ideal for families, couples, friends, and group travelers.",
+
+
+
+
+
+        /* PACKAGE INCLUSIONS */
+
+        inclusions: [
+
+            "3 days and 2 nights hotel accommodation",
+
+            "Puerto Princesa City Tour",
+
+            "Underground River Tour",
+
+            "Airport pick-up and drop-off",
+
+            "Tour transportation",
+
+            "Tour guide assistance",
+
+            "Lunch during Underground River Tour"
+
+        ],
+
+
+        /* PACKAGE EXCLUSIONS */
+
+        exclusions: [
+
+            "Round-trip airfare",
+
+            "Personal expenses",
+
+            "Optional activities",
+
+            "Meals not specified in the itinerary"
+
+        ]
+
+    },
+
+
+
+    /* ======================================
+       EL NIDO PACKAGE
+    ======================================= */
+
+    "el-nido": {
+
+        title: "3D2N El Nido Tour Package",
+
+        price: 9600,
+
+        destination: "El Nido",
+
+        location: "El Nido, Palawan",
+
+        duration: "3 Days and 2 Nights",
+
+
+        /* FIVE PACKAGE PICTURES */
+
+        images: [
+
+            "biglagoon.jpg",
+
+            "biglagoon1.jpg",
+
+            "secret-lagoon.png",
+
+            "shimizu-island.jpg",
+
+            "seven-comandos-beach.jpg"
+
+        ],
+
+
+        /* PACKAGE DETAILS */
+
+        description:
+
+            "Experience a 3-day and 2-night tropical getaway in El Nido, Palawan. Discover breathtaking lagoons, white sand beaches, limestone cliffs, and crystal-clear waters through an exciting island hopping adventure. Enjoy a relaxing vacation surrounded by the natural beauty of El Nido.",
+
+
+
+
+
+        /* PACKAGE INCLUSIONS */
+
+        inclusions: [
+
+            "3 days and 2 nights hotel accommodation",
+
+            "El Nido Island Hopping Tour A",
+
+            "Boat transportation",
+
+            "Tour guide assistance",
+
+            "Life vest",
+
+            "Lunch during island hopping"
+
+        ],
+
+
+        /* PACKAGE EXCLUSIONS */
+
+        exclusions: [
+
+            "Round-trip airfare",
+
+            "Personal expenses",
+
+            "Optional kayak rental",
+
+            "Meals not specified in the itinerary"
+
+        ]
+
+    },
+
+
+
+    /* ======================================
+       CORON PACKAGE
+    ======================================= */
+
+    "coron": {
+
+        title: "3D2N Coron Island Discovery",
+
+        price: 6700,
+
+        destination: "Coron",
+
+        location: "Coron, Palawan",
+
+        duration: "3 Days and 2 Nights",
+
+
+        /* FIVE PACKAGE PICTURES */
+
+        images: [
+
+            "coron1.jpg",
+
+            "coron2.jpg",
+
+            "coron3.jpg",
+
+            "coron4.jpg",
+
+            "coron5.jpg"
+
+        ],
+
+
+        /* PACKAGE DETAILS */
+
+        description:
+
+            "Discover the beauty of Coron through a 3-day and 2-night island adventure. Explore scenic lakes, beautiful lagoons, coral gardens, and popular town attractions while enjoying the tropical atmosphere of Palawan. This package is suitable for travelers seeking relaxation, adventure, and unforgettable island experiences.",
+
+
+
+
+
+        /* PACKAGE INCLUSIONS */
+
+        inclusions: [
+
+            "3 days and 2 nights hotel accommodation",
+
+            "Coron Town Tour",
+
+            "Coron Island Hopping Tour",
+
+            "Boat transportation",
+
+            "Airport transfers",
+
+            "Tour guide assistance",
+
+            "Lunch during island hopping"
+
+        ],
+
+
+        /* PACKAGE EXCLUSIONS */
+
+        exclusions: [
+
+            "Round-trip airfare",
+
+            "Personal expenses",
+
+            "Optional equipment rentals",
+
+            "Meals not specified in the itinerary"
+
+        ]
+
+    }
+
+};
+
+
+
+/* ==========================================
+   DRAWER AND SLIDER STATE
+========================================== */
+
+let selectedDrawerPackage = null;
+
+let selectedDrawerPackageId = null;
+
+let currentPackageImage = 0;
+
+let previousDrawerFocus = null;
+
+let previousBodyOverflow = "";
+
+
+
+/* ==========================================
+   HELPER FUNCTION
+========================================== */
+
+function setDrawerText(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+    if (element) {
+
+        element.textContent = value;
+
+    }
+
+}
+
+
+
+/* ==========================================
+   FORMAT PHILIPPINE PESO
+========================================== */
+
+function formatPackagePrice(amount) {
+
+    return new Intl.NumberFormat("en-PH", {
+
+        style: "currency",
+
+        currency: "PHP",
+
+        minimumFractionDigits: 0,
+
+        maximumFractionDigits: 2
+
+    }).format(amount);
+
+}
+
+
+
+/* ==========================================
+   DISPLAY CURRENT PACKAGE IMAGE
+========================================== */
+
+function renderPackageImage() {
+
+    if (!selectedDrawerPackage) return;
+
+
+    const images =
+        selectedDrawerPackage.images;
+
+    const image =
+        document.getElementById("drawerImage");
+
+    if (!image || !images.length) return;
+
+
+    /* DISPLAY SELECTED IMAGE */
+
+    image.src = images[currentPackageImage];
+
+    image.alt =
+
+        selectedDrawerPackage.title +
+
+        " - Picture " +
+
+        (currentPackageImage + 1);
+
+
+    /* IMAGE FADE ANIMATION */
+
+    image.style.animation = "none";
+
+    void image.offsetWidth;
+
+    image.style.animation =
+        "packageImageFade 0.4s ease";
+
+
+    /* UPDATE IMAGE COUNTER */
+
+    setDrawerText(
+
+        "packageImageCounter",
+
+        `${currentPackageImage + 1} / ${images.length}`
+
+    );
+
+
+    /* UPDATE ACTIVE DOT */
+
+    document.querySelectorAll(
+        "#packageDots .package-dot"
+    ).forEach((dot, index) => {
+
+        const active =
+            index === currentPackageImage;
+
+        dot.classList.toggle(
+            "active",
+            active
+        );
+
+        dot.setAttribute(
+
+            "aria-pressed",
+
+            String(active)
+
+        );
+
+    });
+
+}
+
+
+
+/* ==========================================
+   PREVIOUS AND NEXT PICTURE
+========================================== */
+
+function changePackageImage(direction) {
+
+    if (!selectedDrawerPackage) return;
+
+
+    const totalImages =
+        selectedDrawerPackage.images.length;
+
+    if (!totalImages) return;
+
+
+    currentPackageImage =
+
+        (
+
+            currentPackageImage +
+
+            direction +
+
+            totalImages
+
+        ) % totalImages;
+
+
+    renderPackageImage();
+
+}
+
+
+
+/* ==========================================
+   SLIDER PAGINATION DOTS
+========================================== */
+
+function buildPackageDots() {
+
+    const container =
+        document.getElementById("packageDots");
+
+    if (!container || !selectedDrawerPackage) return;
+
+
+    container.replaceChildren();
+
+
+    selectedDrawerPackage.images.forEach(
+        (image, index) => {
+
+            const dot =
+                document.createElement("button");
+
+            dot.type = "button";
+
+            dot.className = "package-dot";
+
+
+            dot.setAttribute(
+
+                "aria-label",
+
+                `View picture ${index + 1}`
+
+            );
+
+
+            dot.addEventListener("click", () => {
+
+                currentPackageImage = index;
+
+                renderPackageImage();
+
+            });
+
+
+            container.appendChild(dot);
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================
+   DISPLAY PACKAGE ITINERARY
+========================================== */
+
+function renderPackageItinerary(tour) {
+    const container = document.getElementById("drawerItinerary");
+    if (!container) return;
+    container.replaceChildren();
+    const template = document.getElementById("itinerary-" + selectedDrawerPackageId);
+    tour.itinerary = [];
+    if (!template) return;
+    template.content.querySelectorAll("[data-day]").forEach(source => {
+        const day = document.createElement("details");
+        day.className = "package-itinerary-day";
+        const summary = document.createElement("summary");
+        const label = document.createElement("span");
+        label.className = "itinerary-day-label";
+        label.textContent = "Day " + source.dataset.day;
+        const arrow = document.createElement("i");
+        arrow.className = "bi bi-chevron-down itinerary-chevron";
+        arrow.setAttribute("aria-hidden", "true");
+        summary.append(label, arrow);
+        const content = document.createElement("div");
+        content.className = "itinerary-day-content";
+        content.append(...Array.from(source.childNodes, node => node.cloneNode(true)));
+        day.append(summary, content);
+        day.addEventListener("toggle", () => {
+            if (day.open) container.querySelectorAll("details[open]").forEach(other => {
+                if (other !== day) other.open = false;
+            });
+        });
+        container.append(day);
+        tour.itinerary.push({day: label.textContent,
+            title: source.querySelector("h4")?.textContent.trim() || "",
+            activities: Array.from(source.querySelectorAll("li, p"), el => el.textContent.trim())});
+    });
+}
+
+
+/* ==========================================
+   DISPLAY INCLUSIONS AND EXCLUSIONS
+========================================== */
+
+function renderPackageList(
+    containerId,
+    items,
+    iconClass
+) {
+
+    const container =
+        document.getElementById(containerId);
+
+    if (!container) return;
+
+
+    container.replaceChildren();
+
+
+    items.forEach(item => {
+
+        const li =
+            document.createElement("li");
+
+
+        const icon =
+            document.createElement("i");
+
+        icon.className = iconClass;
+
+        icon.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+
+        const text =
+            document.createElement("span");
+
+        text.textContent = item;
+
+
+        li.append(icon, text);
+
+        container.appendChild(li);
+
+    });
+
+}
+
+
+
+/* ==========================================
+   OPEN TOUR PACKAGE DRAWER
+========================================== */
+
+function openTourDrawer(packageId) {
+
+    const tour =
+        tourDrawerPackages[packageId];
+
+    if (!tour) return;
+
+
+    const drawer =
+        document.getElementById("tourDrawer");
+
+    const overlay =
+        document.getElementById("tourDrawerOverlay");
+
+    if (!drawer) {
+
+        console.error(
+            "Tour drawer HTML was not found."
+        );
+
+        return;
+
+    }
+
+
+    /* SAVE SELECTED PACKAGE */
+
+    selectedDrawerPackage = tour;
+
+    selectedDrawerPackageId = packageId;
+
+    currentPackageImage = 0;
+
+
+    /* SAVE PREVIOUS PAGE STATE */
+
+    if (!drawer.classList.contains("active")) {
+
+        previousDrawerFocus =
+            document.activeElement;
+
+        previousBodyOverflow =
+            document.body.style.overflow;
+
+    }
+
+
+    /* ======================================
+       PACKAGE TITLE
+    ====================================== */
+
+    setDrawerText(
+
+        "drawerTitle",
+
+        tour.title
+
+    );
+
+
+    /* ======================================
+       PACKAGE PRICE
+    ====================================== */
+
+    setDrawerText(
+
+        "drawerPrice",
+
+        formatPackagePrice(tour.price)
+
+    );
+
+
+    /* ======================================
+       FOOTER PRICE
+    ====================================== */
+
+    setDrawerText(
+
+        "drawerFooterPrice",
+
+        formatPackagePrice(tour.price)
+
+    );
+
+
+    /* ======================================
+       PACKAGE DURATION
+    ====================================== */
+
+    setDrawerText(
+
+        "drawerDuration",
+
+        tour.duration
+
+    );
+
+
+    /* ======================================
+       PACKAGE LOCATION
+    ====================================== */
+
+    setDrawerText(
+
+        "drawerDestination",
+
+        tour.location
+
+    );
+
+
+    /* ======================================
+       PACKAGE DETAILS
+    ====================================== */
+
+    setDrawerText(
+
+        "drawerDescription",
+
+        tour.description
+
+    );
+
+
+    /* ======================================
+       FIVE PICTURE SLIDER
+    ====================================== */
+
+    buildPackageDots();
+
+    renderPackageImage();
+
+
+    /* ======================================
+       PACKAGE ITINERARY
+    ====================================== */
+
+    renderPackageItinerary(tour);
+
+
+    /* ======================================
+       PACKAGE INCLUSIONS
+    ====================================== */
+
+    renderPackageList(
+
+        "drawerInclusions",
+
+        tour.inclusions,
+
+        "bi bi-check-circle-fill"
+
+    );
+
+
+    /* ======================================
+       PACKAGE EXCLUSIONS
+    ====================================== */
+
+    renderPackageList(
+
+        "drawerExclusions",
+
+        tour.exclusions,
+
+        "bi bi-x-circle"
+
+    );
+
+
+    /* ======================================
+       PROCEED TO BOOKING LINK
+    ====================================== */
+
+    const bookingButton =
+        document.getElementById("drawerBookBtn");
+
+    if (bookingButton) {
+
+        bookingButton.href =
+
+            "bookinginformation.html";
+
+    }
+
+
+    /* ======================================
+       SHOW DRAWER
+    ====================================== */
+
+    drawer.inert = false;
+
+    drawer.classList.add("active");
+
+
+    if (overlay) {
+
+        overlay.classList.add("active");
+
+    }
+
+
+    /* DISABLE BACKGROUND SCROLL */
+
+    document.body.style.overflow = "hidden";
+
+
+    /* RESET DRAWER SCROLL */
+
+    const drawerContent =
+        drawer.querySelector(".tour-drawer-content");
+
+    if (drawerContent) {
+
+        drawerContent.scrollTop = 0;
+
+    }
+
+
+    /* FOCUS CLOSE BUTTON */
+
+    drawer.querySelector(".drawer-close-btn")
+        ?.focus();
+
+}
+
+
+
+/* ==========================================
+   CLOSE TOUR PACKAGE DRAWER
+========================================== */
+
+function closeTourDrawer() {
+
+    const drawer =
+        document.getElementById("tourDrawer");
+
+    const overlay =
+        document.getElementById("tourDrawerOverlay");
+
+
+    if (!drawer?.classList.contains("active")) {
+
+        return;
+
+    }
+
+
+    drawer.classList.remove("active");
+
+    drawer.inert = true;
+
+
+    if (overlay) {
+
+        overlay.classList.remove("active");
+
+    }
+
+
+    /* RESTORE BACKGROUND SCROLL */
+
+    document.body.style.overflow =
+        previousBodyOverflow;
+
+
+    /* RESTORE PREVIOUS FOCUS */
+
+    previousDrawerFocus?.focus();
+
+}
+
+
+
+/* ==========================================
+   SAVE SELECTED TOUR PACKAGE
+========================================== */
+
+function saveSelectedTourPackage() {
+
+    if (!selectedDrawerPackage) return false;
+
+
+    const tour =
+        selectedDrawerPackage;
+
+
+    const packageData = {
+
+        packageId: selectedDrawerPackageId,
+
+        packageName: tour.title,
+
+        destination: tour.destination,
+
+        location: tour.location,
+
+        duration: tour.duration,
+
+        pricePerPerson: tour.price,
+
+        image: tour.images[0],
+
+        images: tour.images,
+
+        description: tour.description,
+
+        itinerary: tour.itinerary,
+
+        inclusions: tour.inclusions,
+
+        exclusions: tour.exclusions
+
+    };
+
+
+    try {
+
+        sessionStorage.setItem(
+
+            "selectedTourPackage",
+
+            JSON.stringify(packageData)
+
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+
+            "Unable to save selected package:",
+
+            error
+
+        );
+
+        return false;
+
+    }
+
+}
+
+
+
+/* ==========================================
+   INITIALIZE TOUR DRAWER EVENTS
+========================================== */
+
+function initializeTourDrawer() {
+
+    const bookingButton =
+        document.getElementById("drawerBookBtn");
+
+    if (!bookingButton) return;
+
+
+    /* PREVENT DUPLICATE EVENT LISTENER */
+
+    if (bookingButton.dataset.initialized === "true") {
+
+        return;
+
+    }
+
+    bookingButton.dataset.initialized = "true";
+
+
+    /* PROCEED TO BOOKING */
+
+    bookingButton.addEventListener("click", event => {
+
+        if (!selectedDrawerPackage) {
+
+            event.preventDefault();
+
+            return;
+
+        }
+
+
+        const saved = saveSelectedTourPackage();
+
+        if (!saved) {
+
+            event.preventDefault();
+
+            alert(
+
+                "Unable to save your selected package. Please try again."
+
+            );
+
+        }
+
+    });
+
+}
+
+
+
+/* ==========================================
+   KEYBOARD CONTROLS
+========================================== */
+
+document.addEventListener("keydown", event => {
+
+    const drawer =
+        document.getElementById("tourDrawer");
+
+
+    if (!drawer?.classList.contains("active")) {
+
+        return;
+
+    }
+
+
+    /* ESCAPE TO CLOSE */
+
+    if (event.key === "Escape") {
+
+        closeTourDrawer();
+
+        return;
+
+    }
+
+
+    /* PREVIOUS PICTURE */
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        changePackageImage(-1);
+
+    }
+
+
+    /* NEXT PICTURE */
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        changePackageImage(1);
+
+    }
+
+
+    /* KEEP KEYBOARD FOCUS INSIDE DRAWER */
+
+    if (event.key === "Tab") {
+
+        const focusable = [
+
+            ...drawer.querySelectorAll(
+
+                "button:not([disabled]), a[href], summary"
+
+            )
+
+        ];
+
+
+        if (!focusable.length) return;
+
+
+        const first =
+            focusable[0];
+
+        const last =
+            focusable[focusable.length - 1];
+
+
+        if (
+
+            event.shiftKey &&
+
+            document.activeElement === first
+
+        ) {
+
+            event.preventDefault();
+
+            last.focus();
+
+        } else if (
+
+            !event.shiftKey &&
+
+            document.activeElement === last
+
+        ) {
+
+            event.preventDefault();
+
+            first.focus();
+
+        }
+
+    }
+
+});
+
+
+
+/* ==========================================
+   EXPOSE FUNCTIONS FOR HTML ONCLICK
+========================================== */
+
+window.openTourDrawer = openTourDrawer;
+
+window.closeTourDrawer = closeTourDrawer;
+
+window.changePackageImage = changePackageImage;
+
+
+
+/* ==========================================
+   INITIALIZE PACKAGE DRAWER
+========================================== */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+
+        "DOMContentLoaded",
+
+        initializeTourDrawer
+
+    );
+
+} else {
+
+    initializeTourDrawer();
+
+}

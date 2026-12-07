@@ -1110,3 +1110,128 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 });
+// International package booking drawer (keeps existing page functions intact).
+document.addEventListener("DOMContentLoaded", () => {
+    const $ = id => document.getElementById(id);
+    const drawer = $("internationalBookingDrawer");
+    if (!drawer) return;
+    let selected = null;
+    let opener = null;
+    // Edit these filenames to match the photos in your project folder.
+    const galleryPhotos = {
+        "halongbay.png": ["VietNam1.jpg", "hanoi.jpg", "halong-cruise.jpg", "hanoi-old-quarter.jpg", "hoan-kiem-lake.jpg"],
+        "danang1.jpg": ["danang12.jpg", "golden-bridge.jpg", "ba-na-hills.jpg", "hoi-an.jpg", "my-khe-beach.jpg"],
+        "mountfuji.jpg": ["mountfuji12.jpg", "tokyo.png", "sensoji-temple.jpg", "shibuya.jpg", "lake-kawaguchi.jpg"],
+        "kyoto.png": ["kyoto12.jpg", "osaka-castle.jpg", "dotonbori.jpg", "fushimi-inari.jpg", "arashiyama.jpg"]
+    };
+   
+    function renderItinerary(card) {
+        const days = Number(selected.duration.match(/\d+/)?.[0]) || 0;
+        const template = $("itinerary-" + card.dataset.itinerary);
+        $("internationalDrawerItinerary").replaceChildren(...Array.from({length: days}, (_, i) => {
+            const li = document.createElement("li");
+            const accordion = document.createElement("details");
+            accordion.className = "ibd-day";
+            const summary = document.createElement("summary");
+            const label = document.createElement("span");
+            label.textContent = `Day ${i + 1}`;
+            const arrow = document.createElement("i");
+            arrow.className = "bi bi-chevron-down ibd-itinerary-chevron";
+            arrow.setAttribute("aria-hidden", "true");
+            summary.append(label, arrow);
+            const detail = document.createElement("div");
+            detail.className = "ibd-day-detail";
+            const source = template?.content.querySelector(`[data-day="${i + 1}"]`);
+            if (source) {
+                detail.append(...Array.from(source.childNodes, node => node.cloneNode(true)));
+            } else {
+                detail.textContent = "Schedule to be confirmed";
+            }
+            accordion.append(summary, detail);
+            li.append(accordion);
+            return li;
+        }));
+    }
+    let photos = [], photoIndex = 0, timer = null, paused = false, touchX = null;
+    const photo = $("internationalDrawerImage"), dots = $("ibdDots"), pause = $("ibdPause"), gallery = $("internationalGallery");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function stopSlider() { clearInterval(timer); timer = null; }
+    function showPhoto(index) {
+        if (!photos.length) return;
+        photoIndex = (index + photos.length) % photos.length;
+        $("ibdPhotoFallback").hidden = true;
+        photo.style.visibility = "visible";
+        photo.alt = `${selected.title} — photo ${photoIndex + 1}`;
+        photo.src = photos[photoIndex];
+        $("ibdCounter").textContent = `${photoIndex + 1} / ${photos.length}`;
+        [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", String(i === photoIndex)));
+    }
+    photo.addEventListener("error", () => { photo.style.visibility = "hidden"; $("ibdPhotoFallback").hidden = false; });
+    function startSlider() { stopSlider(); if (!paused && drawer.open) timer = setInterval(() => showPhoto(photoIndex + 1), 4000); }
+    function movePhoto(index) { showPhoto(index); startSlider(); }
+    function updatePause() { pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow"); pause.innerHTML = paused ? '<i class="bi bi-play-fill"></i>' : '<i class="bi bi-pause-fill"></i>'; }
+    function initGallery() {
+        photos = galleryPhotos[selected.image] || [selected.image];
+        paused = reduced;
+        dots.replaceChildren(...photos.map((_, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Photo ${i + 1}`); b.addEventListener("click", () => movePhoto(i)); return b; }));
+        updatePause(); showPhoto(0); startSlider();
+    }
+    $("ibdPrev").addEventListener("click", () => movePhoto(photoIndex - 1));
+    $("ibdNext").addEventListener("click", () => movePhoto(photoIndex + 1));
+    pause.addEventListener("click", () => { paused = !paused; updatePause(); startSlider(); });
+    gallery.addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+    gallery.addEventListener("touchend", e => { if (touchX === null) return; const delta = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(delta) > 45) movePhoto(photoIndex + (delta < 0 ? 1 : -1)); }, {passive:true});
+    gallery.addEventListener("touchcancel", () => { touchX = null; });
+    drawer.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); movePhoto(photoIndex + (e.key === "ArrowRight" ? 1 : -1)); } });
+
+    document.querySelectorAll("#international .package-book").forEach(button => {
+        button.addEventListener("click", () => {
+            const card = button.closest(".package-card");
+            const image = card.querySelector(".package-image img");
+            const text = selector => card.querySelector(selector).textContent.trim();
+            selected = {
+                title: text("h3"),
+                destination: card.closest("[data-country-section]").dataset.countrySection,
+                duration: text(".package-duration"),
+                price: Number(text(".package-price strong").replace(/[^0-9.]/g, "")),
+                image: image.getAttribute("src"),
+                inclusions: Array.from(card.querySelectorAll(".package-content li"), li => li.textContent.trim())
+            };
+            opener = button;
+            $("internationalDrawerTitle").textContent = selected.title;
+            $("internationalDrawerCountry").textContent = selected.destination;
+            $("internationalDrawerDuration").textContent = selected.duration;
+            $("internationalDrawerPrice").textContent = text(".package-price strong");
+
+            $("internationalDrawerInclusions").replaceChildren(...selected.inclusions.map(value => {
+                const li = document.createElement("li"); li.textContent = value; return li;
+            }));
+            renderItinerary(card);
+            $("internationalDrawerError").textContent = "";
+            drawer.showModal();
+            initGallery();
+            document.body.classList.add("international-drawer-open");
+            drawer.querySelector(".ibd-body").scrollTop = 0;
+        });
+    });
+    $("internationalDrawerClose").addEventListener("click", () => drawer.close());
+    drawer.addEventListener("click", event => {
+        if (event.target !== drawer) return;
+        const rect = drawer.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) drawer.close();
+    });
+    drawer.addEventListener("close", () => {
+        stopSlider();
+        document.body.classList.remove("international-drawer-open");
+        opener?.focus();
+    });
+    $("internationalDrawerProceed").addEventListener("click", () => {
+        if (!selected) return;
+        try {
+            sessionStorage.setItem("selectedTourPackage", JSON.stringify(selected));
+            window.location.href = "bookinginformation.html";
+        } catch (error) {
+            $("internationalDrawerError").textContent = "Unable to save your selection. Please enable browser storage and try again.";
+        }
+    });
+});

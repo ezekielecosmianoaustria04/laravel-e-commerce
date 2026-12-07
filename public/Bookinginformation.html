@@ -1,172 +1,822 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-    <script src="auth-guard.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Booking Information</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="tripplanner.css"><link rel="stylesheet" href="bookinginformation.css"><script defer src="bookinginformation.js"></script></head><body class="booking-page">
-<header aria-label="Website header" class="navbar ppow-header">
-   <div class="brand-container">
-    <div class="company-logo">
-     <img alt="Company logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="logo_travel_and_tour.jpg"/>
-     <span class="logo-fallback" hidden="">
-      PW
-     </span>
-    </div>
-    <div class="brand">
-     Puerto Princesa of Wonder
-     <span>
-      Services Cooperative Travel and Tours
-     </span>
-    </div>
-   </div>
-   <nav aria-label="Main navigation" class="nav-links" id="mainNavigation">
-    <a href="index.html">
-     Home
-    </a>
-    <a aria-current="page" href="tripplanner.html">
-     Trip Planner
-    </a>
-    <a href="local-destinations.html">
-     Local Destinations
-    </a>
-    <a href="beyond-philippines.html">
-     Beyond the Philippines
-    </a>
-    <a href="about.html">
-     About
-    </a>
-    <a href="contact.html">
-     Contact
-    </a>
-   </nav>
-   <div class="header-actions">
-    <div class="header-search-wrapper">
-     <button aria-controls="headerSearchForm" aria-expanded="false" aria-label="Search destinations" class="header-icon" id="headerSearchToggle" type="button">
-      <i class="bi bi-search">
-      </i>
-     </button>
-     <form class="home-search" hidden="" id="headerSearchForm" role="search">
-      <input aria-label="Search destinations" autocomplete="off" id="home-location-search" placeholder="Search destinations..." type="search"/>
-      <button type="submit">
-       Search
-      </button>
-      <div aria-live="polite" class="search-results" id="home-search-results">
-       <a hidden="" href="local-destinations.html">
-        Puerto Princesa
-       </a>
-       <a hidden="" href="local-destinations.html">
-        El Nido
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Coron
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Port Barton
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Baguio
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Benguet
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Ilocos
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Pangasinan
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Pampanga
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Zambales
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Olongapo
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Cebu
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Bohol
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Boracay
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Iloilo
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Bacolod
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Siquijor
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Dumaguete
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Samar
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Leyte
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Davao
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Cagayan de Oro
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Camiguin
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Siargao
-       </a>
-       <a hidden="" href="local-destinations.html">
-        Bukidnon
-       </a>
-       <a hidden="" href="local-destinations.html">
-        General Santos
-       </a>
-       <a hidden="" href="beyond-philippines.html">
-        Japan
-       </a>
-       <a hidden="" href="beyond-philippines.html">
-        Vietnam
-       </a>
-      </div>
-     </form>
-    </div>
-    <a aria-label="Customer account" class="customer-avatar-btn" href="customer-account.html" id="customerAccountButton">
-     <img alt="Customer account" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="customer-user.jpg"/>
-     <span class="customer-avatar-fallback" style="display:none">
-      <i class="bi bi-person-fill">
-      </i>
-     </span>
-    </a>
-    <button aria-controls="mainNavigation" aria-expanded="false" aria-label="Navigation menu" class="header-icon mobile-menu" id="mobileMenuToggle" type="button">
-     <i class="bi bi-list">
-     </i>
-    </button>
-   </div>
-  </header>
-<main id="booking-page">
-<section class="booking-hero"><span>TRIP PLANNER · BOOKING</span><h1>Booking Information</h1><p>Provide your travel details to continue planning your adventure.</p></section>
-<div class="booking-layout"><div class="booking-card">
-<section class="ask" id="askBlock" aria-labelledby="askQ"><h2 id="askQ">Have you booked a flight?</h2><div class="yn"><button type="button" class="yn-btn" id="yesBtn">Yes</button><button type="button" class="yn-btn" id="noBtn">No</button></div></section>
-<p class="status" id="status" role="status" hidden></p>
-<fieldset class="flight" id="flightBlock" disabled><legend>Flight</legend><p class="lock-note" id="lockNote">Answer the question above first.</p>
-<div class="dates"><label class="field"><span>Arrival <small>(date &amp; time)</small></span><input type="datetime-local" id="arrival" required></label><span class="dash" aria-hidden="true">—</span><label class="field"><span>Departure <small>(date &amp; time)</small></span><input type="datetime-local" id="departure" required></label></div>
-<div class="pax-row"><label for="pax">No. of pax</label><div class="spin"><input type="number" id="pax" min="1" max="30" step="1" value="1" inputmode="numeric"><div class="spin-btns"><button type="button" id="paxUp" aria-label="Increase pax">▲</button><button type="button" id="paxDown" aria-label="Decrease pax">▼</button></div></div></div>
-<p class="error" id="error" role="alert"></p><button type="button" class="continue-btn" id="continueBtn" disabled>Continue</button></fieldset></div></div></main>
-<footer>
-   <div class="footer-brand">
-    Puerto Princesa of Wonder
-   </div>
-   <p>
-    Services Cooperative Travel and Tours
-   </p>
-   <p class="copyright">
-    © 2026 Puerto Princesa of Wonder. All Rights Reserved.
-   </p>
-  </footer></body></html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Booking Information | Puerto Princesa of Wonder</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="tripplanner.css">
+    <link rel="stylesheet" href="bookinginformation.css">
+
+    <script defer src="bookinginformation.js"></script>
+
+</head>
+
+<body class="booking-page">
+
+    <!-- ======================================
+         HEADER
+    ======================================= -->
+
+    <header class="navbar ppow-header"
+            aria-label="Website header">
+
+        <div class="brand-container">
+
+            <div class="company-logo">
+
+                <img src="logo_travel_and_tour.jpg"
+                     alt="Company logo"
+                     onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+
+                <span class="logo-fallback" hidden>
+                    PW
+                </span>
+
+            </div>
+
+            <div class="brand">
+
+                Puerto Princesa of Wonder
+
+                <span>
+                    Services Cooperative Travel and Tours
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN NAVIGATION -->
+
+        <nav class="nav-links"
+             id="mainNavigation"
+             aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="tripplanner.html"
+               aria-current="page">
+                Trip Planner
+            </a>
+
+            <a href="local-destinations.html">
+                Local Destinations
+            </a>
+
+            <a href="beyond-philippines.html">
+                Beyond the Philippines
+            </a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="contact.html">Contact Us</a>
+
+        </nav>
+
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <!-- SEARCH BAR -->
+
+            <div class="header-search-wrapper">
+
+                <button type="button"
+                        class="header-icon"
+                        id="headerSearchToggle"
+                        aria-controls="headerSearchForm"
+                        aria-expanded="false"
+                        aria-label="Search destinations">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+
+                <form class="home-search"
+                      id="headerSearchForm"
+                      role="search"
+                      hidden>
+
+                    <input type="search"
+                           id="home-location-search"
+                           placeholder="Search destinations..."
+                           aria-label="Search destinations"
+                           autocomplete="off">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+
+                    <div class="search-results"
+                         id="home-search-results"
+                         aria-live="polite">
+
+                        <a hidden href="local-destinations.html">Puerto Princesa</a>
+
+                        <a hidden href="local-destinations.html">El Nido</a>
+
+                        <a hidden href="local-destinations.html">Coron</a>
+
+                        <a hidden href="local-destinations.html">Port Barton</a>
+
+                        <a hidden href="local-destinations.html">Baguio</a>
+
+                        <a hidden href="local-destinations.html">Benguet</a>
+
+                        <a hidden href="local-destinations.html">Ilocos</a>
+
+                        <a hidden href="local-destinations.html">Pangasinan</a>
+
+                        <a hidden href="local-destinations.html">Pampanga</a>
+
+                        <a hidden href="local-destinations.html">Zambales</a>
+
+                        <a hidden href="local-destinations.html">Olongapo</a>
+
+                        <a hidden href="local-destinations.html">Cebu</a>
+
+                        <a hidden href="local-destinations.html">Bohol</a>
+
+                        <a hidden href="local-destinations.html">Boracay</a>
+
+                        <a hidden href="local-destinations.html">Iloilo</a>
+
+                        <a hidden href="local-destinations.html">Bacolod</a>
+
+                        <a hidden href="local-destinations.html">Siquijor</a>
+
+                        <a hidden href="local-destinations.html">Dumaguete</a>
+
+                        <a hidden href="local-destinations.html">Samar</a>
+
+                        <a hidden href="local-destinations.html">Leyte</a>
+
+                        <a hidden href="local-destinations.html">Davao</a>
+
+                        <a hidden href="local-destinations.html">Cagayan de Oro</a>
+
+                        <a hidden href="local-destinations.html">Camiguin</a>
+
+                        <a hidden href="local-destinations.html">Siargao</a>
+
+                        <a hidden href="local-destinations.html">Bukidnon</a>
+
+                        <a hidden href="local-destinations.html">General Santos</a>
+
+                        <a hidden href="beyond-philippines.html">Japan</a>
+
+                        <a hidden href="beyond-philippines.html">Vietnam</a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CUSTOMER ACCOUNT -->
+
+            <a href="customer-account.html"
+               class="customer-avatar-btn"
+               id="customerAccountButton"
+               aria-label="Customer account">
+
+                <img src="customer-user.jpg"
+                     alt="Customer account"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+                <span class="customer-avatar-fallback"
+                      style="display:none">
+
+                    <i class="bi bi-person-fill"></i>
+
+                </span>
+
+            </a>
+
+
+            <!-- MOBILE MENU -->
+
+            <button type="button"
+                    class="header-icon mobile-menu"
+                    id="mobileMenuToggle"
+                    aria-controls="mainNavigation"
+                    aria-expanded="false"
+                    aria-label="Navigation menu">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         BOOKING INFORMATION
+    ======================================= -->
+
+    <main id="booking-page">
+
+        <!-- SUBHERO -->
+
+        <section class="booking-hero">
+
+            <span>
+                TRIP PLANNER · BOOKING
+            </span>
+
+            <h1>Booking Information</h1>
+
+            <p>
+                Provide your travel details to continue
+                planning your adventure.
+            </p>
+
+        </section>
+
+
+        <!-- BOOKING CARD -->
+
+        <div class="booking-layout">
+
+            <div class="booking-card">
+
+                <!-- FLIGHT QUESTION -->
+
+                <section class="ask"
+                         id="askBlock"
+                         aria-labelledby="askQ">
+
+                    <h2 id="askQ">
+                        Have you booked a flight?
+                    </h2>
+
+                    <div class="yn">
+
+                        <button type="button"
+                                class="yn-btn"
+                                id="yesBtn">
+
+                            Yes
+
+                        </button>
+
+                        <button type="button"
+                                class="yn-btn"
+                                id="noBtn">
+
+                            No
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATUS MESSAGE -->
+
+                <p class="status"
+                   id="status"
+                   role="status"
+                   hidden>
+                </p>
+
+
+                <!-- FLIGHT INFORMATION -->
+
+                <fieldset class="flight"
+                          id="flightBlock"
+                          disabled>
+
+                    <legend>Flight</legend>
+
+                    <p class="lock-note"
+                       id="lockNote">
+
+                        Answer the question above first.
+
+                    </p>
+
+
+                    <!-- ARRIVAL AND DEPARTURE -->
+
+                    <div class="dates">
+
+                        <label class="field">
+
+                            <span>
+
+                                Arrival
+
+                                <small>
+                                    (date &amp; time)
+                                </small>
+
+                            </span>
+
+                            <input type="datetime-local"
+                                   id="arrival"
+                                   required>
+
+                        </label>
+
+
+                        <span class="dash"
+                              aria-hidden="true">
+
+                            —
+
+                        </span>
+
+
+                        <label class="field">
+
+                            <span>
+
+                                Departure
+
+                                <small>
+                                    (date &amp; time)
+                                </small>
+
+                            </span>
+
+                            <input type="datetime-local"
+                                   id="departure"
+                                   required>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- NUMBER OF PAX -->
+
+                    <div class="pax-row">
+
+                        <label for="pax">
+                            No. of pax
+                        </label>
+
+                        <div class="spin">
+
+                            <input type="number"
+                                   id="pax"
+                                   min="1"
+                                   max="30"
+                                   step="1"
+                                   value="1"
+                                   inputmode="numeric">
+
+                            <div class="spin-btns">
+
+                                <button type="button"
+                                        id="paxUp"
+                                        aria-label="Increase pax">
+
+                                    ▲
+
+                                </button>
+
+                                <button type="button"
+                                        id="paxDown"
+                                        aria-label="Decrease pax">
+
+                                    ▼
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <p class="error"
+                       id="error"
+                       role="alert">
+                    </p>
+
+
+                    <!-- CONTINUE BUTTON -->
+
+                    <button type="button"
+                            class="continue-btn"
+                            id="continueBtn"
+                            disabled>
+
+                        Continue
+
+                    </button>
+
+                </fieldset>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ======================================
+         NEW WEBSITE FOOTER
+    ======================================= -->
+
+    <footer class="ppow-footer">
+
+        <div class="footer-container">
+
+            <!-- COMPANY INFORMATION -->
+
+            <div class="footer-column footer-company">
+
+                <div class="footer-brand-info">
+
+                    <img src="logo_travel_and_tour.jpg"
+                         alt="Company Logo"
+                         class="footer-logo">
+
+                    <div>
+
+                        <h3>
+                            Puerto Princesa of Wonder
+                        </h3>
+
+                        <span>
+                            Services Cooperative Travel and Tours
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    Discover beautiful destinations and
+                    unforgettable travel experiences with us.
+                </p>
+
+
+                <!-- SOCIAL MEDIA -->
+
+                <div class="footer-socials">
+
+                    <a href="https://www.facebook.com/puertoprincesaislandsofwonderTours"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+
+                        <i class="bi bi-facebook"></i>
+
+                    </a>
+
+                    <a href="mailto:jeannyveve.cusi@gmail.com"
+                       aria-label="Email">
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-column">
+
+                <h4>Quick Links</h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="tripplanner.html">
+                            Trip Planner
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="local-destinations.html">
+                            Local Destinations
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="beyond-philippines.html">
+                            Beyond the Philippines
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact Us</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="footer-column">
+
+                <h4>Contact Us</h4>
+
+                <ul class="footer-contact">
+
+                    <li>
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        <span>
+                            Puerto Princesa City,
+                            Palawan, Philippines
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                        <a href="mailto:jeannyveve.cusi@gmail.com">
+
+                            jeannyveve.cusi@gmail.com
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <a href="tel:+639064560426">
+
+                            0906-456-0426 (Globe)
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <a href="tel:+639192726174">
+
+                            0919-272-6174 (Smart)
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <i class="bi bi-facebook"></i>
+
+                        <a href="https://www.facebook.com/puertoprincesaislandsofwonderTours"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Puerto Princesa Islands of Wonder
+                            Travel and Tours
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- OFFICE HOURS -->
+
+            <div class="footer-column">
+
+                <h4>Office Hours</h4>
+
+                <p>
+
+                    <i class="bi bi-clock-fill"></i>
+
+                    8:00 AM – 5:00 PM
+
+                </p>
+
+                <p>
+                    Plan your next adventure with us.
+                </p>
+
+                <a href="contact.html"
+                   class="footer-inquire-btn">
+
+                    Inquire Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             TOURISM AND REGULATORY ORGANIZATIONS
+        ======================================= -->
+
+        <section class="footer-accreditations">
+
+            <div class="accreditation-heading">
+
+                <h3>
+                    Tourism and Regulatory Organizations
+                </h3>
+
+                <p>
+                    Agency and tourism references
+                </p>
+
+            </div>
+
+
+            <div class="accreditation-grid">
+
+                <!-- DEPARTMENT OF TOURISM -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="dot-logo.jpg"
+                             alt="Department of Tourism">
+
+                    </div>
+
+                    <span>
+                        Department of Tourism
+                    </span>
+
+                </div>
+
+
+                <!-- CITY GOVERNMENT -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="puerto-princesa-seal.jpg"
+                             alt="City of Puerto Princesa">
+
+                    </div>
+
+                    <span>
+                        City of Puerto Princesa
+                    </span>
+
+                </div>
+
+
+                <!-- COOPERATIVE DEVELOPMENT AUTHORITY -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="cda-logo.jpg"
+                             alt="Cooperative Development Authority">
+
+                    </div>
+
+                    <span>
+                        Cooperative Development Authority
+                    </span>
+
+                </div>
+
+
+                <!-- PHILGEPS -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="philgeps-logo.jpg"
+                             alt="PS-PhilGEPS">
+
+                    </div>
+
+                    <span>
+                        PS-PhilGEPS
+                    </span>
+
+                </div>
+
+
+                <!-- TRANSPARENCY SEAL -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="transparency-seal.jpg"
+                             alt="Philippine Transparency Seal">
+
+                    </div>
+
+                    <span>
+                        Philippine Transparency Seal
+                    </span>
+
+                </div>
+
+
+                <!-- PUERTO PRINCESA TOURISM -->
+
+                <div class="accreditation-item">
+
+                    <div class="accreditation-logo">
+
+                        <img src="puerto-princesa-tourism.jpg"
+                             alt="Puerto Princesa Tourism">
+
+                    </div>
+
+                    <span>
+                        Puerto Princesa Tourism
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             COMPANY POLICIES
+        ======================================= -->
+
+        <div class="footer-policy-links">
+
+            <a href="about.html#privacy-policy">
+
+                Data Privacy Policy
+
+            </a>
+
+            <span aria-hidden="true">|</span>
+
+            <a href="about.html#terms-and-conditions">
+
+                Terms and Conditions
+
+            </a>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <p>
+
+                &copy; 2026 Puerto Princesa of Wonder
+                Services Cooperative Travel and Tours.
+                All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

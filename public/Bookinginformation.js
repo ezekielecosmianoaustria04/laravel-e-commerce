@@ -14,7 +14,7 @@ function initializeHeader(){
  try{if(JSON.parse(localStorage.getItem('ppowCustomerLoggedIn_v1')||'false')===true)$('customerAccountButton').href='customer-account.html';}catch{}
 }
 
-const INQUIRY_URL="inquiry.html";
+const INQUIRY_URL="contact.html";
 const MAX_PAX=30;
 document.addEventListener("DOMContentLoaded",()=>{
  initializeHeader();

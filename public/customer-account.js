@@ -1,4 +1,6 @@
+
 (() => {
+
     "use strict";
 
     /* ==========================================
@@ -9,16 +11,18 @@
         localStorage.getItem("ppowCustomerLoggedIn_v1") === "true";
 
     if (!isLoggedIn) {
+
         window.location.replace("./login.html");
 
         return;
+
     }
 
     /* ==========================================
        HELPER FUNCTIONS
     ========================================== */
 
-    const $ = (id) => document.getElementById(id);
+    const $ = id => document.getElementById(id);
 
     const CUSTOMER_ID = "demo-customer-1";
 
@@ -34,71 +38,105 @@
 
     let bookingFilter = "all";
 
+
     function readStorage(key, fallback) {
+
         try {
-            return JSON.parse(localStorage.getItem(key)) ?? fallback;
+
+            return JSON.parse(
+                localStorage.getItem(key)
+            ) ?? fallback;
+
         } catch {
+
             return fallback;
+
         }
+
     }
 
+
     function saveStorage(key, value) {
+
         try {
-            localStorage.setItem(key, JSON.stringify(value));
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(value)
+            );
 
             return true;
+
         } catch (error) {
+
             console.error("Storage error:", error);
 
             return false;
+
         }
+
     }
+
 
     function escapeHTML(value) {
+
         return String(value ?? "").replace(
             /[&<>"']/g,
-            (char) =>
-                ({
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#039;",
-                })[char],
+            char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]
         );
+
     }
 
+
     function formatDate(value) {
+
         const date = new Date(value);
 
         if (Number.isNaN(date.getTime())) return "";
 
         return date.toLocaleDateString("en-PH", {
+
             year: "numeric",
             month: "long",
-            day: "numeric",
+            day: "numeric"
+
         });
+
     }
 
+
     function setStatus(id, message, error = false) {
+
         const element = $(id);
 
         element.textContent = message;
 
         element.classList.toggle("error", error);
+
     }
 
+
     function getArray(key) {
+
         const data = readStorage(key, []);
 
         return Array.isArray(data) ? data : [];
+
     }
+
 
     /* ==========================================
        CUSTOMER PROFILE DATA
     ========================================== */
 
     let profile = {
+
         customer_id: CUSTOMER_ID,
 
         full_name: "",
@@ -113,63 +151,82 @@
 
         profile_photo: "",
 
-        ...readStorage("customerProfile", {}),
+        ...readStorage("customerProfile", {})
+
     };
+
 
     /* ==========================================
        DASHBOARD NAVIGATION
     ========================================== */
 
     function showPanel(panelId) {
+
         const panel = $(panelId);
 
-        if (!panel || !panel.classList.contains("account-panel")) {
+        if (!panel ||
+            !panel.classList.contains("account-panel")) {
+
             panelId = "dashboard";
+
         }
 
-        document
-            .querySelectorAll(".account-panel")
+        document.querySelectorAll(".account-panel")
 
-            .forEach((section) => {
+            .forEach(section => {
+
                 section.hidden = section.id !== panelId;
+
             });
 
-        document
-            .querySelectorAll(".account-menu-btn")
+        document.querySelectorAll(".account-menu-btn")
 
-            .forEach((button) => {
+            .forEach(button => {
+
                 button.classList.toggle(
+
                     "active",
 
-                    button.dataset.panel === panelId,
+                    button.dataset.panel === panelId
+
                 );
+
             });
 
         history.replaceState(null, "", "#" + panelId);
 
         if (panelId === "my-bookings") {
+
             renderBookings();
+
         }
 
         if (panelId === "my-reviews") {
+
             renderReviewBookings();
 
             renderMyReviews();
+
         }
+
     }
+
 
     /* ==========================================
        LOAD CUSTOMER PROFILE
     ========================================== */
 
     function renderProfile() {
+
         const name = profile.full_name || "Customer";
 
         $("sidebarName").textContent = name;
 
         $("welcomeName").textContent = name.split(" ")[0];
 
-        $("sidebarEmail").textContent = profile.email || "My Travel Account";
+        $("sidebarEmail").textContent =
+
+            profile.email || "My Travel Account";
 
         $("fullName").value = profile.full_name || "";
 
@@ -184,30 +241,43 @@
         profilePhoto = profile.profile_photo || "";
 
         renderProfilePhoto();
+
     }
 
+
     function renderProfilePhoto() {
-        const validPhoto = /^data:image\/(jpeg|png|webp);base64,/i.test(
-            profilePhoto,
-        );
+
+        const validPhoto =
+
+            /^data:image\/(jpeg|png|webp);base64,/i
+
+                .test(profilePhoto);
 
         $("profileImage").hidden = !validPhoto;
 
         $("profilePlaceholder").hidden = validPhoto;
 
         if (validPhoto) {
+
             $("profileImage").src = profilePhoto;
+
         } else {
+
             $("profileImage").removeAttribute("src");
+
         }
+
     }
+
 
     /* ==========================================
        READ UPLOADED FILE
     ========================================== */
 
     function readFile(file) {
+
         return new Promise((resolve, reject) => {
+
             const reader = new FileReader();
 
             reader.onload = () => resolve(reader.result);
@@ -215,62 +285,90 @@
             reader.onerror = reject;
 
             reader.readAsDataURL(file);
+
         });
+
     }
+
 
     /* ==========================================
        PROFILE PICTURE UPLOAD
     ========================================== */
 
     async function uploadProfilePhoto(event) {
+
         const file = event.target.files[0];
 
         if (!file) return;
 
-        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        const allowedTypes = [
+
+            "image/jpeg",
+
+            "image/png",
+
+            "image/webp"
+
+        ];
 
         if (!allowedTypes.includes(file.type)) {
-            setStatus("profileStatus", "Please select a valid image.", true);
 
-            return;
-        }
-
-        if (file.size > 1024 * 1024) {
             setStatus(
                 "profileStatus",
-                "Profile photo must not exceed 1 MB.",
-                true,
+                "Please select a valid image.",
+                true
             );
 
             return;
+
+        }
+
+        if (file.size > 1024 * 1024) {
+
+            setStatus(
+                "profileStatus",
+                "Profile photo must not exceed 1 MB.",
+                true
+            );
+
+            return;
+
         }
 
         try {
+
             profilePhoto = await readFile(file);
 
             renderProfilePhoto();
 
             setStatus(
                 "profileStatus",
-                "Photo selected. Click Save Changes to save.",
+                "Photo selected. Click Save Changes to save."
             );
+
         } catch {
+
             setStatus(
                 "profileStatus",
                 "Unable to read the selected photo.",
-                true,
+                true
             );
+
         }
+
     }
+
 
     /* ==========================================
        SAVE PROFILE
     ========================================== */
 
     function saveProfile(event) {
+
         event.preventDefault();
 
         const updatedProfile = {
+
             customer_id: CUSTOMER_ID,
 
             full_name: $("fullName").value.trim(),
@@ -283,83 +381,130 @@
 
             address: $("address").value.trim(),
 
-            profile_photo: profilePhoto,
+            profile_photo: profilePhoto
+
         };
 
         if (!updatedProfile.full_name) {
-            setStatus("profileStatus", "Please enter your full name.", true);
 
-            return;
-        }
-
-        if (!saveStorage("customerProfile", updatedProfile)) {
             setStatus(
                 "profileStatus",
-                "Unable to save. Browser storage may be full.",
-                true,
+                "Please enter your full name.",
+                true
             );
 
             return;
+
+        }
+
+        if (!saveStorage(
+            "customerProfile",
+            updatedProfile
+        )) {
+
+            setStatus(
+                "profileStatus",
+                "Unable to save. Browser storage may be full.",
+                true
+            );
+
+            return;
+
         }
 
         profile = updatedProfile;
 
         renderProfile();
 
-        setStatus("profileStatus", "Profile successfully updated.");
+        setStatus(
+            "profileStatus",
+            "Profile successfully updated."
+        );
+
     }
+
 
     /* ==========================================
        CUSTOMER BOOKINGS
     ========================================== */
 
     function getMyBookings() {
-        return getArray("customerBookings").filter(
-            (booking) => booking.customer_id === CUSTOMER_ID,
-        );
+
+        return getArray("customerBookings")
+
+            .filter(booking =>
+
+                booking.customer_id === CUSTOMER_ID
+
+            );
+
     }
 
+
     function getMyReviews() {
-        return getArray("customerReviews").filter(
-            (review) => review.customer_id === CUSTOMER_ID,
-        );
+
+        return getArray("customerReviews")
+
+            .filter(review =>
+
+                review.customer_id === CUSTOMER_ID
+
+            );
+
     }
+
 
     /* ==========================================
        DASHBOARD STATISTICS
     ========================================== */
 
     function renderStatistics() {
+
         const bookings = getMyBookings();
 
         const reviews = getMyReviews();
 
         $("bookingCount").textContent = bookings.length;
 
-        $("pendingCount").textContent = bookings.filter(
-            (booking) => booking.status === "pending",
-        ).length;
+        $("pendingCount").textContent =
 
-        $("completedCount").textContent = bookings.filter(
-            (booking) => booking.status === "completed",
-        ).length;
+            bookings.filter(booking =>
+
+                booking.status === "pending"
+
+            ).length;
+
+        $("completedCount").textContent =
+
+            bookings.filter(booking =>
+
+                booking.status === "completed"
+
+            ).length;
 
         $("reviewCount").textContent = reviews.length;
+
     }
+
 
     /* ==========================================
        DISPLAY BOOKINGS
     ========================================== */
 
     function renderBookings() {
+
         const container = $("bookingList");
 
-        const bookings = getMyBookings().filter(
-            (booking) =>
-                bookingFilter === "all" || booking.status === bookingFilter,
+        const bookings = getMyBookings().filter(booking =>
+
+            bookingFilter === "all" ||
+
+            booking.status === bookingFilter
+
         );
 
         if (!bookings.length) {
+
             container.innerHTML = `
 
                 <div class="account-empty">
@@ -377,20 +522,28 @@
             `;
 
             return;
+
         }
 
-        container.innerHTML = bookings
-            .map((booking) => {
-                const alreadyReviewed = getMyReviews().some(
-                    (review) =>
-                        String(review.booking_id) ===
-                        String(booking.booking_id),
-                );
+        container.innerHTML = bookings.map(booking => {
 
-                const canReview =
-                    booking.status === "completed" && !alreadyReviewed;
+            const alreadyReviewed = getMyReviews().some(
 
-                return `
+                review =>
+
+                    String(review.booking_id) ===
+
+                    String(booking.booking_id)
+
+            );
+
+            const canReview =
+
+                booking.status === "completed" &&
+
+                !alreadyReviewed;
+
+            return `
 
                 <article class="booking-card">
 
@@ -426,22 +579,16 @@
                             ${escapeHTML(booking.no_of_pax)}
                         </p>
 
-                        ${
-                            booking.demo
-                                ? `
+                        ${booking.demo ? `
                             <p>Sample booking for frontend testing</p>
-                        `
-                                : ""
-                        }
+                        ` : ""}
 
-                        ${
-                            canReview
-                                ? `
+                        ${canReview ? `
 
                             <button type="button"
                                     class="account-btn"
                                     data-review-booking="${escapeHTML(
-                                        booking.booking_id,
+                                        booking.booking_id
                                     )}">
 
                                 <i class="bi bi-star"></i>
@@ -450,48 +597,49 @@
 
                             </button>
 
-                        `
-                                : ""
-                        }
+                        ` : ""}
 
-                        ${
-                            alreadyReviewed
-                                ? `
+                        ${alreadyReviewed ? `
 
                             <p>Review already submitted.</p>
 
-                        `
-                                : ""
-                        }
+                        ` : ""}
 
                     </div>
 
                 </article>
 
             `;
-            })
-            .join("");
+
+        }).join("");
+
     }
+
 
     /* ==========================================
        COMPLETED BOOKINGS FOR REVIEWS
     ========================================== */
 
     function renderReviewBookings() {
+
         const select = $("reviewBooking");
 
         const previousValue = select.value;
 
         const reviews = getMyReviews();
 
-        const bookings = getMyBookings().filter(
-            (booking) =>
-                booking.status === "completed" &&
-                !reviews.some(
-                    (review) =>
-                        String(review.booking_id) ===
-                        String(booking.booking_id),
-                ),
+        const bookings = getMyBookings().filter(booking =>
+
+            booking.status === "completed" &&
+
+            !reviews.some(review =>
+
+                String(review.booking_id) ===
+
+                String(booking.booking_id)
+
+            )
+
         );
 
         select.replaceChildren();
@@ -501,12 +649,15 @@
         placeholder.value = "";
 
         placeholder.textContent = bookings.length
+
             ? "Select your completed tour"
+
             : "No completed tours available for review";
 
         select.append(placeholder);
 
-        bookings.forEach((booking) => {
+        bookings.forEach(booking => {
+
             const option = document.createElement("option");
 
             option.value = String(booking.booking_id);
@@ -514,48 +665,63 @@
             option.textContent = booking.tour_package;
 
             select.append(option);
+
         });
 
-        if (
-            bookings.some(
-                (booking) => String(booking.booking_id) === previousValue,
-            )
-        ) {
+        if (bookings.some(booking =>
+
+            String(booking.booking_id) === previousValue
+
+        )) {
+
             select.value = previousValue;
+
         }
 
         $("submitReview").disabled = !bookings.length;
+
     }
+
 
     /* ==========================================
        STAR RATING
     ========================================== */
 
     function renderStars(rating = selectedRating) {
-        document
-            .querySelectorAll("[data-rating]")
 
-            .forEach((button) => {
+        document.querySelectorAll("[data-rating]")
+
+            .forEach(button => {
+
                 const value = Number(button.dataset.rating);
 
                 button.classList.toggle(
+
                     "selected",
 
-                    value <= rating,
+                    value <= rating
+
                 );
 
                 button.setAttribute(
+
                     "aria-pressed",
 
-                    String(value === selectedRating),
+                    String(value === selectedRating)
+
                 );
+
             });
+
     }
 
+
     function selectRating(rating) {
+
         selectedRating = rating;
 
         const labels = {
+
             1: "Poor",
 
             2: "Fair",
@@ -564,101 +730,144 @@
 
             4: "Very Good",
 
-            5: "Excellent",
+            5: "Excellent"
+
         };
 
-        $("ratingText").textContent = rating + " / 5 — " + labels[rating];
+        $("ratingText").textContent =
+
+            rating + " / 5 — " + labels[rating];
 
         renderStars();
+
     }
+
 
     /* ==========================================
        PHOTO AND VIDEO UPLOAD
     ========================================== */
 
     async function uploadReviewMedia(event) {
+
         const files = Array.from(event.target.files);
 
         const allowedTypes = [
+
             "image/jpeg",
 
             "image/png",
 
             "image/webp",
 
-            "video/mp4",
+            "video/mp4"
+
         ];
 
         if (selectedMedia.length + files.length > MAX_FILES) {
+
             setStatus(
                 "reviewStatus",
                 "You may upload a maximum of 3 files.",
-                true,
+                true
             );
 
             event.target.value = "";
 
             return;
+
         }
 
         $("submitReview").disabled = true;
 
         try {
+
             for (const file of files) {
+
                 if (!allowedTypes.includes(file.type)) {
+
                     setStatus(
                         "reviewStatus",
                         "Unsupported file type: " + file.name,
-                        true,
+                        true
                     );
 
                     continue;
+
                 }
 
                 if (file.size > MAX_FILE_SIZE) {
+
                     setStatus(
                         "reviewStatus",
                         file.name + " exceeds the 500 KB demo limit.",
-                        true,
+                        true
                     );
 
                     continue;
+
                 }
 
                 const url = await readFile(file);
 
                 selectedMedia.push({
-                    type: file.type.startsWith("image/") ? "image" : "video",
+
+                    type: file.type.startsWith("image/")
+
+                        ? "image"
+
+                        : "video",
 
                     name: file.name,
 
-                    url: url,
+                    url: url
+
                 });
+
             }
+
         } catch {
-            setStatus("reviewStatus", "Unable to read an uploaded file.", true);
+
+            setStatus(
+                "reviewStatus",
+                "Unable to read an uploaded file.",
+                true
+            );
+
         } finally {
+
             event.target.value = "";
 
             renderMediaPreview();
 
             renderReviewBookings();
+
         }
+
     }
+
 
     /* ==========================================
        CREATE MEDIA ELEMENT
     ========================================== */
 
     function createMediaElement(file) {
+
         if (!file || typeof file.url !== "string") {
+
             return null;
+
         }
 
         if (
+
             file.type === "image" &&
-            /^data:image\/(jpeg|png|webp);base64,/i.test(file.url)
+
+            /^data:image\/(jpeg|png|webp);base64,/i
+
+                .test(file.url)
+
         ) {
+
             const image = document.createElement("img");
 
             image.src = file.url;
@@ -666,12 +875,17 @@
             image.alt = "Uploaded travel photo";
 
             return image;
+
         }
 
         if (
+
             file.type === "video" &&
+
             /^data:video\/mp4;base64,/i.test(file.url)
+
         ) {
+
             const video = document.createElement("video");
 
             video.src = file.url;
@@ -683,21 +897,26 @@
             video.playsInline = true;
 
             return video;
+
         }
 
         return null;
+
     }
+
 
     /* ==========================================
        DISPLAY UPLOAD PREVIEW
     ========================================== */
 
     function renderMediaPreview() {
+
         const container = $("mediaPreview");
 
         container.replaceChildren();
 
         selectedMedia.forEach((file, index) => {
+
             const element = createMediaElement(file);
 
             if (!element) return;
@@ -717,93 +936,129 @@
             remove.setAttribute("aria-label", "Remove file");
 
             remove.onclick = () => {
+
                 selectedMedia.splice(index, 1);
 
                 renderMediaPreview();
+
             };
 
             item.append(element, remove);
 
             container.append(item);
+
         });
+
     }
+
 
     /* ==========================================
        SUBMIT CUSTOMER REVIEW
     ========================================== */
 
     function submitReview(event) {
+
         event.preventDefault();
 
         const bookingId = $("reviewBooking").value;
 
         const message = $("reviewMessage").value.trim();
 
-        const booking = getMyBookings().find(
-            (item) =>
-                String(item.booking_id) === bookingId &&
-                item.status === "completed",
+        const booking = getMyBookings().find(item =>
+
+            String(item.booking_id) === bookingId &&
+
+            item.status === "completed"
+
         );
 
         if (!profile.full_name) {
+
             setStatus(
                 "reviewStatus",
                 "Please complete your profile before writing a review.",
-                true,
+                true
             );
 
             return;
+
         }
 
         if (!booking) {
+
             setStatus(
                 "reviewStatus",
                 "Please select a completed booking.",
-                true,
+                true
             );
 
             return;
+
         }
 
         if (selectedRating < 1 || selectedRating > 5) {
-            setStatus("reviewStatus", "Please select a star rating.", true);
+
+            setStatus(
+                "reviewStatus",
+                "Please select a star rating.",
+                true
+            );
 
             return;
+
         }
 
         if (!message || message.length > 1000) {
-            setStatus("reviewStatus", "Please enter a valid review.", true);
+
+            setStatus(
+                "reviewStatus",
+                "Please enter a valid review.",
+                true
+            );
 
             return;
+
         }
 
         if (!$("reviewConsent").checked) {
-            setStatus("reviewStatus", "Please confirm your consent.", true);
+
+            setStatus(
+                "reviewStatus",
+                "Please confirm your consent.",
+                true
+            );
 
             return;
+
         }
 
         const reviews = getArray("customerReviews");
 
-        const alreadyReviewed = reviews.some(
-            (review) =>
-                review.customer_id === CUSTOMER_ID &&
-                String(review.booking_id) === bookingId,
+        const alreadyReviewed = reviews.some(review =>
+
+            review.customer_id === CUSTOMER_ID &&
+
+            String(review.booking_id) === bookingId
+
         );
 
         if (alreadyReviewed) {
+
             setStatus(
                 "reviewStatus",
                 "You have already reviewed this booking.",
-                true,
+                true
             );
 
             return;
+
         }
+
 
         /* REVIEW DATA - COMPATIBLE WITH HOME.JS */
 
         const newReview = {
+
             review_id: crypto.randomUUID(),
 
             customer_id: CUSTOMER_ID,
@@ -818,10 +1073,12 @@
 
             review_message: message,
 
-            media: selectedMedia.map((file) => ({
+            media: selectedMedia.map(file => ({
+
                 type: file.type,
 
-                url: file.url,
+                url: file.url
+
             })),
 
             status: "pending",
@@ -830,19 +1087,22 @@
 
             created_at: new Date().toISOString(),
 
-            updated_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+
         };
 
         reviews.push(newReview);
 
         if (!saveStorage("customerReviews", reviews)) {
+
             setStatus(
                 "reviewStatus",
                 "Browser storage is full. Remove some media and try again.",
-                true,
+                true
             );
 
             return;
+
         }
 
         $("reviewForm").reset();
@@ -867,24 +1127,32 @@
 
         setStatus(
             "reviewStatus",
-            "Review submitted successfully! Status: Pending approval.",
+            "Review submitted successfully! Status: Pending approval."
         );
+
     }
+
 
     /* ==========================================
        DISPLAY SUBMITTED REVIEWS
     ========================================== */
 
     function renderMyReviews() {
+
         const container = $("myReviewList");
 
-        const reviews = getMyReviews().sort(
-            (a, b) => new Date(b.created_at) - new Date(a.created_at),
+        const reviews = getMyReviews().sort((a, b) =>
+
+            new Date(b.created_at) -
+
+            new Date(a.created_at)
+
         );
 
         container.replaceChildren();
 
         if (!reviews.length) {
+
             container.innerHTML = `
 
                 <div class="account-empty">
@@ -903,17 +1171,21 @@
             `;
 
             return;
+
         }
 
-        reviews.forEach((review) => {
+        reviews.forEach(review => {
+
             const card = document.createElement("article");
 
             card.className = "submitted-review";
 
             const rating = Math.max(
+
                 0,
 
-                Math.min(5, Math.floor(Number(review.rating) || 0)),
+                Math.min(5, Math.floor(Number(review.rating) || 0))
+
             );
 
             card.innerHTML = `
@@ -941,24 +1213,22 @@
                     ${escapeHTML(review.review_message)}
                 </p>
 
-                ${
-                    review.demo
-                        ? `
+                ${review.demo ? `
 
                     <small>Frontend test review</small>
 
-                `
-                        : ""
-                }
+                ` : ""}
 
             `;
 
             if (Array.isArray(review.media)) {
+
                 const media = document.createElement("div");
 
                 media.className = "media-preview-grid";
 
-                review.media.forEach((file) => {
+                review.media.forEach(file => {
+
                     const element = createMediaElement(file);
 
                     if (!element) return;
@@ -970,31 +1240,48 @@
                     item.append(element);
 
                     media.append(item);
+
                 });
 
                 card.append(media);
+
             }
 
             const date = document.createElement("small");
 
-            date.textContent = "Submitted: " + formatDate(review.created_at);
+            date.textContent =
+
+                "Submitted: " + formatDate(review.created_at);
 
             card.append(date);
+
 
             /* REVIEW STATUS MESSAGE */
 
             const status = document.createElement("small");
 
             if (review.status === "pending") {
-                status.textContent = "Waiting for administrator approval.";
-            } else if (review.status === "approved") {
+
                 status.textContent =
+
+                    "Waiting for administrator approval.";
+
+            } else if (review.status === "approved") {
+
+                status.textContent =
+
                     "Your review is available on the homepage.";
+
             } else if (review.status === "rejected") {
-                status.textContent = "Your review was not approved.";
+
+                status.textContent =
+
+                    "Your review was not approved.";
+
             }
 
             card.append(status);
+
 
             /* DELETE REVIEW */
 
@@ -1007,34 +1294,52 @@
             deleteButton.textContent = "Delete Review";
 
             deleteButton.onclick = () => {
+
                 deleteReview(review.review_id);
+
             };
 
             card.append(deleteButton);
 
             container.append(card);
+
         });
+
     }
+
 
     /* ==========================================
        DELETE CUSTOMER REVIEW
     ========================================== */
 
     function deleteReview(reviewId) {
+
         if (!confirm("Delete this review?")) return;
 
-        const reviews = getArray("customerReviews").filter(
-            (review) =>
+        const reviews = getArray("customerReviews")
+
+            .filter(review =>
+
                 !(
+
                     review.review_id === reviewId &&
+
                     review.customer_id === CUSTOMER_ID
-                ),
-        );
+
+                )
+
+            );
 
         if (!saveStorage("customerReviews", reviews)) {
-            setStatus("reviewStatus", "Unable to delete the review.", true);
+
+            setStatus(
+                "reviewStatus",
+                "Unable to delete the review.",
+                true
+            );
 
             return;
+
         }
 
         renderMyReviews();
@@ -1043,8 +1348,13 @@
 
         renderStatistics();
 
-        setStatus("reviewStatus", "Review deleted successfully.");
+        setStatus(
+            "reviewStatus",
+            "Review deleted successfully."
+        );
+
     }
+
 
     /* ==========================================
        DEMO COMPLETED BOOKING
@@ -1052,22 +1362,29 @@
     ========================================== */
 
     function createDemoBooking() {
+
         const bookings = getArray("customerBookings");
 
-        const existing = bookings.some(
-            (booking) =>
-                booking.customer_id === CUSTOMER_ID && booking.demo === true,
+        const existing = bookings.some(booking =>
+
+            booking.customer_id === CUSTOMER_ID &&
+
+            booking.demo === true
+
         );
 
         if (existing) {
+
             alert("A sample booking already exists.");
 
             showPanel("my-bookings");
 
             return;
+
         }
 
         bookings.push({
+
             booking_id: "DEMO-" + Date.now(),
 
             customer_id: CUSTOMER_ID,
@@ -1080,25 +1397,31 @@
 
             status: "completed",
 
-            demo: true,
+            demo: true
+
         });
 
         if (!saveStorage("customerBookings", bookings)) {
+
             alert("Unable to save the sample booking.");
 
             return;
+
         }
 
         renderStatistics();
 
         showPanel("my-bookings");
+
     }
+
 
     /* ==========================================
        INITIALIZE CUSTOMER ACCOUNT
     ========================================== */
 
     const destinations = [
+
         "Puerto Princesa",
         "El Nido",
         "Coron",
@@ -1130,7 +1453,8 @@
         "General Santos",
 
         "Japan",
-        "Vietnam",
+        "Vietnam"
+
     ];
 
     /* ==========================================
@@ -1138,7 +1462,9 @@
     ========================================== */
 
     function destinationURL(destination) {
+
         if (["Japan", "Vietnam"].includes(destination)) {
+
             return "beyond-philippines.html";
         }
 
@@ -1150,7 +1476,9 @@
     ========================================== */
 
     function normalizeSearch(value) {
+
         return String(value || "")
+
             .toLowerCase()
 
             .trim()
@@ -1163,6 +1491,7 @@
     ========================================== */
 
     function searchDestinations(openFirst = false) {
+
         const input = $("home-location-search");
 
         const results = $("home-search-results");
@@ -1177,20 +1506,26 @@
 
         if (!query) return;
 
-        const matches = destinations.filter((destination) =>
-            normalizeSearch(destination).includes(query),
+        const matches = destinations.filter(destination =>
+
+            normalizeSearch(destination).includes(query)
+
         );
 
         if (openFirst && matches.length) {
-            window.location.href = destinationURL(matches[0]);
+
+            window.location.href =
+                destinationURL(matches[0]);
 
             return;
         }
 
         if (!matches.length) {
+
             const message = document.createElement("p");
 
-            message.textContent = "No matching destinations.";
+            message.textContent =
+                "No matching destinations.";
 
             message.style.padding = "14px";
 
@@ -1199,7 +1534,8 @@
             return;
         }
 
-        matches.forEach((destination) => {
+        matches.forEach(destination => {
+
             const link = document.createElement("a");
 
             link.href = destinationURL(destination);
@@ -1207,6 +1543,7 @@
             link.textContent = destination;
 
             results.append(link);
+
         });
     }
 
@@ -1215,6 +1552,7 @@
     ========================================== */
 
     function initializeHeader() {
+
         const header = document.querySelector(".ppow-header");
 
         const searchForm = $("headerSearchForm");
@@ -1234,33 +1572,47 @@
         /* OPEN OR CLOSE SEARCH */
 
         function setSearch(open) {
+
             if (!searchForm || !searchToggle) return;
 
             searchForm.hidden = !open;
 
-            searchToggle.setAttribute("aria-expanded", String(open));
+            searchToggle.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
 
             searchToggle.setAttribute(
                 "aria-label",
-                open ? "Close search" : "Open search",
+                open ? "Close search" : "Open search"
             );
 
             const icon = searchToggle.querySelector("i");
 
             if (icon) {
-                icon.className = open ? "bi bi-x-lg" : "bi bi-search";
+
+                icon.className = open
+
+                    ? "bi bi-x-lg"
+
+                    : "bi bi-search";
             }
 
             if (open) {
+
                 setMenu(false);
 
                 if (searchInput) {
+
                     searchInput.focus();
 
                     searchDestinations();
                 }
+
             } else {
+
                 if (searchResults) {
+
                     searchResults.style.display = "none";
                 }
             }
@@ -1269,19 +1621,29 @@
         /* MOBILE NAVIGATION */
 
         function setMenu(open) {
+
             if (!navigation || !mobileMenu) return;
 
             navigation.classList.toggle("open", open);
 
-            mobileMenu.setAttribute("aria-expanded", String(open));
+            mobileMenu.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
 
             const icon = mobileMenu.querySelector("i");
 
             if (icon) {
-                icon.className = open ? "bi bi-x-lg" : "bi bi-list";
+
+                icon.className = open
+
+                    ? "bi bi-x-lg"
+
+                    : "bi bi-list";
             }
 
             if (open) {
+
                 setSearch(false);
             }
         }
@@ -1289,62 +1651,86 @@
         /* SEARCH BUTTON CLICK */
 
         if (searchToggle && searchForm) {
+
             searchToggle.addEventListener("click", () => {
+
                 setSearch(searchForm.hidden);
+
             });
         }
 
         /* SEARCH INPUT */
 
         if (searchInput) {
+
             searchInput.addEventListener("input", () => {
+
                 searchDestinations();
+
             });
         }
 
         /* SEARCH SUBMISSION */
 
         if (searchForm) {
-            searchForm.addEventListener("submit", (event) => {
+
+            searchForm.addEventListener("submit", event => {
+
                 event.preventDefault();
 
                 searchDestinations(true);
+
             });
         }
 
         /* MOBILE MENU BUTTON */
 
         if (mobileMenu && navigation) {
+
             mobileMenu.addEventListener("click", () => {
-                setMenu(!navigation.classList.contains("open"));
+
+                setMenu(
+                    !navigation.classList.contains("open")
+                );
+
             });
 
-            navigation
-                .querySelectorAll("a")
+            navigation.querySelectorAll("a")
 
-                .forEach((link) => {
+                .forEach(link => {
+
                     link.addEventListener("click", () => {
+
                         setMenu(false);
+
                     });
+
                 });
         }
 
         /* CLICK OUTSIDE */
 
-        document.addEventListener("click", (event) => {
-            if (!event.target.closest(".header-search-wrapper")) {
+        document.addEventListener("click", event => {
+
+            if (
+                !event.target.closest(".header-search-wrapper")
+            ) {
+
                 setSearch(false);
             }
 
             if (!header.contains(event.target)) {
+
                 setMenu(false);
             }
         });
 
         /* ESCAPE KEY */
 
-        document.addEventListener("keydown", (event) => {
+        document.addEventListener("keydown", event => {
+
             if (event.key === "Escape") {
+
                 setSearch(false);
 
                 setMenu(false);
@@ -1354,34 +1740,44 @@
         /* ACTIVE NAVIGATION */
 
         const currentPage =
-            window.location.pathname.split("/").pop() || "index.html";
+
+            window.location.pathname.split("/").pop()
+
+            || "index.html";
 
         if (navigation) {
-            navigation
-                .querySelectorAll("a")
 
-                .forEach((link) => {
+            navigation.querySelectorAll("a")
+
+                .forEach(link => {
+
                     const linkPage = new URL(
                         link.href,
-                        window.location.href,
-                    ).pathname
-                        .split("/")
-                        .pop();
+                        window.location.href
+                    ).pathname.split("/").pop();
 
                     const active = linkPage === currentPage;
 
                     link.classList.toggle("active", active);
 
                     if (active) {
-                        link.setAttribute("aria-current", "page");
+
+                        link.setAttribute(
+                            "aria-current",
+                            "page"
+                        );
+
                     } else {
+
                         link.removeAttribute("aria-current");
                     }
                 });
         }
     }
 
+
     document.addEventListener("DOMContentLoaded", () => {
+
         renderProfile();
 
         renderStatistics();
@@ -1392,160 +1788,227 @@
 
         renderMyReviews();
 
+
         /* SIDEBAR NAVIGATION */
 
-        document
-            .querySelectorAll("[data-panel]")
+        document.querySelectorAll("[data-panel]")
 
-            .forEach((button) => {
+            .forEach(button => {
+
                 button.addEventListener("click", () => {
+
                     showPanel(button.dataset.panel);
+
                 });
+
             });
+
 
         /* PROFILE FORM */
 
         $("profileForm").addEventListener(
+
             "submit",
 
-            saveProfile,
+            saveProfile
+
         );
 
         $("profileUpload").addEventListener(
+
             "change",
 
-            uploadProfilePhoto,
+            uploadProfilePhoto
+
         );
 
-        $("birthDate").max = new Date().toISOString().slice(0, 10);
+        $("birthDate").max = new Date()
+
+            .toISOString().slice(0, 10);
+
 
         /* BOOKING FILTERS */
 
-        document
-            .querySelectorAll("[data-filter]")
+        document.querySelectorAll("[data-filter]")
 
-            .forEach((button) => {
+            .forEach(button => {
+
                 button.addEventListener("click", () => {
+
                     bookingFilter = button.dataset.filter;
 
-                    document
-                        .querySelectorAll("[data-filter]")
+                    document.querySelectorAll("[data-filter]")
 
-                        .forEach((item) => {
+                        .forEach(item => {
+
                             item.classList.toggle(
+
                                 "active",
 
-                                item === button,
+                                item === button
+
                             );
+
                         });
 
                     renderBookings();
+
                 });
+
             });
+
 
         /* WRITE REVIEW FROM BOOKING */
 
-        $("bookingList").addEventListener("click", (event) => {
-            const button = event.target.closest("[data-review-booking]");
+        $("bookingList").addEventListener("click", event => {
+
+            const button = event.target.closest(
+
+                "[data-review-booking]"
+
+            );
 
             if (!button) return;
 
             showPanel("my-reviews");
 
-            $("reviewBooking").value = button.dataset.reviewBooking;
+            $("reviewBooking").value =
+
+                button.dataset.reviewBooking;
+
         });
+
 
         /* STAR RATING */
 
-        document
-            .querySelectorAll("[data-rating]")
+        document.querySelectorAll("[data-rating]")
 
-            .forEach((button) => {
+            .forEach(button => {
+
                 button.addEventListener("click", () => {
+
                     selectRating(Number(button.dataset.rating));
+
                 });
 
                 button.addEventListener("mouseenter", () => {
+
                     renderStars(Number(button.dataset.rating));
+
                 });
 
                 button.addEventListener("mouseleave", () => {
+
                     renderStars();
+
                 });
+
             });
+
 
         /* CHARACTER COUNTER */
 
-        $("reviewMessage").addEventListener("input", (event) => {
+        $("reviewMessage").addEventListener("input", event => {
+
             $("characterCount").textContent =
-                event.target.value.length + " / 1000 characters";
+
+                event.target.value.length +
+
+                " / 1000 characters";
+
         });
+
 
         /* REVIEW MEDIA UPLOAD */
 
         $("reviewMedia").addEventListener(
+
             "change",
 
-            uploadReviewMedia,
+            uploadReviewMedia
+
         );
+
 
         /* SUBMIT REVIEW */
 
         $("reviewForm").addEventListener(
+
             "submit",
 
-            submitReview,
+            submitReview
+
         );
+
 
         /* CREATE SAMPLE BOOKING */
 
         $("demoBookingBtn").addEventListener(
+
             "click",
 
-            createDemoBooking,
+            createDemoBooking
+
         );
+
 
         /* DEMO LOGOUT */
 
-        $("logoutBtn").addEventListener("click", () => {
-            if (confirm("Are you sure you want to logout?")) {
-                sessionStorage.removeItem("currentCustomer");
+       $("logoutBtn").addEventListener("click", () => {
 
-                fetch("/laravel-e-commerce/public/api/logout", {
-                    method: "POST",
-                }).catch(() => {});
-                localStorage.removeItem("ppowCustomerLoggedIn_v1");
+    if (confirm("Are you sure you want to logout?")) {
 
-                window.location.replace("./login.html");
-            }
-        });
+        sessionStorage.removeItem("currentCustomer");
+
+        fetch("/laravel-e-commerce/public/api/logout", { method: "POST" }).catch(() => {});
+        localStorage.removeItem("ppowCustomerLoggedIn_v1");
+
+        window.location.replace("./login.html");
+
+    }
+
+});
+
 
         initializeHeader();
 
         /* OPEN REQUESTED ACCOUNT SECTION */
 
-        showPanel(location.hash.slice(1) || "dashboard");
+        showPanel(
+
+            location.hash.slice(1) || "dashboard"
+
+        );
+
     });
+
 
     /* ==========================================
        UPDATE REVIEW APPROVAL STATUS
     ========================================== */
 
-    window.addEventListener("storage", (event) => {
+    window.addEventListener("storage", event => {
+
         if (event.key === "customerReviews") {
+
             renderMyReviews();
 
             renderReviewBookings();
 
             renderStatistics();
+
         }
 
         if (event.key === "customerBookings") {
+
             renderBookings();
 
             renderReviewBookings();
 
             renderStatistics();
+
         }
+
     });
+
 })();

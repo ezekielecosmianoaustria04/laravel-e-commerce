@@ -1,228 +1,444 @@
+/* ==========================================
+   HEADER
+========================================== */
+
 .hotel-page .ppow-header a.header-icon,
 .hotel-page .ppow-header .customer-avatar-btn {
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-}
-.hotel-page .ppow-header .customer-avatar-btn {
-  background: #16365c;
-  color: #fff;
-  border-color: #16365c;
+
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+
 }
 
-/* Two-column layout: guest forms on the left, summary on the right */
+.hotel-page .ppow-header .customer-avatar-btn {
+
+    background: #16365c;
+    color: #ffffff;
+    border-color: #16365c;
+
+}
+
+
+/* ==========================================
+   BOOKING LAYOUT
+========================================== */
+
 .booking-layout {
-  display: grid;
-  gap: 28px;
-  align-items: start;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+
+    display: grid;
+
+    gap: 28px;
+
+    align-items: start;
+
+    grid-template-columns:
+        minmax(0, 1.8fr)
+        minmax(0, 1fr);
+
 }
+
 .booking-main {
-  min-width: 0;
+
+    min-width: 0;
+
 }
+
+
+/* ==========================================
+   BOOKING STATUS
+========================================== */
 
 .booking-status {
-  padding: 14px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  background: #dbeafe;
-  color: #16365c;
-  text-align: center;
-  font-weight: 700;
+
+    padding: 14px;
+
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    color: #16365c;
+
+    text-align: center;
+
+    font-weight: 700;
+
 }
+
 .booking-status.error {
-  background: #fee2e2;
-  color: #991b1b;
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
 }
+
+
+/* ==========================================
+   GUEST CARD
+========================================== */
 
 .guest-card {
-  margin-top: 20px;
-  padding: 22px;
-  border: 1px solid #dbeafe;
-  border-radius: 18px;
-  background: #f8fbff;
+
+    margin-top: 20px;
+
+    padding: 22px;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 18px;
+
+    background: #f8fbff;
+
 }
+
 .guest-card:first-of-type {
-  margin-top: 0;
+
+    margin-top: 0;
+
 }
+
 .guest-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
 }
+
 .guest-card-head h3 {
-  margin: 0;
-  color: #16365c;
-  font-size: 17px;
+
+    margin: 0;
+
+    color: #16365c;
+
+    font-size: 17px;
+
 }
+
+
+/* ==========================================
+   FREE GUEST BADGE
+========================================== */
+
 .free-badge {
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: #facc15;
-  color: #16365c;
-  font-size: 11px;
-  font-weight: 800;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #facc15;
+
+    color: #16365c;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
 }
+
+
+/* ==========================================
+   GUEST INFORMATION FORM
+========================================== */
 
 .form-grid {
-  display: grid;
-  gap: 16px;
-  margin-top: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    display: grid;
+
+    gap: 16px;
+
+    margin-top: 16px;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
 }
+
 .form-grid label {
-  display: grid;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #16365c;
-  min-width: 0;
+
+    display: grid;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #16365c;
+
+    min-width: 0;
+
 }
+
 .form-grid input {
-  height: 46px;
-  padding: 0 12px;
-  border: 1px solid #cbdcf1;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #16365c;
-  font: inherit;
-  font-weight: 400;
+
+    height: 46px;
+
+    padding: 0 12px;
+
+    border: 1px solid #cbdcf1;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #16365c;
+
+    font: inherit;
+
+    font-weight: 400;
+
 }
+
 .form-grid input[type="file"] {
-  height: auto;
-  padding: 9px 10px;
-  font-size: 12px;
-  width: 100%;
-  min-width: 0;
+
+    height: auto;
+
+    padding: 9px 10px;
+
+    font-size: 12px;
+
+    width: 100%;
+
+    min-width: 0;
+
 }
+
 .form-grid input:focus {
-  outline: 3px solid #93c5fd;
-  outline-offset: 2px;
+
+    outline: 3px solid #93c5fd;
+
+    outline-offset: 2px;
+
 }
+
 .field-note {
-  color: #526b89;
-  font-size: 12px;
-  font-weight: 400;
+
+    color: #526b89;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
 }
+
+
+/* ==========================================
+   FREE GUEST INFORMATION
+========================================== */
 
 .free-info {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0 0;
-  padding: 10px 16px;
-  background: #facc15;
-  color: #16365c;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 800;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 16px 0 0;
+
+    padding: 10px 16px;
+
+    background: #facc15;
+
+    color: #16365c;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
 }
+
 .free-info i {
-  font-size: 18px;
+
+    font-size: 18px;
+
 }
+
 .age-note {
-  margin: 12px 0 0;
+
+    margin: 12px 0 0;
+
 }
+
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
 
 .form-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 26px;
-  flex-wrap: wrap;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    flex-wrap: wrap;
+
 }
+
 .back-link {
-  color: #2563eb;
-  font-weight: 700;
-  text-decoration: none;
+
+    color: #2563eb;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
 }
+
 .form-actions .book-btn {
-  width: auto;
-  min-width: 220px;
+
+    width: auto;
+
+    min-width: 220px;
+
 }
+
 .form-error {
-  color: #dc2626;
-  font-size: 12px;
-  min-height: 16px;
-  margin: 10px 0 0;
+
+    color: #dc2626;
+
+    font-size: 12px;
+
+    min-height: 16px;
+
+    margin: 10px 0 0;
+
 }
 
-/* Summary card */
+
+/* ==========================================
+   BOOKING SUMMARY
+========================================== */
+
 .summary-card {
-  display: grid;
-  gap: 18px;
-  position: sticky;
-  top: 100px;
+
+    display: grid;
+
+    gap: 18px;
+
+    position: sticky;
+
+    top: 100px;
+
 }
+
 .summary-card h2 {
-  margin: 0;
-  font-size: 20px;
-  color: #16365c;
+
+    margin: 0;
+
+    font-size: 20px;
+
+    color: #16365c;
+
 }
+
 .summary-block {
-  padding: 16px;
-  background: #f8fbff;
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
+
+    padding: 16px;
+
+    background: #f8fbff;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 14px;
+
 }
+
 .summary-block h3 {
-  margin: 0 0 10px;
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  color: #2563eb;
-  font-weight: 800;
+
+    margin: 0 0 10px;
+
+    font-size: 12px;
+
+    letter-spacing: 1.5px;
+
+    color: #2563eb;
+
+    font-weight: 800;
+
 }
+
 .summary-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-  color: #526b89;
-  padding: 4px 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 13px;
+
+    color: #526b89;
+
+    padding: 4px 0;
+
 }
+
 .summary-row strong {
-  color: #16365c;
-  text-align: right;
+
+    color: #16365c;
+
+    text-align: right;
+
 }
+
 .summary-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px;
-  border-radius: 14px;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  color: #16365c;
-  font-weight: 700;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    background: #eff6ff;
+
+    border: 1px solid #dbeafe;
+
+    color: #16365c;
+
+    font-weight: 700;
+
 }
+
 .summary-total strong {
-  color: #2563eb;
-  font-size: 22px;
+
+    color: #2563eb;
+
+    font-size: 22px;
+
 }
+
 .summary-empty {
-  font-size: 13px;
-  color: #526b89;
-  margin: 0;
+
+    font-size: 13px;
+
+    color: #526b89;
+
+    margin: 0;
+
 }
-
-@media (max-width: 950px) {
-  .booking-layout {
-    grid-template-columns: 1fr;
-  }
-  .summary-card {
-    position: static;
-  }
-}
-
-[hidden] { display: none !important; }
-
-
-
-
-
 
 
 /* ==========================================
@@ -230,169 +446,1031 @@
 ========================================== */
 
 .policy-section {
+
     margin-top: 30px;
+
     padding: 25px;
+
     background: #f8fbff;
+
     border: 1px solid #dbeafe;
+
     border-radius: 18px;
+
 }
 
 .policy-section h3 {
+
     display: flex;
+
     align-items: center;
+
     gap: 10px;
+
     color: #16365c;
+
     font-size: 20px;
+
     margin-bottom: 12px;
+
 }
 
 .policy-section h3 i {
+
     color: #2563eb;
+
     font-size: 24px;
+
 }
 
 .policy-section p {
+
     color: #526b89;
+
     font-size: 13px;
+
     line-height: 1.8;
+
 }
 
-/* SCROLLABLE POLICY CONTENT */
+
+/* ==========================================
+   SCROLLABLE POLICY CONTENT
+========================================== */
 
 .policy-content {
+
     max-height: 250px;
+
     overflow-y: auto;
+
     margin: 20px 0;
+
     padding: 20px;
+
     background: #ffffff;
+
     border: 1px solid #dbeafe;
+
     border-radius: 12px;
+
     scrollbar-width: thin;
+
     scrollbar-color: #93c5fd #eff6ff;
+
 }
 
 .policy-content h4 {
+
     color: #16365c;
+
     font-size: 14px;
+
     margin: 15px 0 8px;
+
 }
 
 .policy-content h4:first-child {
+
     margin-top: 0;
+
 }
 
 .policy-content p {
+
     margin-bottom: 15px;
+
 }
 
-/* VIEW COMPANY POLICIES */
+
+/* ==========================================
+   VIEW COMPANY POLICIES
+========================================== */
 
 .policy-link {
+
     display: inline-flex;
+
     align-items: center;
+
     gap: 8px;
+
     color: #2563eb;
+
     font-size: 13px;
+
     font-weight: 700;
+
     text-decoration: none;
-    transition: .3s ease;
+
+    transition: 0.3s ease;
+
 }
 
 .policy-link:hover {
+
     color: #16365c;
+
     text-decoration: underline;
+
 }
 
-/* AGREEMENT CHECKBOX */
+
+/* ==========================================
+   AGREEMENT CHECKBOX
+========================================== */
 
 .policy-agreement {
+
     display: flex;
+
     align-items: flex-start;
+
     gap: 12px;
+
     padding: 18px;
+
     margin-top: 20px;
+
     background: #e0edff;
+
     border: 1px solid #bfdbfe;
+
     border-radius: 12px;
+
     cursor: pointer;
-    transition: .3s ease;
+
+    transition: 0.3s ease;
+
 }
 
 .policy-agreement:hover {
+
     background: #eff6ff;
+
     border-color: #2563eb;
+
 }
 
 .policy-agreement input[type="checkbox"] {
+
     width: 20px;
+
     height: 20px;
+
     min-width: 20px;
+
     margin-top: 3px;
+
     accent-color: #2563eb;
+
     cursor: pointer;
+
 }
 
 .policy-agreement span {
+
     color: #16365c;
+
     font-size: 13px;
+
     line-height: 1.8;
+
 }
 
 .policy-agreement:has(input:checked) {
+
     background: #fef9c3;
+
     border-color: #facc15;
+
 }
 
-/* PROCEED TO PAYMENT BUTTON */
 
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 25px;
-}
+/* ==========================================
+   PROCEED TO PAYMENT BUTTON
+========================================== */
 
 #proceedPaymentBtn {
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
+
     gap: 10px;
+
     padding: 15px 28px;
+
     background: #2563eb;
+
     color: #ffffff;
+
     border: none;
+
     border-radius: 12px;
+
     font-size: 14px;
+
     font-weight: 700;
+
     cursor: pointer;
-    transition: .3s ease;
+
+    transition: 0.3s ease;
+
 }
 
 #proceedPaymentBtn:hover:not(:disabled) {
+
     background: #facc15;
+
     color: #16365c;
+
     transform: translateY(-3px);
+
 }
 
 #proceedPaymentBtn:disabled {
+
     background: #cbd5e1;
+
     color: #64748b;
+
     cursor: not-allowed;
-    opacity: .7;
+
+    opacity: 0.7;
+
     transform: none;
+
 }
+
+
+/* ==========================================
+   NEW WEBSITE FOOTER
+========================================== */
+
+body.hotel-page > footer.ppow-footer {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 50px 0 0;
+
+    background: linear-gradient(
+        135deg,
+        #f8fbff,
+        #eaf3ff,
+        #dbeafe
+    );
+
+    color: #16365c;
+
+    text-align: left;
+
+    border-top: 1px solid #bfdbfe;
+
+}
+
+
+/* ==========================================
+   FOOTER CONTAINER
+========================================== */
+
+.hotel-page .ppow-footer .footer-container {
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 0.8fr 1.3fr 1fr;
+
+    gap: 30px;
+
+    width: 92%;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 0 0 35px;
+
+}
+
+.hotel-page .ppow-footer .footer-column {
+
+    min-width: 0;
+
+}
+
+
+/* ==========================================
+   FOOTER COMPANY INFORMATION
+========================================== */
+
+.hotel-page .ppow-footer .footer-brand-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+.hotel-page .ppow-footer .footer-logo {
+
+    width: 65px;
+
+    height: 65px;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 1px solid #bfdbfe;
+
+}
+
+.hotel-page .ppow-footer .footer-brand-info h3 {
+
+    margin: 0 0 5px;
+
+    color: #16365c;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+}
+
+.hotel-page .ppow-footer .footer-brand-info span {
+
+    color: #526b89;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+body.hotel-page > footer.ppow-footer p {
+
+    margin: 0 0 16px;
+
+    color: #526b89;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   FOOTER HEADINGS
+========================================== */
+
+.hotel-page .ppow-footer .footer-column h4 {
+
+    margin: 0 0 20px;
+
+    color: #16365c;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================
+   FOOTER QUICK LINKS
+========================================== */
+
+.hotel-page .ppow-footer .footer-links,
+.hotel-page .ppow-footer .footer-contact {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+.hotel-page .ppow-footer .footer-links li,
+.hotel-page .ppow-footer .footer-contact li {
+
+    margin-bottom: 13px;
+
+    color: #16365c;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   FOOTER CONTACT INFORMATION
+========================================== */
+
+.hotel-page .ppow-footer .footer-contact li {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+}
+
+.hotel-page .ppow-footer .footer-contact i,
+.hotel-page .ppow-footer .footer-column p i {
+
+    color: #2563eb;
+
+    flex-shrink: 0;
+
+}
+
+.hotel-page .ppow-footer .footer-links a,
+.hotel-page .ppow-footer .footer-contact a {
+
+    color: #16365c;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* ==========================================
+   FOOTER LINK YELLOW HOVER
+========================================== */
+
+.hotel-page .ppow-footer .footer-links a:hover,
+.hotel-page .ppow-footer .footer-links a:active,
+.hotel-page .ppow-footer .footer-contact a:hover,
+.hotel-page .ppow-footer .footer-contact a:active {
+
+    background: #facc15;
+
+    color: #16365c !important;
+
+}
+
+
+/* ==========================================
+   FOOTER SOCIAL MEDIA
+========================================== */
+
+.hotel-page .ppow-footer .footer-socials {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+.hotel-page .ppow-footer .footer-socials a {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    background: #ffffff;
+
+    color: #2563eb;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+
+}
+
+.hotel-page .ppow-footer .footer-socials a:hover,
+.hotel-page .ppow-footer .footer-socials a:active {
+
+    background: #facc15 !important;
+
+    color: #16365c !important;
+
+    border-color: #facc15;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* ==========================================
+   INQUIRE NOW BUTTON
+========================================== */
+
+.hotel-page .ppow-footer .footer-inquire-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+
+}
+
+.hotel-page .ppow-footer .footer-inquire-btn:hover,
+.hotel-page .ppow-footer .footer-inquire-btn:active {
+
+    background: #facc15 !important;
+
+    color: #16365c !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(250, 204, 21, 0.25);
+
+}
+
+
+/* ==========================================
+   TOURISM AND REGULATORY ORGANIZATIONS
+========================================== */
+
+.hotel-page .ppow-footer .footer-accreditations {
+
+    width: 92%;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 35px 0 40px;
+
+    border-top: 1px solid #bfdbfe;
+
+    text-align: center;
+
+}
+
+.hotel-page .ppow-footer .accreditation-heading {
+
+    margin-bottom: 30px;
+
+}
+
+.hotel-page .ppow-footer .accreditation-heading h3 {
+
+    margin: 0 0 10px;
+
+    color: #16365c;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+}
+
+body.hotel-page > footer.ppow-footer
+.accreditation-heading p {
+
+    margin: 0;
+
+    color: #526b89;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   AGENCY LOGO GRID
+========================================== */
+
+.hotel-page .ppow-footer .accreditation-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+
+}
+
+.hotel-page .ppow-footer .accreditation-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 20px 12px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 4px 14px rgba(22, 54, 92, 0.05);
+
+    transition: 0.3s ease;
+
+}
+
+
+/* ==========================================
+   AGENCY LOGO IMAGES
+========================================== */
+
+.hotel-page .ppow-footer .accreditation-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 110px;
+
+    height: 110px;
+
+    max-width: 100%;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+}
+
+.hotel-page .ppow-footer .accreditation-logo img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+.hotel-page .ppow-footer .accreditation-item span {
+
+    color: #16365c;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   AGENCY CARD YELLOW HOVER
+========================================== */
+
+.hotel-page .ppow-footer .accreditation-item:hover,
+.hotel-page .ppow-footer .accreditation-item:active {
+
+    background: #facc15 !important;
+
+    border-color: #facc15 !important;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 25px rgba(250, 204, 21, 0.25);
+
+}
+
+.hotel-page .ppow-footer .accreditation-item:hover span,
+.hotel-page .ppow-footer .accreditation-item:active span {
+
+    color: #16365c !important;
+
+}
+
+
+/* ==========================================
+   FOOTER PRIVACY POLICY AND TERMS
+========================================== */
+
+.hotel-page .ppow-footer .footer-policy-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 0 20px 25px;
+
+}
+
+.hotel-page .ppow-footer .footer-policy-links a {
+
+    color: #16365c;
+
+    padding: 5px 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+
+}
+
+.hotel-page .ppow-footer .footer-policy-links span {
+
+    color: #526b89;
+
+}
+
+.hotel-page .ppow-footer .footer-policy-links a:hover,
+.hotel-page .ppow-footer .footer-policy-links a:active {
+
+    background: #facc15;
+
+    color: #16365c;
+
+}
+
+
+/* ==========================================
+   FOOTER COPYRIGHT
+========================================== */
+
+.hotel-page .ppow-footer .footer-bottom {
+
+    width: 100%;
+
+    padding: 20px;
+
+    background: #dbeafe;
+
+    border-top: 1px solid #bfdbfe;
+
+    text-align: center;
+
+}
+
+body.hotel-page > footer.ppow-footer
+.footer-bottom p {
+
+    margin: 0;
+
+    color: #16365c;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.hotel-page .ppow-footer a:focus-visible {
+
+    outline: 3px solid #facc15;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE FOOTER
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .hotel-page .ppow-footer .footer-container {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .hotel-page .ppow-footer .accreditation-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET BOOKING LAYOUT
+========================================== */
+
+@media (max-width: 950px) {
+
+    .booking-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .summary-card {
+
+        position: static;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
 
 @media (max-width: 600px) {
 
     .policy-section {
+
         padding: 16px;
+
     }
 
     .policy-content {
+
         padding: 15px;
+
     }
 
     #proceedPaymentBtn {
+
         width: 100%;
+
     }
+
+    body.hotel-page > footer.ppow-footer {
+
+        padding-top: 30px;
+
+    }
+
+    .hotel-page .ppow-footer .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+    .hotel-page .ppow-footer .accreditation-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .hotel-page .ppow-footer .accreditation-heading h3 {
+
+        font-size: 18px;
+
+    }
+
+    .hotel-page .ppow-footer .accreditation-logo {
+
+        width: 85px;
+
+        height: 85px;
+
+    }
+
+    .hotel-page .ppow-footer .accreditation-item {
+
+        padding: 15px 10px;
+
+    }
+
+    .hotel-page .ppow-footer .accreditation-item span {
+
+        font-size: 11px;
+
+    }
+
+    .hotel-page .ppow-footer .footer-policy-links {
+
+        gap: 8px;
+
+    }
+
+    .hotel-page .ppow-footer .footer-policy-links a {
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hotel-page .ppow-footer *,
+    .hotel-page .ppow-footer *::before,
+    .hotel-page .ppow-footer *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   HIDDEN ELEMENTS
+========================================== */
+
+[hidden] {
+
+    display: none !important;
 
 }

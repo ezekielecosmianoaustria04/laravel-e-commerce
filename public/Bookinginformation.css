@@ -1,43 +1,1371 @@
-/* Booking styles only. Shared header and footer come from tripplanner.css. */
-body.booking-page {background:#f0f7ff;color:#16365c;}
-#booking-page {min-height:70vh;background:linear-gradient(180deg,#f0f7ff,#e0edff,#f0f7ff);font-family:Arial,sans-serif;}
-#booking-page * {box-sizing:border-box;}
-#booking-page [hidden]{display:none!important;}
-#booking-page .booking-hero {min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:65px 20px;background:linear-gradient(90deg,rgba(10,30,55,.55),rgba(10,30,55,.28)),url("elnido.jpg") center/cover no-repeat;background-color:#16365c;color:white;text-shadow:0 2px 8px #0006;}
-#booking-page .booking-hero span{color:#fde047;font-weight:700;letter-spacing:1px;}
-#booking-page .booking-hero h1{font-size:clamp(30px,4vw,48px);color:white;margin:8px 0;}
-#booking-page .booking-hero p{color:white;margin:0;}
-.booking-layout{width:min(820px,94%);margin:auto;padding:40px 0 70px;}
-#booking-page .booking-card{background:rgba(255,255,255,.94);border:1px solid #dbeafe;border-radius:22px;box-shadow:0 15px 40px #16365c12;overflow:hidden;animation:bookingFade .4s ease;}
-#booking-page .ask{display:grid;justify-items:center;gap:18px;padding:30px 24px;border-bottom:1px solid #dbeafe;max-height:250px;opacity:1;transition:max-height .4s,opacity .3s,padding .4s;}
-#booking-page .ask.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;border:0;}
-#booking-page h2,#booking-page legend{font-size:23px;font-weight:700;color:#16365c;}
-#booking-page .yn{display:flex;gap:14px;}
-#booking-page button{font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,transform .2s;}
-#booking-page .yn-btn,#booking-page .continue-btn{background:#2563eb;color:white;border:1px solid #2563eb;border-radius:12px;padding:12px 30px;min-width:110px;}
-#booking-page button:not(:disabled):is(:hover,:active,[aria-pressed="true"]){background:#facc15;color:#16365c;border-color:#facc15;}
-#booking-page button:disabled{opacity:.5;cursor:not-allowed;}
-#booking-page .status{padding:18px;text-align:center;background:#dbeafe;color:#16365c;font-weight:600;margin:0;}
-#booking-page .flight{border:0;padding:28px;min-width:0;display:grid;gap:22px;margin:0;}
-#booking-page legend{float:left;width:100%;margin:0 0 5px;}
-#booking-page .flight>*{clear:both;}
-#booking-page .lock-note{display:none;color:#526b89;}
-#booking-page .flight:disabled{opacity:.55;background:#f0f7ff;}
-#booking-page .flight:disabled .lock-note{display:block;}
-#booking-page .dates{display:flex;align-items:flex-end;gap:14px;}
-#booking-page .field{display:grid;gap:8px;flex:1;min-width:0;font-weight:600;}
-#booking-page small,#booking-page .dash{color:#526b89;font-weight:400;}
-#booking-page .dash{padding-bottom:12px;}
-#booking-page input{font:inherit;width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid #bfdbfe;border-radius:10px;background:#f8fbff;color:#16365c;}
-#booking-page input:focus{outline:2px solid #2563eb;outline-offset:2px;}
-#booking-page .pax-row{display:flex;align-items:center;gap:15px;font-weight:600;}
-#booking-page .spin{position:relative;width:110px;}
-#booking-page .spin input{padding-right:36px;appearance:textfield;}
-#booking-page .spin input::-webkit-inner-spin-button,#booking-page .spin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
-#booking-page .spin-btns{position:absolute;inset:4px 4px 4px auto;width:28px;display:grid;gap:2px;}
-#booking-page .spin-btns button{border:0;border-radius:5px;background:#dbeafe;color:#16365c;font-size:10px;padding:0;}
-#booking-page .error{color:#b91c1c;min-height:1.3em;margin:0;font-size:14px;}
-#booking-page .continue-btn{justify-self:end;}
-@keyframes bookingFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){#booking-page .booking-hero{min-height:240px;padding:45px 16px;}#booking-page .dates{flex-direction:column;align-items:stretch;}#booking-page .dash{display:none;}#booking-page .flight{padding:20px;}#booking-page .continue-btn{justify-self:stretch;}}
-@media(prefers-reduced-motion:reduce){#booking-page *{animation:none!important;transition:none!important;}}
+/* ==========================================
+   BOOKING INFORMATION - PAGE BACKGROUND
+========================================== */
+
+body.booking-page {
+
+    margin: 0;
+
+    background: #f0f7ff;
+
+    color: #16365c;
+
+}
+
+#booking-page {
+
+    min-height: 70vh;
+
+    background: linear-gradient(
+        180deg,
+        #f0f7ff,
+        #e0edff,
+        #f0f7ff
+    );
+
+    font-family: Arial, sans-serif;
+
+}
+
+#booking-page * {
+
+    box-sizing: border-box;
+
+}
+
+#booking-page [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================
+   BOOKING SUBHERO
+
+   CHANGE BACKGROUND IMAGE HERE
+========================================== */
+
+#booking-page .booking-hero {
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 65px 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 30, 55, 0.55),
+            rgba(10, 30, 55, 0.28)
+        ),
+        url("elnido.jpg") center/cover no-repeat;
+
+    background-color: #16365c;
+
+    color: #ffffff;
+
+    text-shadow: 0 2px 8px #0006;
+
+}
+
+
+/* ==========================================
+   SUBHERO LABEL
+========================================== */
+
+#booking-page .booking-hero span {
+
+    color: #fde047;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* ==========================================
+   SUBHERO TITLE
+========================================== */
+
+#booking-page .booking-hero h1 {
+
+    font-size: clamp(30px, 4vw, 48px);
+
+    color: #ffffff;
+
+    margin: 8px 0;
+
+}
+
+#booking-page .booking-hero p {
+
+    color: #ffffff;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   BOOKING LAYOUT
+========================================== */
+
+.booking-layout {
+
+    width: min(820px, 94%);
+
+    margin: auto;
+
+    padding: 40px 0 70px;
+
+}
+
+
+/* ==========================================
+   BOOKING CARD
+========================================== */
+
+#booking-page .booking-card {
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 40px rgba(22, 54, 92, 0.07);
+
+    overflow: hidden;
+
+    animation: bookingFade 0.4s ease;
+
+}
+
+
+/* ==========================================
+   FLIGHT QUESTION
+========================================== */
+
+#booking-page .ask {
+
+    display: grid;
+
+    justify-items: center;
+
+    gap: 18px;
+
+    padding: 30px 24px;
+
+    border-bottom: 1px solid #dbeafe;
+
+    max-height: 250px;
+
+    opacity: 1;
+
+    transition:
+        max-height 0.4s,
+        opacity 0.3s,
+        padding 0.4s;
+
+}
+
+#booking-page .ask.gone {
+
+    max-height: 0;
+
+    opacity: 0;
+
+    padding-top: 0;
+
+    padding-bottom: 0;
+
+    overflow: hidden;
+
+    border: 0;
+
+}
+
+
+/* ==========================================
+   BOOKING HEADINGS
+========================================== */
+
+#booking-page h2,
+#booking-page legend {
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    color: #16365c;
+
+}
+
+
+/* ==========================================
+   YES AND NO BUTTONS
+========================================== */
+
+#booking-page .yn {
+
+    display: flex;
+
+    gap: 14px;
+
+}
+
+#booking-page button {
+
+    font: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s;
+
+}
+
+#booking-page .yn-btn,
+#booking-page .continue-btn {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border: 1px solid #2563eb;
+
+    border-radius: 12px;
+
+    padding: 12px 30px;
+
+    min-width: 110px;
+
+}
+
+
+/* ==========================================
+   YELLOW HOVER AND ACTIVE BUTTONS
+========================================== */
+
+#booking-page button:not(:disabled):is(
+    :hover,
+    :active,
+    [aria-pressed="true"]
+) {
+
+    background: #facc15;
+
+    color: #16365c;
+
+    border-color: #facc15;
+
+}
+
+#booking-page button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================
+   STATUS MESSAGE
+========================================== */
+
+#booking-page .status {
+
+    padding: 18px;
+
+    text-align: center;
+
+    background: #dbeafe;
+
+    color: #16365c;
+
+    font-weight: 600;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   FLIGHT INFORMATION
+========================================== */
+
+#booking-page .flight {
+
+    border: 0;
+
+    padding: 28px;
+
+    min-width: 0;
+
+    display: grid;
+
+    gap: 22px;
+
+    margin: 0;
+
+}
+
+#booking-page legend {
+
+    float: left;
+
+    width: 100%;
+
+    margin: 0 0 5px;
+
+}
+
+#booking-page .flight > * {
+
+    clear: both;
+
+}
+
+
+/* ==========================================
+   LOCKED FLIGHT INFORMATION
+========================================== */
+
+#booking-page .lock-note {
+
+    display: none;
+
+    color: #526b89;
+
+}
+
+#booking-page .flight:disabled {
+
+    opacity: 0.55;
+
+    background: #f0f7ff;
+
+}
+
+#booking-page .flight:disabled .lock-note {
+
+    display: block;
+
+}
+
+
+/* ==========================================
+   ARRIVAL AND DEPARTURE
+========================================== */
+
+#booking-page .dates {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 14px;
+
+}
+
+#booking-page .field {
+
+    display: grid;
+
+    gap: 8px;
+
+    flex: 1;
+
+    min-width: 0;
+
+    font-weight: 600;
+
+}
+
+#booking-page small,
+#booking-page .dash {
+
+    color: #526b89;
+
+    font-weight: 400;
+
+}
+
+#booking-page .dash {
+
+    padding-bottom: 12px;
+
+}
+
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+#booking-page input {
+
+    font: inherit;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 46px;
+
+    padding: 0 12px;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 10px;
+
+    background: #f8fbff;
+
+    color: #16365c;
+
+}
+
+#booking-page input:focus {
+
+    outline: 2px solid #2563eb;
+
+    outline-offset: 2px;
+
+}
+
+
+/* ==========================================
+   NUMBER OF PAX
+========================================== */
+
+#booking-page .pax-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-weight: 600;
+
+}
+
+#booking-page .spin {
+
+    position: relative;
+
+    width: 110px;
+
+}
+
+#booking-page .spin input {
+
+    padding-right: 36px;
+
+    appearance: textfield;
+
+    -moz-appearance: textfield;
+
+}
+
+#booking-page .spin input::-webkit-inner-spin-button,
+#booking-page .spin input::-webkit-outer-spin-button {
+
+    -webkit-appearance: none;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   PAX INCREASE AND DECREASE BUTTONS
+========================================== */
+
+#booking-page .spin-btns {
+
+    position: absolute;
+
+    inset: 4px 4px 4px auto;
+
+    width: 28px;
+
+    display: grid;
+
+    gap: 2px;
+
+}
+
+#booking-page .spin-btns button {
+
+    border: 0;
+
+    border-radius: 5px;
+
+    background: #dbeafe;
+
+    color: #16365c;
+
+    font-size: 10px;
+
+    padding: 0;
+
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+#booking-page .error {
+
+    color: #b91c1c;
+
+    min-height: 1.3em;
+
+    margin: 0;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================
+   CONTINUE BUTTON
+========================================== */
+
+#booking-page .continue-btn {
+
+    justify-self: end;
+
+}
+
+
+/* ==========================================
+   BOOKING ANIMATION
+========================================== */
+
+@keyframes bookingFade {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   NEW WEBSITE FOOTER
+
+   LIGHT BLUE AND WHITE DESIGN
+========================================== */
+
+body.booking-page > footer.ppow-footer {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 50px 0 0;
+
+    background: linear-gradient(
+        135deg,
+        #f8fbff,
+        #eaf3ff,
+        #dbeafe
+    );
+
+    color: #16365c;
+
+    text-align: left;
+
+    border: 0;
+
+    border-top: 1px solid #bfdbfe;
+
+}
+
+.booking-page .ppow-footer,
+.booking-page .ppow-footer * {
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   FOOTER CONTAINER
+========================================== */
+
+.booking-page .ppow-footer .footer-container {
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        0.8fr
+        1.3fr
+        1fr;
+
+    gap: 30px;
+
+    width: 92%;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 0 0 35px;
+
+}
+
+.booking-page .ppow-footer .footer-column {
+
+    min-width: 0;
+
+}
+
+
+/* ==========================================
+   COMPANY LOGO AND INFORMATION
+========================================== */
+
+.booking-page .ppow-footer .footer-brand-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+.booking-page .ppow-footer .footer-logo {
+
+    width: 65px;
+
+    height: 65px;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 1px solid #bfdbfe;
+
+}
+
+.booking-page .ppow-footer .footer-brand-info h3 {
+
+    margin: 0 0 5px;
+
+    color: #16365c;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+}
+
+.booking-page .ppow-footer .footer-brand-info span {
+
+    color: #526b89;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+body.booking-page > footer.ppow-footer p {
+
+    margin: 0 0 16px;
+
+    color: #526b89;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   FOOTER COLUMN HEADINGS
+========================================== */
+
+.booking-page .ppow-footer .footer-column h4 {
+
+    margin: 0 0 20px;
+
+    color: #16365c;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================
+   QUICK LINKS AND CONTACT INFORMATION
+========================================== */
+
+.booking-page .ppow-footer .footer-links,
+.booking-page .ppow-footer .footer-contact {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+.booking-page .ppow-footer .footer-links li,
+.booking-page .ppow-footer .footer-contact li {
+
+    margin-bottom: 13px;
+
+    color: #16365c;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+.booking-page .ppow-footer .footer-contact li {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+}
+
+.booking-page .ppow-footer .footer-contact i,
+.booking-page .ppow-footer .footer-column p i {
+
+    color: #2563eb;
+
+    flex-shrink: 0;
+
+}
+
+.booking-page .ppow-footer .footer-links a,
+.booking-page .ppow-footer .footer-contact a {
+
+    color: #16365c;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* ==========================================
+   FOOTER LINKS YELLOW HOVER
+========================================== */
+
+.booking-page .ppow-footer .footer-links a:hover,
+.booking-page .ppow-footer .footer-links a:active,
+.booking-page .ppow-footer .footer-contact a:hover,
+.booking-page .ppow-footer .footer-contact a:active {
+
+    background: #facc15;
+
+    color: #16365c !important;
+
+}
+
+
+/* ==========================================
+   SOCIAL MEDIA ICONS
+========================================== */
+
+.booking-page .ppow-footer .footer-socials {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+.booking-page .ppow-footer .footer-socials a {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    background: #ffffff;
+
+    color: #2563eb;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+
+}
+
+.booking-page .ppow-footer .footer-socials a:hover,
+.booking-page .ppow-footer .footer-socials a:active {
+
+    background: #facc15 !important;
+
+    color: #16365c !important;
+
+    border-color: #facc15;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* ==========================================
+   INQUIRE NOW BUTTON
+========================================== */
+
+.booking-page .ppow-footer .footer-inquire-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+
+}
+
+.booking-page .ppow-footer .footer-inquire-btn:hover,
+.booking-page .ppow-footer .footer-inquire-btn:active {
+
+    background: #facc15 !important;
+
+    color: #16365c !important;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(250, 204, 21, 0.25);
+
+}
+
+
+/* ==========================================
+   TOURISM AND REGULATORY ORGANIZATIONS
+========================================== */
+
+.booking-page .ppow-footer .footer-accreditations {
+
+    width: 92%;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 35px 0 40px;
+
+    border-top: 1px solid #bfdbfe;
+
+    text-align: center;
+
+}
+
+.booking-page .ppow-footer .accreditation-heading {
+
+    margin-bottom: 30px;
+
+}
+
+.booking-page .ppow-footer .accreditation-heading h3 {
+
+    margin: 0 0 10px;
+
+    color: #16365c;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+}
+
+body.booking-page > footer.ppow-footer
+.accreditation-heading p {
+
+    margin: 0;
+
+    color: #526b89;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   AGENCY LOGO GRID
+========================================== */
+
+.booking-page .ppow-footer .accreditation-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+
+}
+
+
+/* ==========================================
+   AGENCY LOGO CARDS
+========================================== */
+
+.booking-page .ppow-footer .accreditation-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 20px 12px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 4px 14px rgba(22, 54, 92, 0.05);
+
+    transition: 0.3s ease;
+
+}
+
+
+/* ==========================================
+   AGENCY LOGO IMAGE SIZE
+========================================== */
+
+.booking-page .ppow-footer .accreditation-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 110px;
+
+    height: 110px;
+
+    max-width: 100%;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+}
+
+.booking-page .ppow-footer .accreditation-logo img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+.booking-page .ppow-footer .accreditation-item span {
+
+    color: #16365c;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   AGENCY LOGO YELLOW HOVER
+========================================== */
+
+.booking-page .ppow-footer .accreditation-item:hover,
+.booking-page .ppow-footer .accreditation-item:active {
+
+    background: #facc15 !important;
+
+    border-color: #facc15 !important;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 25px rgba(250, 204, 21, 0.25);
+
+}
+
+.booking-page .ppow-footer .accreditation-item:hover span,
+.booking-page .ppow-footer .accreditation-item:active span {
+
+    color: #16365c !important;
+
+}
+
+
+/* ==========================================
+   DATA PRIVACY AND TERMS AND CONDITIONS
+========================================== */
+
+.booking-page .ppow-footer .footer-policy-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 0 20px 25px;
+
+}
+
+.booking-page .ppow-footer .footer-policy-links a {
+
+    color: #16365c;
+
+    padding: 5px 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+
+}
+
+.booking-page .ppow-footer .footer-policy-links span {
+
+    color: #526b89;
+
+}
+
+.booking-page .ppow-footer .footer-policy-links a:hover,
+.booking-page .ppow-footer .footer-policy-links a:active {
+
+    background: #facc15;
+
+    color: #16365c;
+
+}
+
+
+/* ==========================================
+   COPYRIGHT SECTION
+========================================== */
+
+.booking-page .ppow-footer .footer-bottom {
+
+    width: 100%;
+
+    padding: 20px;
+
+    background: #dbeafe;
+
+    border-top: 1px solid #bfdbfe;
+
+    text-align: center;
+
+}
+
+body.booking-page > footer.ppow-footer
+.footer-bottom p {
+
+    margin: 0;
+
+    color: #16365c;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.booking-page .ppow-footer a:focus-visible {
+
+    outline: 3px solid #facc15;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE FOOTER
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .booking-page .ppow-footer .footer-container {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .booking-page .ppow-footer .accreditation-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE BOOKING
+========================================== */
+
+@media (max-width: 640px) {
+
+    #booking-page .booking-hero {
+
+        min-height: 240px;
+
+        padding: 45px 16px;
+
+    }
+
+    #booking-page .dates {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    #booking-page .dash {
+
+        display: none;
+
+    }
+
+    #booking-page .flight {
+
+        padding: 20px;
+
+    }
+
+    #booking-page .continue-btn {
+
+        justify-self: stretch;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE FOOTER
+========================================== */
+
+@media (max-width: 600px) {
+
+    body.booking-page > footer.ppow-footer {
+
+        padding-top: 30px;
+
+    }
+
+    .booking-page .ppow-footer .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+    .booking-page .ppow-footer .accreditation-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .booking-page .ppow-footer .accreditation-heading h3 {
+
+        font-size: 18px;
+
+    }
+
+    .booking-page .ppow-footer .accreditation-logo {
+
+        width: 85px;
+
+        height: 85px;
+
+    }
+
+    .booking-page .ppow-footer .accreditation-item {
+
+        padding: 15px 10px;
+
+    }
+
+    .booking-page .ppow-footer .accreditation-item span {
+
+        font-size: 11px;
+
+    }
+
+    .booking-page .ppow-footer .footer-policy-links {
+
+        gap: 8px;
+
+    }
+
+    .booking-page .ppow-footer .footer-policy-links a {
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #booking-page *,
+    .booking-page .ppow-footer *,
+    .booking-page .ppow-footer *::before,
+    .booking-page .ppow-footer *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   HIDDEN ELEMENTS
+========================================== */
+
+body.booking-page [hidden] {
+
+    display: none !important;
+
+}

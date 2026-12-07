@@ -1157,57 +1157,6 @@ body.palawan-customized-page .custom-hero p {
 
 
 /* ==========================================
-   FOOTER
-========================================== */
-
-body.palawan-customized-page .custom-footer {
-
-    width: 100%;
-
-    padding: 40px 6%;
-
-    border-top: 1px solid var(--line);
-
-    background: #e0edff;
-
-    color: var(--navy);
-
-    text-align: center;
-
-}
-
-.custom-footer .footer-brand {
-
-    margin-bottom: 10px;
-
-    color: var(--navy);
-
-    font-size: 21px;
-
-    font-weight: 800;
-
-}
-
-.custom-footer p {
-
-    margin: 0 0 8px;
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-}
-
-.custom-footer .copyright {
-
-    margin-top: 18px;
-
-    font-size: 12px;
-
-}
-
-
-/* ==========================================
    TABLET RESPONSIVE
 ========================================== */
 
@@ -1773,4 +1722,393 @@ html {
         transform: none !important;
     }
 
+}
+
+/* ==========================================
+   FOOTER ACCREDITATIONS AND REGISTRATIONS
+========================================== */
+
+body.palawan-customized-page .ppow-footer .footer-accreditations {
+
+    width: 92%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 35px 0 40px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+
+    text-align: center;
+}
+
+
+/* SECTION HEADING */
+
+body.palawan-customized-page .ppow-footer .accreditation-heading {
+    margin-bottom: 30px;
+}
+
+body.palawan-customized-page .ppow-footer .accreditation-heading h3 {
+
+    margin: 0 0 10px;
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+body.palawan-customized-page .ppow-footer .accreditation-heading p {
+
+    margin: 0;
+
+    color: #bfdbfe;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* LOGO GRID */
+
+body.palawan-customized-page .ppow-footer .accreditation-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+    justify-content: center;
+}
+
+
+/* INDIVIDUAL LOGO CARD */
+
+body.palawan-customized-page .ppow-footer .accreditation-item {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+    padding: 20px 12px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 16px;
+
+    transition: 0.3s ease;
+}
+
+
+/* LOGO CONTAINER */
+
+body.palawan-customized-page .ppow-footer .accreditation-logo {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+    max-width: 100%;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+}
+
+
+/* LOGO IMAGE */
+
+body.palawan-customized-page .ppow-footer .accreditation-logo img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* AGENCY NAME */
+
+body.palawan-customized-page .ppow-footer .accreditation-item span {
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* HOVER EFFECT */
+
+body.palawan-customized-page .ppow-footer .accreditation-item:hover {
+
+    transform: translateY(-5px);
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border-color: #facc15;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    body.palawan-customized-page .ppow-footer .accreditation-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    body.palawan-customized-page .ppow-footer .accreditation-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    body.palawan-customized-page .ppow-footer .accreditation-heading h3 {
+
+        font-size: 18px;
+    }
+
+    body.palawan-customized-page .ppow-footer .accreditation-logo {
+
+        width: 85px;
+        height: 85px;
+    }
+
+    body.palawan-customized-page .ppow-footer .accreditation-item {
+
+        padding: 15px 10px;
+    }
+
+    body.palawan-customized-page .ppow-footer .accreditation-item span {
+
+        font-size: 11px;
+    }
+
+}
+
+/* Modern shared footer — overrides legacy footer styles */
+body.palawan-customized-page > footer.ppow-footer {width:100%; padding:50px 0 0; margin:0; background:linear-gradient(135deg,#102e50,#16365c,#1e4775); color:#fff; text-align:left; border:0;}
+body.palawan-customized-page .ppow-footer .footer-container {display:grid;grid-template-columns:1.4fr .8fr 1.3fr 1fr;gap:30px;width:92%;max-width:1400px;margin:auto;padding-bottom:35px;}
+body.palawan-customized-page .ppow-footer .footer-column {min-width:0;}
+body.palawan-customized-page .ppow-footer .footer-brand-info {display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+body.palawan-customized-page .ppow-footer .footer-logo {width:65px;height:65px;flex-shrink:0;object-fit:contain;border-radius:50%;background:white;padding:4px;}
+body.palawan-customized-page .ppow-footer .footer-brand-info h3 {font-size:19px;line-height:1.4;color:white;margin:0 0 5px;}
+body.palawan-customized-page .ppow-footer .footer-brand-info span {font-size:12px;color:#bfdbfe;}
+body.palawan-customized-page > footer.ppow-footer p {color:#dbeafe;font-size:14px;line-height:1.8;margin:0 0 16px;}
+body.palawan-customized-page .ppow-footer .footer-column h4 {color:#facc15;font-size:17px;margin:0 0 20px;}
+body.palawan-customized-page .ppow-footer .footer-links,.ppow-footer .footer-contact {list-style:none;padding:0;margin:0;}
+body.palawan-customized-page .ppow-footer .footer-links li,.ppow-footer .footer-contact li {margin-bottom:13px;font-size:14px;line-height:1.6;color:#e2e8f0;}
+body.palawan-customized-page .ppow-footer .footer-contact li {display:flex;align-items:flex-start;gap:10px;}
+body.palawan-customized-page .ppow-footer .footer-contact i {color:#93c5fd;flex-shrink:0;}
+body.palawan-customized-page .ppow-footer .footer-links a,.ppow-footer .footer-contact a {color:#e2e8f0;text-decoration:none;overflow-wrap:anywhere;}
+body.palawan-customized-page .ppow-footer .footer-links a:hover,.ppow-footer .footer-contact a:hover {color:#facc15;}
+body.palawan-customized-page .ppow-footer .footer-socials {display:flex;gap:12px;}
+body.palawan-customized-page .ppow-footer .footer-socials a {display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffffff20;color:white;text-decoration:none;border:1px solid #ffffff30;}
+body.palawan-customized-page .ppow-footer .footer-inquire-btn {display:inline-flex;align-items:center;gap:8px;background:#2563eb;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:bold;}
+body.palawan-customized-page .ppow-footer .footer-socials a:hover,.ppow-footer .footer-inquire-btn:hover {background:#facc15;color:#16365c;}
+body.palawan-customized-page .ppow-footer .footer-bottom {text-align:center;padding:20px;background:#00000026;border-top:1px solid #ffffff20;}
+body.palawan-customized-page > footer.ppow-footer .footer-bottom p {margin:0;font-size:12px;color:#bfdbfe;}
+@media(max-width:1100px){.ppow-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.ppow-footer .footer-container{grid-template-columns:1fr;gap:25px;}body.palawan-customized-page > footer.ppow-footer{padding-top:30px;}}
+
+/* FOOTER — YELLOW HOVER AND CLICK EFFECT */
+body.palawan-customized-page .ppow-footer .footer-links a:hover,
+body.palawan-customized-page .ppow-footer .footer-links a:active,
+body.palawan-customized-page .ppow-footer .footer-contact a:hover,
+body.palawan-customized-page .ppow-footer .footer-contact a:active {
+    color: #facc15 !important;
+    transition: color .3s ease;
+}
+body.palawan-customized-page .ppow-footer .footer-socials a:hover,
+body.palawan-customized-page .ppow-footer .footer-socials a:active,
+body.palawan-customized-page .ppow-footer .footer-inquire-btn:hover,
+body.palawan-customized-page .ppow-footer .footer-inquire-btn:active {
+    background: #facc15 !important;
+    color: #16365c !important;
+    border-color: #facc15;
+    transform: translateY(-3px);
+}
+body.palawan-customized-page .ppow-footer .accreditation-item:hover,
+body.palawan-customized-page .ppow-footer .accreditation-item:active {
+    background: #facc15 !important;
+    border-color: #facc15 !important;
+    transform: translateY(-5px);
+    transition: .3s ease;
+}
+body.palawan-customized-page .ppow-footer .accreditation-item:hover span,
+body.palawan-customized-page .ppow-footer .accreditation-item:active span {
+    color: #16365c !important;
+}
+body.palawan-customized-page .ppow-footer a:focus-visible {
+    outline: 2px solid #facc15;
+    outline-offset: 4px;
+}
+
+/* FOOTER — LIGHT BLUE AND WHITE THEME */
+body.palawan-customized-page > footer.ppow-footer {
+    background: linear-gradient(135deg, #f8fbff, #eaf3ff, #dbeafe);
+    color: #16365c;
+    border-top: 1px solid #bfdbfe;
+}
+body.palawan-customized-page .ppow-footer .footer-brand-info h3,
+body.palawan-customized-page .ppow-footer .footer-column h4,
+body.palawan-customized-page .ppow-footer .accreditation-heading h3,
+body.palawan-customized-page .ppow-footer .footer-hours strong { color: #16365c; }
+body.palawan-customized-page .ppow-footer .footer-brand-info span,
+body.palawan-customized-page > footer.ppow-footer p,
+body.palawan-customized-page .ppow-footer .footer-hours p,
+body.palawan-customized-page .ppow-footer .footer-message,
+body.palawan-customized-page .ppow-footer .accreditation-heading p { color: #526b89; }
+body.palawan-customized-page .ppow-footer .footer-links li,
+body.palawan-customized-page .ppow-footer .footer-contact li,
+body.palawan-customized-page .ppow-footer .footer-links a,
+body.palawan-customized-page .ppow-footer .footer-contact a { color: #16365c; }
+body.palawan-customized-page .ppow-footer .footer-contact i,
+body.palawan-customized-page .ppow-footer .footer-hours i { color: #2563eb; }
+body.palawan-customized-page .ppow-footer .footer-socials a {
+    background: #fff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+body.palawan-customized-page .ppow-footer .footer-accreditations { border-top: 1px solid #bfdbfe; }
+body.palawan-customized-page .ppow-footer .accreditation-item {
+    background: #ffffffb8;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 4px 14px #16365c0a;
+}
+body.palawan-customized-page .ppow-footer .accreditation-item span { color: #16365c; }
+body.palawan-customized-page .ppow-footer .footer-bottom { background: #dbeafe; border-top: 1px solid #bfdbfe; }
+body.palawan-customized-page > footer.ppow-footer .footer-bottom p { color: #16365c; }
+/* Yellow highlight with readable dark text on the light footer */
+body.palawan-customized-page .ppow-footer .footer-links a,
+body.palawan-customized-page .ppow-footer .footer-contact a { border-radius: 4px; transition: background .2s, color .2s; }
+body.palawan-customized-page .ppow-footer .footer-links a:hover,
+body.palawan-customized-page .ppow-footer .footer-links a:active,
+body.palawan-customized-page .ppow-footer .footer-contact a:hover,
+body.palawan-customized-page .ppow-footer .footer-contact a:active { background: #facc15; color: #16365c !important; }
+
+/* FOOTER POLICY LINKS — identical default appearance */
+.palawan-customized-page .ppow-footer .footer-policy-links {
+    display: flex; justify-content: center; align-items: center;
+    flex-wrap: wrap; gap: 15px; padding: 0 20px 25px;
+}
+.palawan-customized-page .ppow-footer .footer-policy-links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent !important; color: #16365c !important;
+    border: none; box-shadow: none; padding: 8px 12px;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    border-radius: 8px; transition: background .3s ease, color .3s ease;
+}
+.palawan-customized-page .ppow-footer .footer-policy-links a i { font-size: 16px; color: #2563eb; }
+.palawan-customized-page .ppow-footer .footer-policy-links span { color: #526b89; }
+.palawan-customized-page .ppow-footer .footer-policy-links a:hover,
+.palawan-customized-page .ppow-footer .footer-policy-links a:active {
+    background: #facc15 !important; color: #16365c !important;
+}
+.palawan-customized-page .ppow-footer .footer-policy-links a:hover i,
+.palawan-customized-page .ppow-footer .footer-policy-links a:active i { color: #16365c; }
+.palawan-customized-page .ppow-footer .footer-policy-links a:focus-visible {
+    outline: 2px solid #2563eb; outline-offset: 3px;
+}
+@media (max-width: 600px) {
+    .palawan-customized-page .ppow-footer .footer-policy-links { gap: 5px; padding: 0 10px 20px; }
+    .palawan-customized-page .ppow-footer .footer-policy-links a { font-size: 11px; padding: 8px; }
+}
+
+.palawan-customized-page > footer.ppow-footer, .palawan-customized-page > footer.ppow-footer * { box-sizing: border-box; }
+
+
+/* MOBILE AND TABLET — page-specific overrides */
+@media (max-width: 1100px) {
+    body.palawan-customized-page .ppow-footer .footer-container {grid-template-columns:repeat(2,minmax(0,1fr));}
+    body.palawan-customized-page .ppow-footer .accreditation-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width: 768px) {
+    body.palawan-customized-page .ppow-header {width:100%;max-width:100%;padding:10px 12px;gap:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+    body.palawan-customized-page .ppow-header .brand-container {flex:1 1 160px;min-width:0;gap:8px;}
+    body.palawan-customized-page .ppow-header .company-logo {width:42px;height:42px;flex:0 0 42px;}
+    body.palawan-customized-page .ppow-header .company-logo img {width:100%;height:100%;object-fit:contain;}
+    body.palawan-customized-page .ppow-header .brand {font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;min-width:0;}
+    body.palawan-customized-page .ppow-header .brand span {display:block;font-size:10px;line-height:1.3;}
+    body.palawan-customized-page .ppow-header .header-actions {display:flex;gap:6px;flex:0 0 auto;align-items:center;}
+    body.palawan-customized-page .ppow-header .header-icon,body.palawan-customized-page .ppow-header .customer-avatar-btn {width:40px;height:40px;min-width:40px;padding:0;}
+    body.palawan-customized-page .ppow-header .mobile-menu {display:grid;place-items:center;}
+    body.palawan-customized-page .ppow-header .nav-links {max-width:100%;box-sizing:border-box;}
+    body.palawan-customized-page .ppow-header .nav-links a {white-space:normal;overflow-wrap:anywhere;}
+    body.palawan-customized-page .ppow-header .header-search-wrapper {position:static;}
+    body.palawan-customized-page .ppow-header .home-search:not([hidden]) {position:absolute;top:100%;left:12px;right:12px;width:auto;max-width:none;display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:white;border-radius:12px;box-shadow:0 8px 24px #16365c22;z-index:100;}
+    body.palawan-customized-page .ppow-header .home-search input {flex:1;min-width:0;width:0;font-size:16px;}
+    body.palawan-customized-page .ppow-header .search-results {width:100%;max-height:45vh;overflow-y:auto;}
+    body.palawan-customized-page .custom-hero {min-height:350px;padding:48px 16px;}
+    body.palawan-customized-page .custom-hero h1 {font-size:clamp(30px,8vw,43px);overflow-wrap:anywhere;}
+    body.palawan-customized-page .custom-hero .eyebrow {line-height:1.6;}
+    .palawan-customized-page .palawan-map-section,.palawan-customized-page .travel-showcase,.palawan-customized-page .local-adventure-section {padding:36px 16px;}
+    .palawan-customized-page .travel-showcase-inner,.palawan-customized-page .local-adventure-container {grid-template-columns:minmax(0,1fr);gap:24px;}
+    .palawan-customized-page .travel-intro h2,.palawan-customized-page .local-adventure-content h2 {font-size:clamp(28px,7vw,42px);}
+    .palawan-customized-page .travel-intro p,.palawan-customized-page .local-adventure-content p {max-width:100%;font-size:14px;line-height:1.7;}
+    .palawan-customized-page .travel-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .palawan-customized-page .travel-card {height:clamp(190px,48vw,310px);}
+    .palawan-customized-page .travel-card-info {left:10px;right:8px;bottom:14px;}
+    .palawan-customized-page .travel-card-info h3 {font-size:clamp(15px,4vw,20px);overflow-wrap:anywhere;}
+    .palawan-customized-page .travel-bottom {gap:10px;}
+    .palawan-customized-page .travel-controls button {width:44px;height:44px;}
+    .palawan-customized-page .local-adventure-image {height:clamp(220px,60vw,350px);}
+    .palawan-customized-page .local-adventure-btn,.palawan-customized-page .travel-explore {min-width:0;max-width:100%;text-align:center;}
+    .palawan-customized-page .palawan-map-image {width:100%;height:auto;}
+}
+@media (max-width:600px) {
+    body.palawan-customized-page > footer.ppow-footer {padding:28px 0 0;}
+    body.palawan-customized-page .ppow-footer .footer-container {width:calc(100% - 32px);grid-template-columns:minmax(0,1fr);gap:24px;}
+    body.palawan-customized-page .ppow-footer .footer-accreditations {width:calc(100% - 32px);padding:24px 0;}
+    body.palawan-customized-page .ppow-footer .accreditation-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    body.palawan-customized-page .ppow-footer .accreditation-item {min-width:0;padding:12px 8px;gap:8px;}
+    body.palawan-customized-page .ppow-footer .accreditation-logo {width:76px;height:76px;max-width:100%;}
+    body.palawan-customized-page .ppow-footer .accreditation-item span {overflow-wrap:anywhere;font-size:11px;}
+    body.palawan-customized-page .ppow-footer .footer-policy-links {gap:4px;padding:0 12px 20px;}
+    body.palawan-customized-page .ppow-footer .footer-policy-links a {font-size:12px;min-height:44px;padding:8px;}
+    body.palawan-customized-page .ppow-footer .footer-bottom {padding:16px;}
+    body.palawan-customized-page .ppow-footer .footer-contact a {overflow-wrap:anywhere;min-width:0;}
+}
+@media (max-width:360px) {
+    .palawan-customized-page .travel-cards {grid-template-columns:minmax(0,1fr);}
+    .palawan-customized-page .travel-card {height:250px;}
+    body.palawan-customized-page .ppow-footer .footer-policy-links {flex-direction:column;}
+    body.palawan-customized-page .ppow-footer .footer-policy-links > span {display:none;}
+}
+@media (hover:none) {
+    .palawan-customized-page .travel-card:hover,.palawan-customized-page .glassy-map-frame:hover {transform:none;}
 }

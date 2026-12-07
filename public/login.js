@@ -29,6 +29,7 @@ window.onRecaptchaLoad = function () {
 /* Draw a reCAPTCHA box once. The sign up box is drawn only when it is
    visible, because boxes drawn inside hidden areas show up blank. */
 function renderCaptchas() {
+
     if (!window.grecaptcha || typeof grecaptcha.render !== "function") {
         return;
     }
@@ -38,37 +39,46 @@ function renderCaptchas() {
     const signupVisible = signupBox && signupBox.offsetParent !== null;
 
     try {
+
         if (loginBox && loginCaptchaId === null) {
             loginCaptchaId = grecaptcha.render(loginBox, {
-                sitekey: RECAPTCHA_SITE_KEY,
+                sitekey: RECAPTCHA_SITE_KEY
             });
         }
 
         if (signupBox && signupVisible && signupCaptchaId === null) {
             signupCaptchaId = grecaptcha.render(signupBox, {
-                sitekey: RECAPTCHA_SITE_KEY,
+                sitekey: RECAPTCHA_SITE_KEY
             });
         }
+
     } catch (error) {
+
         console.error("reCAPTCHA render error:", error);
+
     }
+
 }
 
 function getCaptchaResponse(widgetId) {
+
     try {
         return widgetId === null ? "" : grecaptcha.getResponse(widgetId);
     } catch (error) {
         return "";
     }
+
 }
 
 /* Captcha tokens can be used only once, so reset after each attempt */
 function resetCaptcha(widgetId) {
+
     try {
         if (widgetId !== null) grecaptcha.reset(widgetId);
     } catch (error) {
         console.error("reCAPTCHA reset error:", error);
     }
+
 }
 
 /* ==========================================
@@ -76,11 +86,12 @@ function resetCaptcha(widgetId) {
 ========================================== */
 
 async function postJson(url, data) {
+
     const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data || {}),
-        credentials: "same-origin",
+        credentials: "same-origin"
     });
 
     let body = {};
@@ -92,10 +103,13 @@ async function postJson(url, data) {
     }
 
     return { ok: response.ok, body: body };
+
 }
 
 function saveStorage(key, value) {
+
     localStorage.setItem(key, JSON.stringify(value));
+
 }
 
 /* ==========================================
@@ -103,6 +117,7 @@ function saveStorage(key, value) {
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+
     const loginTab = document.getElementById("loginTab");
     const signupTab = document.getElementById("signupTab");
 
@@ -118,15 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const messageBox = document.getElementById("message");
 
     if (
-        !loginTab ||
-        !signupTab ||
-        !loginPanel ||
-        !signupPanel ||
-        !loginForm ||
-        !signupForm ||
-        !formTitle ||
-        !formSubtitle ||
-        !messageBox
+        !loginTab || !signupTab || !loginPanel || !signupPanel ||
+        !loginForm || !signupForm || !formTitle || !formSubtitle || !messageBox
     ) {
         console.error("Login initialization failed. Missing HTML elements.");
         return;
@@ -137,18 +145,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ========================================== */
 
     function showMessage(text, type = "error") {
+
         messageBox.textContent = text;
         messageBox.classList.remove("error", "success");
         messageBox.classList.add(type);
         messageBox.hidden = false;
 
         messageBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
     }
 
     function clearMessage() {
+
         messageBox.textContent = "";
         messageBox.hidden = true;
         messageBox.classList.remove("error", "success");
+
     }
 
     /* ==========================================
@@ -156,6 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ========================================== */
 
     function switchForm(type) {
+
         clearMessage();
 
         const isSignup = type === "signup";
@@ -170,33 +183,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (isSignup) {
             formTitle.textContent = "Create Account";
-            formSubtitle.textContent =
-                "Sign up and start your travel adventure.";
+            formSubtitle.textContent = "Sign up and start your travel adventure.";
             renderCaptchas();
         } else {
             formTitle.textContent = "Welcome!";
             formSubtitle.textContent = "Log in to your account to continue.";
         }
+
     }
 
     loginTab.addEventListener("click", () => switchForm("login"));
     signupTab.addEventListener("click", () => switchForm("signup"));
 
-    document.querySelectorAll("[data-switch]").forEach((button) => {
-        button.addEventListener("click", () =>
-            switchForm(button.dataset.switch),
-        );
+    document.querySelectorAll("[data-switch]").forEach(button => {
+        button.addEventListener("click", () => switchForm(button.dataset.switch));
     });
 
     /* ==========================================
        SHOW AND HIDE PASSWORD
     ========================================== */
 
-    document.querySelectorAll(".toggle-password").forEach((button) => {
+    document.querySelectorAll(".toggle-password").forEach(button => {
+
         button.addEventListener("click", () => {
-            const passwordInput = document.getElementById(
-                button.dataset.target,
-            );
+
+            const passwordInput = document.getElementById(button.dataset.target);
 
             if (!passwordInput) return;
 
@@ -204,11 +215,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             passwordInput.type = isPassword ? "text" : "password";
             button.textContent = isPassword ? "Hide" : "Show";
-            button.setAttribute(
-                "aria-label",
-                isPassword ? "Hide password" : "Show password",
-            );
+            button.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+
         });
+
     });
 
     /* ==========================================
@@ -228,31 +238,35 @@ document.addEventListener("DOMContentLoaded", () => {
     let resendAvailableAt = 0;
 
     function getOtpValue() {
-        return otpBoxes.map((box) => box.value).join("");
+        return otpBoxes.map(box => box.value).join("");
     }
 
     function clearOtpBoxes() {
-        otpBoxes.forEach((box) => {
-            box.value = "";
-        });
+        otpBoxes.forEach(box => { box.value = ""; });
     }
 
     otpBoxes.forEach((box, index) => {
+
         box.addEventListener("input", () => {
+
             box.value = box.value.replace(/\D/g, "").slice(-1);
 
             if (box.value && index < otpBoxes.length - 1) {
                 otpBoxes[index + 1].focus();
             }
+
         });
 
-        box.addEventListener("keydown", (event) => {
+        box.addEventListener("keydown", event => {
+
             if (event.key === "Backspace" && !box.value && index > 0) {
                 otpBoxes[index - 1].focus();
             }
+
         });
 
-        box.addEventListener("paste", (event) => {
+        box.addEventListener("paste", event => {
+
             event.preventDefault();
 
             const digits = (event.clipboardData.getData("text") || "")
@@ -264,12 +278,15 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             otpBoxes[Math.min(digits.length, OTP_LENGTH - 1)].focus();
+
         });
+
     });
 
     /* Show or hide the code step (hides the login form while asking for the code) */
     function showOtpStep(show) {
-        Array.from(loginPanel.children).forEach((element) => {
+
+        Array.from(loginPanel.children).forEach(element => {
             if (element !== otpForm) {
                 element.hidden = show;
             }
@@ -281,10 +298,12 @@ document.addEventListener("DOMContentLoaded", () => {
             clearOtpBoxes();
             otpBoxes[0].focus();
         }
+
     }
 
     /* Show the code step after the server checked the password */
     function startOtpStep(data) {
+
         otpSentTo.textContent = data.masked_phone || "";
         resendAvailableAt = Date.now() + OTP_RESEND_COOLDOWN_MS;
 
@@ -297,19 +316,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
         showOtpStep(true);
         showMessage("Verification code sent.", "success");
+
     }
 
     /* Save the browser flags and go to the right page */
     /* Page to return to after login (for example, the booking page).
        Only plain page names like "guestinformation.html" are allowed. */
     function getNextPage() {
-        const next =
-            new URLSearchParams(window.location.search).get("next") || "";
+        const next = new URLSearchParams(window.location.search).get("next") || "";
         return /^[A-Za-z0-9_-]+\.html$/.test(next) ? next : "";
     }
 
     function completeLogin(user) {
+
         if (user.role === "customer") {
+
             saveStorage(CUSTOMER_SESSION_KEY, true);
             saveStorage(CUSTOMER_PROFILE_KEY, {
                 id: null,
@@ -318,23 +339,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 email: user.email || "",
                 contactNo: user.contact_no || "",
                 role: "customer",
-                loggedInAt: new Date().toISOString(),
+                loggedInAt: new Date().toISOString()
             });
+
         } else {
+
             localStorage.removeItem(CUSTOMER_PROFILE_KEY);
             saveStorage(CUSTOMER_SESSION_KEY, false);
+
         }
 
         const next = getNextPage();
 
         /* Customers go back to the page they wanted (booking). Admins go to admin.html. */
-        window.location.href =
-            user.role === "customer" && next
-                ? next
-                : user.redirect || "index.html";
+        window.location.href = (user.role === "customer" && next)
+            ? next
+            : (user.redirect || "index.html");
+
     }
 
-    otpForm.addEventListener("submit", async (event) => {
+    otpForm.addEventListener("submit", async event => {
+
         event.preventDefault();
         clearMessage();
 
@@ -345,24 +370,18 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const { body } = await postJson(
-            "/laravel-e-commerce/public/api/verify_otp",
-            { code: entered },
-        );
+        const { body } = await postJson("/laravel-e-commerce/public/api/verify_otp", { code: entered });
 
         /* Sign up finished: the account is saved. Ask the user to log in now. */
         if (body.signup_done) {
             showOtpStep(false);
             switchForm("login");
-            showMessage(
-                body.message ||
-                    "Account created successfully! You may now log in.",
-                "success",
-            );
+            showMessage(body.message || "Account created successfully! You may now log in.", "success");
             return;
         }
 
         if (!body.success) {
+
             showMessage(body.message || "Incorrect code. Please try again.");
 
             /* Session ended or too many tries: go back and log in again */
@@ -371,29 +390,25 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             return;
+
         }
 
         completeLogin(body);
+
     });
 
     otpResend.addEventListener("click", async () => {
+
         clearMessage();
 
         const wait = resendAvailableAt - Date.now();
 
         if (wait > 0) {
-            showMessage(
-                "Please wait " +
-                    Math.ceil(wait / 1000) +
-                    " seconds before requesting a new code.",
-            );
+            showMessage("Please wait " + Math.ceil(wait / 1000) + " seconds before requesting a new code.");
             return;
         }
 
-        const { body } = await postJson(
-            "/laravel-e-commerce/public/api/resend_otp",
-            {},
-        );
+        const { body } = await postJson("/laravel-e-commerce/public/api/resend_otp", {});
 
         if (!body.success) {
             showMessage(body.message || "Unable to send a new code.");
@@ -403,34 +418,33 @@ document.addEventListener("DOMContentLoaded", () => {
         resendAvailableAt = Date.now() + OTP_RESEND_COOLDOWN_MS;
         clearOtpBoxes();
         startOtpStep(body);
+
     });
 
     otpCancel.addEventListener("click", async () => {
+
         await postJson("/laravel-e-commerce/public/api/logout", {});
         showOtpStep(false);
         clearMessage();
         resetCaptcha(loginCaptchaId);
+
     });
 
     /* ==========================================
        LOGIN FORM (admin and customer)
     ========================================== */
 
-    loginForm.addEventListener("submit", async (event) => {
+    loginForm.addEventListener("submit", async event => {
+
         event.preventDefault();
         clearMessage();
 
-        const email = document
-            .getElementById("loginEmail")
-            .value.trim()
-            .toLowerCase();
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
         const captcha = getCaptchaResponse(loginCaptchaId);
 
         if (loginCaptchaId === null) {
-            showMessage(
-                "reCAPTCHA did not load. Please check your internet connection and refresh the page.",
-            );
+            showMessage("reCAPTCHA did not load. Please check your internet connection and refresh the page.");
             return;
         }
 
@@ -444,10 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const { body } = await postJson(
-            "/laravel-e-commerce/public/api/login",
-            { email, password, captcha },
-        );
+        const { body } = await postJson("/laravel-e-commerce/public/api/login", { email, password, captcha });
 
         resetCaptcha(loginCaptchaId);
 
@@ -458,31 +469,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
         /* Password was correct. Now ask for the 5-digit code. */
         startOtpStep(body);
+
     });
 
     /* ==========================================
        SIGN UP FORM (customers)
     ========================================== */
 
-    signupForm.addEventListener("submit", async (event) => {
+    signupForm.addEventListener("submit", async event => {
+
         event.preventDefault();
         clearMessage();
 
         const fullName = document.getElementById("fullName").value.trim();
-        const email = document
-            .getElementById("signupEmail")
-            .value.trim()
-            .toLowerCase();
+        const email = document.getElementById("signupEmail").value.trim().toLowerCase();
         const contactNo = document.getElementById("contactNo").value.trim();
         const password = document.getElementById("signupPassword").value;
-        const confirmPassword =
-            document.getElementById("confirmPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
         const captcha = getCaptchaResponse(signupCaptchaId);
 
         if (signupCaptchaId === null) {
-            showMessage(
-                "reCAPTCHA did not load. Please check your internet connection and refresh the page.",
-            );
+            showMessage("reCAPTCHA did not load. Please check your internet connection and refresh the page.");
             return;
         }
 
@@ -496,25 +503,19 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const { body } = await postJson(
-            "/laravel-e-commerce/public/api/register",
-            {
-                fullName,
-                email,
-                contactNo,
-                password,
-                confirmPassword,
-                captcha,
-            },
-        );
+        const { body } = await postJson("/laravel-e-commerce/public/api/register", {
+            fullName,
+            email,
+            contactNo,
+            password,
+            confirmPassword,
+            captcha
+        });
 
         resetCaptcha(signupCaptchaId);
 
         if (!body.success) {
-            showMessage(
-                body.message ||
-                    "Unable to create your account. Please try again.",
-            );
+            showMessage(body.message || "Unable to create your account. Please try again.");
             return;
         }
 
@@ -522,6 +523,7 @@ document.addEventListener("DOMContentLoaded", () => {
         signupForm.reset();
         switchForm("login");
         startOtpStep(body);
+
     });
 
     /* ==========================================
@@ -532,18 +534,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (forgotPassword) {
         forgotPassword.addEventListener("click", () => {
-            showMessage(
-                "Password recovery is not yet available. Please contact the travel agency.",
-            );
+            showMessage("Password recovery is not yet available. Please contact the travel agency.");
         });
     }
 
-    document.querySelectorAll(".social-btn").forEach((button) => {
+    document.querySelectorAll(".social-btn").forEach(button => {
         button.addEventListener("click", () => {
-            showMessage(
-                button.dataset.provider +
-                    " authentication is not yet connected.",
-            );
+            showMessage(button.dataset.provider + " authentication is not yet connected.");
         });
     });
 
@@ -552,10 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (guestBtn) {
         guestBtn.addEventListener("click", async () => {
-            const { body } = await postJson(
-                "/laravel-e-commerce/public/api/guest",
-                {},
-            );
+            const { body } = await postJson("/laravel-e-commerce/public/api/guest", {});
 
             if (!body.success) {
                 showMessage("Unable to continue as guest. Please try again.");
@@ -573,12 +567,11 @@ document.addEventListener("DOMContentLoaded", () => {
     switchForm(startTab === "signup" ? "signup" : "login");
 
     /* Came here from a booking page: explain why sign in is needed */
-    if (
-        new URLSearchParams(window.location.search).get("reason") === "booking"
-    ) {
+    if (new URLSearchParams(window.location.search).get("reason") === "booking") {
         showMessage("Please sign in or register to continue your booking.");
     }
 
     /* In case the reCAPTCHA SDK finished loading before this script ran */
     renderCaptchas();
+
 });
